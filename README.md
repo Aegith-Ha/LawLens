@@ -397,6 +397,8 @@ cp .env.example .env          # LAW_API_OC=<발급받은 OC 값>
 docker compose up -d          # Attu: http://localhost:3000, milvus-backup: http://localhost:8080
                               # DB 데이터는 named volume(lawlens_*), Milvus 백업은 ./volumes/milvus-backup
                               # 주의: docker compose down -v 는 named volume(모든 DB 데이터)을 삭제한다
+                              # Tailscale 로도 열려면 docker-compose.override.yml(커밋 안 함)에 포트를 더하고
+                              # scripts/start.sh 로 올린다 (Tailscale 연결 확인 후 compose up, 포트 점검)
 
 # 5. 법령 적재 · 색인 (6장 참고)
 uv run python -m scripts.init_milvus

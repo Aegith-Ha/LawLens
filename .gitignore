@@ -12,6 +12,9 @@ build/
 # 환경 변수 (API 키 포함)
 .env
 
+# 이 기기 전용 compose 설정 (Tailscale IP 등)
+docker-compose.override.yml
+
 # 수집 데이터 · 인덱스 캐시
 data/*
 !data/.gitkeep
