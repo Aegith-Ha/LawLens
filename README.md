@@ -407,6 +407,27 @@ uv run uvicorn lawlens.api.main:app           # 검색 화면 http://localhost:8
                                               # 시작 후 15초 정도 모델을 불러온다 (/health 의 model: ready)
 ```
 
+### 검색 화면 보기 (적재를 마친 뒤 매번)
+
+법령 적재 · 색인(위 5단계)을 한 번 끝냈다면, 이후에는 인프라를 켜고 검색 서버만 띄우면 됩니다.
+
+```bash
+docker compose up -d                   # Milvus · PostgreSQL 등 켜기 (PC 재시작 후에는 꺼져 있음)
+docker compose ps                      # milvus-standalone 이 healthy 인지 확인
+uv run uvicorn lawlens.api.main:app    # 검색 서버
+```
+
+| 주소 | 내용 |
+|---|---|
+| http://localhost:8000/ | 검색 화면 |
+| http://localhost:8000/docs | API 문서 |
+| http://localhost:8000/health | 서버 상태. `"model": "ready"` 가 나오면 검색 가능 |
+
+- 서버가 뜬 직후에는 bge-m3 모델을 불러오느라 검색이 바로 되지 않습니다. `/health` 에서 `ready` 를 확인하고 검색합니다.
+- WSL2 에서 띄우면 Windows 브라우저에서 `localhost:8000` 으로 바로 열립니다. 안 열리면 `--host 0.0.0.0` 을 붙여 실행합니다.
+- `milvus-standalone` 이 계속 꺼지거나 unhealthy 면 `docker logs milvus-standalone` 으로 원인을 확인합니다.
+- 끌 때는 서버를 `Ctrl+C` 로 멈추고 `docker compose stop` 을 실행합니다. `docker compose down -v` 는 DB 데이터까지 지우므로 쓰지 않습니다.
+
 **개발 명령**
 
 ```bash
