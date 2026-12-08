@@ -16,6 +16,8 @@ from pymilvus import MilvusClient
 from lawlens.indexing.milvus_schema import LAW_COLLECTION, LAW_OUTPUT_FIELDS
 from lawlens.retrieval.hybrid import SearchHit, SearchMode, build_filter, quote
 from lawlens.retrieval.query import parse_query
+from lawlens.retrieval.rerank import LLMReranker
+from lawlens.retrieval.rewrite import QueryRewriter
 from lawlens.timeutil import MAX_DATE, parse_yyyymmdd, today_kst
 
 # 하이브리드 결과는 청크 단위라 같은 조문이 여러 번 나올 수 있어 넉넉히 받아 묶는다
@@ -48,6 +50,7 @@ class SearchResponse:
     exact: list[ArticleResult] = field(default_factory=list)
     missing: list[str] = field(default_factory=list)  # 질의에 있지만 그 시점에 없는 조문
     results: list[ArticleResult] = field(default_factory=list)
+    rewrites: list[str] = field(default_factory=list)  # 검색에 함께 쓴 바꿔 쓴 질의
     took_ms: int = 0
 
 
@@ -117,11 +120,17 @@ class Searcher(Protocol):
         law_types: list[str] | None = ...,
         kinds: list[str] | None = ...,
         mode: SearchMode = ...,
+        extra_queries: list[str] | None = ...,
     ) -> list[SearchHit]: ...
 
 
 class SearchService:
-    """searcher 를 바로 주거나, 무거운 경우 searcher_factory 로 처음 쓸 때 만든다."""
+    """searcher 를 바로 주거나, 무거운 경우 searcher_factory 로 처음 쓸 때 만든다.
+
+    rewriter 를 주면 질의를 법률 용어로 바꿔 쓴 검색어도 함께 검색한다 (LLM 호출 1회 추가).
+    reranker 를 주면 상위 reranker.top 개를 LLM 으로 다시 줄 세운다 (LLM 호출 1회 추가).
+    limit 이 top 보다 작아도 top 개를 받아 재정렬한 뒤 limit 개만 돌려준다.
+    """
 
     def __init__(
         self,
@@ -130,6 +139,8 @@ class SearchService:
         *,
         searcher_factory: Callable[[], Searcher] | None = None,
         collection: str = LAW_COLLECTION,
+        rewriter: QueryRewriter | None = None,
+        reranker: LLMReranker | None = None,
     ) -> None:
         if (searcher is None) == (searcher_factory is None):
             raise ValueError("searcher 와 searcher_factory 중 하나만 주어야 합니다")
@@ -138,6 +149,8 @@ class SearchService:
         self._factory = searcher_factory
         self._lock = threading.Lock()
         self.collection = collection
+        self.rewriter = rewriter
+        self.reranker = reranker
 
     @property
     def searcher(self) -> Searcher:
@@ -161,15 +174,22 @@ class SearchService:
         d = as_of or today_kst()
         resp = SearchResponse(query=query, as_of=d, mode=mode)
         resp.exact, resp.missing = self.find_articles(query, d, kinds)
+        if self.rewriter is not None:
+            resp.rewrites = self.rewriter.rewrite(query)
+        fetch = max(limit, self.reranker.top) if self.reranker is not None else limit
         hits = self.searcher.search(
             query,
-            limit=limit * _OVERFETCH,
-            candidates=max(50, limit * _OVERFETCH),
+            limit=fetch * _OVERFETCH,
+            candidates=max(50, fetch * _OVERFETCH),
             as_of=d,
             kinds=kinds,
             mode=mode,
+            extra_queries=resp.rewrites or None,
         )
-        resp.results = group_by_article(hits, limit, {a.article_id for a in resp.exact})
+        resp.results = group_by_article(hits, fetch, {a.article_id for a in resp.exact})
+        if self.reranker is not None:
+            resp.results = self.reranker.rerank(query, resp.results)
+        resp.results = resp.results[:limit]
         resp.took_ms = round((time.perf_counter() - started) * 1000)
         return resp
 

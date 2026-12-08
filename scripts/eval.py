@@ -31,6 +31,7 @@ from eval.dataset import EvalItem, load_jsonl, resolve_law_ids, save_jsonl
 from eval.golden.catalog import LawCatalog
 from eval.scoring.embed_cache import DEFAULT_PATH as EMBED_CACHE
 from eval.scoring.embed_cache import EmbeddingCache
+from eval.scoring.llm_cache import DEFAULT_PATH as LLM_CACHE
 from eval.scoring.runner import run as run_eval
 from eval.scoring.runner import summarize, to_markdown, write_report
 from lawlens.config import get_settings
@@ -78,6 +79,24 @@ def run(
     refresh_cache: bool = typer.Option(
         False, "--refresh-cache", help="저장된 질의 임베딩을 무시하고 새로 계산해 덮어씀"
     ),
+    rewrite: bool = typer.Option(
+        False, "--rewrite", help="질의를 법률 용어로 바꿔 쓴 검색어도 함께 검색 (LLM 호출, 유료)"
+    ),
+    rewrite_n: int = typer.Option(1, help="바꿔 쓴 검색어 개수"),
+    extra_weight: float = typer.Option(None, help="바꿔 쓴 질의들의 RRF 몫 (기본: 코드 기본값)"),
+    dense_weight: float = typer.Option(None, help="hybrid 의 dense 비중 (기본: 코드 기본값)"),
+    rerank: bool = typer.Option(
+        False, "--rerank", help="검색 상위 후보를 LLM 으로 다시 줄 세움 (LLM 호출, 유료)"
+    ),
+    rerank_top: int = typer.Option(20, help="LLM 으로 재정렬할 상위 후보 수"),
+    llm_cache: Path = typer.Option(
+        LLM_CACHE, help="LLM 응답 저장 파일 (git 에 커밋. 같은 호출은 다시 쓴다)"
+    ),
+    refresh_llm_cache: bool = typer.Option(
+        False,
+        "--refresh-llm-cache",
+        help="저장된 LLM 응답을 무시하고 새로 호출해 파일 끝에 덧붙임 (이후 새 응답을 씀)",
+    ),
 ) -> None:
     """평가셋으로 검색해 Recall@k · MRR · nDCG 등을 계산한다."""
     _quiet_logs()
@@ -98,10 +117,46 @@ def run(
         typer.echo(f"{path.name}: {len(items)}문항")
 
     service = get_search_service()
-    with _embedding_cache(service, None if no_cache else cache, refresh_cache) as embed_cache:
-        results = run_eval(loaded, service, mode_list, progress=typer.echo, encoder=embed_cache)
+    searcher = service.searcher
+    if isinstance(searcher, HybridSearcher):
+        if extra_weight is not None:
+            searcher.extra_weight = extra_weight
+        if dense_weight is not None:
+            searcher.dense_weight = dense_weight
+    cached_llm = rerank_llm = None
+    if rewrite:
+        from eval.scoring.llm_cache import CachedLLM
+        from lawlens.generation.llm import get_llm
+        from lawlens.retrieval.rewrite import QueryRewriter
+
+        cached_llm = CachedLLM(get_llm(), llm_cache, refresh=refresh_llm_cache)
+        service.rewriter = QueryRewriter(cached_llm, n=rewrite_n)
+    if rerank:
+        from eval.scoring.llm_cache import CachedLLM
+        from lawlens.generation.llm import OpenAILLM, get_llm
+        from lawlens.retrieval.rerank import LLMReranker
+
+        base = get_llm()
+        # 토큰 사용량을 바꿔 쓰기와 따로 세려고 클라이언트만 같이 쓰는 인스턴스를 만든다
+        inner = OpenAILLM(base.model, client=base._client) if isinstance(base, OpenAILLM) else base
+        rerank_llm = CachedLLM(inner, llm_cache, refresh=refresh_llm_cache)
+        service.reranker = LLMReranker(rerank_llm, top=rerank_top)
+    llms = [c for c in (cached_llm, rerank_llm) if c is not None]
+    try:
+        with _embedding_cache(service, None if no_cache else cache, refresh_cache) as embed_cache:
+            results = run_eval(
+                loaded,
+                service,
+                mode_list,
+                progress=typer.echo,
+                encoder=embed_cache,
+                llms=llms,
+            )
+    finally:
+        for c in llms:
+            c.close()
     summaries = summarize(results)
-    config = {
+    config: dict[str, Any] = {
         "datasets": {k: len(v) for k, v in loaded.items()},
         "modes": [m.value for m in mode_list],
         "embedding_model": get_settings().embedding_model,
@@ -109,6 +164,41 @@ def run(
         "seed": seed,
         "embedding_cache": None if no_cache else str(cache),
     }
+    if isinstance(searcher, HybridSearcher):
+        config["rrf_k"] = searcher.rrf_k
+        config["dense_weight"] = searcher.dense_weight
+    if rewrite and cached_llm is not None and service.rewriter is not None:
+        inner = cached_llm.inner
+        config["rewrite"] = {
+            "model": cached_llm.model,
+            "n": rewrite_n,
+            "extra_weight": getattr(searcher, "extra_weight", None),
+            "reasoning_effort": service.rewriter.reasoning_effort,
+            "llm_cache": str(llm_cache),
+            "cache_hits": cached_llm.hits,
+            "new_calls": cached_llm.misses,
+            "failures": service.rewriter.failures,
+            "input_tokens": getattr(inner, "input_tokens", None),
+            "output_tokens": getattr(inner, "output_tokens", None),
+        }
+        typer.echo(f"질의 바꿔 쓰기: {config['rewrite']}")
+    if rerank and rerank_llm is not None and service.reranker is not None:
+        inner = rerank_llm.inner
+        rr = service.reranker
+        config["rerank"] = {
+            "model": rerank_llm.model,
+            "top": rr.top,
+            "max_chars": rr.max_chars,
+            "reasoning_effort": rr.reasoning_effort,
+            "llm_cache": str(llm_cache),
+            "cache_hits": rerank_llm.hits,
+            "new_calls": rerank_llm.misses,
+            "failures": rr.failures,
+            "incomplete": rr.incomplete,
+            "input_tokens": getattr(inner, "input_tokens", None),
+            "output_tokens": getattr(inner, "output_tokens", None),
+        }
+        typer.echo(f"LLM 재정렬: {config['rerank']}")
     report_dir = write_report(results, summaries, out, config)
     typer.echo("\n" + to_markdown(summaries))
     typer.echo(f"\n결과: {report_dir}/report.md")

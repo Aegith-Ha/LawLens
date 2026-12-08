@@ -4,7 +4,7 @@ import json
 import subprocess
 import time
 from collections import defaultdict
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -12,6 +12,7 @@ from typing import Any, Protocol
 
 from eval.dataset import EvalItem
 from eval.scoring.embed_cache import EmbeddingCache
+from eval.scoring.llm_cache import CachedLLM
 from eval.scoring.metrics import hit_at_k, mean, ndcg_at_k, percentile, recall_at_k, reciprocal_rank
 from lawlens.retrieval.hybrid import SearchMode
 from lawlens.retrieval.service import SearchResponse
@@ -43,6 +44,7 @@ class ItemResult:
     metrics: dict[str, float]
     took_ms: int
     exact_count: int = 0
+    rewrites: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -76,7 +78,9 @@ def run(
     progress: Callable[[str], None] | None = None,
     encoder: EmbeddingCache | None = None,
     every: int = 10,
+    llms: Sequence[CachedLLM] = (),
 ) -> list[ItemResult]:
+    """encoder · llms 캐시를 쓰면 캐시로 아낀 시간을 took_ms 에 다시 더해 서비스 기준 지연시간으로 맞춘다."""
     out: list[ItemResult] = []
     modes = list(modes)
     for name, items in datasets.items():
@@ -86,11 +90,14 @@ def run(
             if not gains:
                 continue  # 정답을 하나도 law_id 로 못 바꾼 문항
             for mode in modes:
+                caches = [c for c in (encoder, *llms) if c is not None]
+                for c in caches:
+                    c.saved_ms = 0
                 resp = service.search(
                     it.query, limit=TOP, as_of=it.as_of, kinds=it.kinds, mode=mode
                 )
                 retrieved = ranking(resp)
-                took = resp.took_ms + (encoder.encode_ms if encoder and encoder.hit else 0)
+                took = resp.took_ms + sum(c.saved_ms for c in caches)
                 out.append(
                     ItemResult(
                         dataset=name,
@@ -103,6 +110,7 @@ def run(
                         metrics=score(retrieved, gains),
                         took_ms=took,
                         exact_count=len(resp.exact),
+                        rewrites=list(getattr(resp, "rewrites", [])),
                     )
                 )
             if progress and (i % every == 0 or i == len(items)):

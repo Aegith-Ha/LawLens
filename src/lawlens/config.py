@@ -30,8 +30,15 @@ class Settings(BaseSettings):
     dense_dim: int = 1024
 
     # LLM
-    llm_model: str = "claude-sonnet-5-5"
+    llm_provider: str = "openai"
+    llm_model: str = "gpt-5.4-mini"
+    llm_reasoning_effort: str | None = None  # none|minimal|low|medium|high, 비우면 모델 기본값
     anthropic_api_key: SecretStr | None = None
+    # 검색할 때 질의를 법률 용어로 바꿔 쓴 검색어도 함께 쓴다 (검색마다 LLM 1회 호출)
+    search_rewrite: bool = False
+    # 검색 상위 20개를 LLM 으로 다시 줄 세운다 (검색마다 LLM 1회 추가 호출)
+    search_rerank: bool = False
+    openai_api_key: SecretStr | None = None
 
     @property
     def raw_dir(self) -> Path:

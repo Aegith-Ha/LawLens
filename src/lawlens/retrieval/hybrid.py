@@ -77,6 +77,7 @@ def build_filter(
 
 RRF_K = 30
 DENSE_WEIGHT = 0.6
+EXTRA_WEIGHT = 0.5  # 바꿔 쓴 질의들의 몫 (원문은 나머지). eval/README.md "실험 2" 는 0.5
 
 
 def fuse_rrf(
@@ -101,12 +102,14 @@ class HybridSearcher:
         collection: str = LAW_COLLECTION,
         rrf_k: int = RRF_K,
         dense_weight: float = DENSE_WEIGHT,
+        extra_weight: float = EXTRA_WEIGHT,
     ) -> None:
         self.client = client
         self.encoder = encoder
         self.collection = collection
         self.rrf_k = rrf_k
         self.dense_weight = dense_weight
+        self.extra_weight = extra_weight
 
     def search(
         self,
@@ -117,9 +120,42 @@ class HybridSearcher:
         law_types: list[str] | None = None,
         kinds: list[str] | None = None,
         mode: SearchMode = SearchMode.HYBRID,
+        extra_queries: list[str] | None = None,
     ) -> list[SearchHit]:
-        enc = self.encoder.encode_queries([query])
+        """extra_queries(바꿔 쓴 질의 등)가 있으면 질의마다 검색해 가중 RRF 로 합친다.
+
+        원문은 1 - extra_weight, 추가 질의들은 extra_weight 를 나눠 가진다. 질의마다의
+        dense · sparse 비중은 dense_weight 를 따른다.
+        """
         expr = build_filter(as_of, law_types, kinds=kinds)
+        extras = extra_queries or []
+        if not extras:
+            q_weights = [1.0]
+        else:
+            w = self.extra_weight
+            q_weights = [1 - w] + [w / len(extras)] * len(extras)
+
+        lists: list[list[SearchHit]] = []
+        weights: list[float] = []
+        for q, qw in zip([query, *extras], q_weights, strict=True):
+            dense, sparse = self._requests(q, candidates)
+            if mode is SearchMode.HYBRID:
+                lists += [
+                    self._search(dense, expr, candidates),
+                    self._search(sparse, expr, candidates),
+                ]
+                weights += [qw * self.dense_weight, qw * (1 - self.dense_weight)]
+            else:
+                req = dense if mode is SearchMode.DENSE else sparse
+                lists.append(self._search(req, expr, candidates if extras else limit))
+                weights.append(qw)
+        if mode is not SearchMode.HYBRID and not extras:
+            return lists[0]  # 단일 방식 · 단일 질의는 원래 점수(유사도) 그대로
+        return fuse_rrf(lists, weights, self.rrf_k, limit)
+
+    def _requests(self, query: str, candidates: int) -> tuple[dict[str, Any], dict[str, Any]]:
+        # 질의 하나씩 인코딩한다 (평가용 임베딩 캐시가 질의 단위로 저장하기 때문)
+        enc = self.encoder.encode_queries([query])
         dense = {
             "data": [enc.dense[0]],
             "anns_field": DENSE_FIELD,
@@ -130,11 +166,7 @@ class HybridSearcher:
             "anns_field": SPARSE_FIELD,
             "param": {"metric_type": "IP"},
         }
-        if mode is SearchMode.HYBRID:
-            lists = [self._search(r, expr, candidates) for r in (dense, sparse)]
-            w = self.dense_weight
-            return fuse_rrf(lists, [w, 1 - w], self.rrf_k, limit)
-        return self._search(dense if mode is SearchMode.DENSE else sparse, expr, limit)
+        return dense, sparse
 
     def _search(self, req: dict[str, Any], expr: str, limit: int) -> list[SearchHit]:
         res = self.client.search(

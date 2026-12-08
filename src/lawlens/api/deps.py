@@ -23,7 +23,20 @@ def get_search_service() -> SearchService:
 
         return HybridSearcher(client, BGEM3Encoder(settings.embedding_model))
 
-    return SearchService(client, searcher_factory=make_searcher)
+    rewriter = reranker = None
+    if settings.search_rewrite:
+        from lawlens.generation.llm import get_llm
+        from lawlens.retrieval.rewrite import QueryRewriter
+
+        rewriter = QueryRewriter(get_llm())
+    if settings.search_rerank:
+        from lawlens.generation.llm import get_llm
+        from lawlens.retrieval.rerank import LLMReranker
+
+        reranker = LLMReranker(get_llm())
+    return SearchService(
+        client, searcher_factory=make_searcher, rewriter=rewriter, reranker=reranker
+    )
 
 
 def get_session() -> Iterator[Session]:

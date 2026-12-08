@@ -6,6 +6,8 @@
 - 키: 모델명 · max_length · 질의 원문. 모델이나 설정이 바뀌면 키가 달라져 자동으로 새로 임베딩한다.
 - 처음 임베딩에 걸린 시간(encode_ms)도 함께 저장한다. 캐시를 쓴 검색은 took_ms 에 임베딩이
   빠지므로 평가 쪽에서 이 값을 더해 실제 서비스 지연시간과 같은 기준으로 맞춘다.
+  검색 한 번에 질의가 여러 개(바꿔 쓴 질의)일 수 있어 saved_ms 에 누적하고, 평가 쪽이 검색마다
+  0 으로 되돌린다.
 - 같은 모델명으로 모델 파일만 바뀐 경우는 알 수 없으니 `--refresh-cache` 로 다시 임베딩해 덮어쓴다.
 """
 
@@ -54,6 +56,7 @@ class EmbeddingCache:
         # 마지막 encode_queries 호출 결과: 캐시에서 왔는지, 원래 임베딩에 걸린 시간
         self.hit = False
         self.encode_ms = 0
+        self.saved_ms = 0  # 캐시 덕분에 아낀 임베딩 시간 누적 (평가 쪽이 검색마다 0 으로 되돌림)
         self.hits = 0
         self.misses = 0
 
@@ -107,6 +110,7 @@ class EmbeddingCache:
             cached = self._get(key)
             if cached is not None:
                 self.hit, self.encode_ms = True, cached[1]
+                self.saved_ms += cached[1]
                 self.hits += 1
                 return cached[0]
             started = time.perf_counter()
