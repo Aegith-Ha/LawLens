@@ -1,7 +1,13 @@
-"""LLM 재정렬: 검색 상위 후보를 LLM 이 질문과의 관련도 순으로 다시 줄 세운다 (listwise).
+"""재정렬: 검색 상위 후보를 질문과의 관련도 순으로 다시 줄 세운다.
+
+LLMReranker: LLM 이 후보 목록을 한 번에 보고 순서를 정한다 (listwise). 서비스용.
+CrossEncoderReranker: 로컬 cross-encoder(bge-reranker-v2-m3)가 질문 · 조문 쌍마다 점수를 매긴다.
+  CPU(6코어)에서 후보 20개에 약 50초라 서비스에는 못 쓰고, 평가에서 LLM 재정렬과 비교하는 용도다.
+
+LLM 재정렬:
 
 후보마다 「법령명」 조문 제목과 본문 앞부분(max_chars)만 보낸다. 본문 전체를 보내면 입력이
-1.7배로 늘고, 긴 입력에서 모델이 번호 일부만 쓰고 끝내는 일이 잦았다 (eval/eval_result/eval_round3.md).
+1.7배로 늘고, 긴 입력에서 모델이 번호 일부만 쓰고 끝내는 일이 잦았다 (eval/eval_result/eval_round3-1 (llm reranker).md).
 
 - 모델이 빠뜨린 번호는 원래 순서대로 뒤에 붙인다. 순서를 못 읽거나 호출이 실패하면 원래 순서를 쓴다.
 - 조문 바로가기(exact)는 재정렬하지 않는다. 사용자가 직접 지정한 조문이라 맨 앞에 둔다.
@@ -9,7 +15,7 @@
 
 import logging
 import re
-from typing import Protocol, TypeVar
+from typing import Any, Protocol, TypeVar
 
 from lawlens.generation.llm import LLM
 
@@ -31,6 +37,12 @@ class Candidate(Protocol):
 
 
 T = TypeVar("T", bound=Candidate)
+
+
+class Reranker(Protocol):
+    top: int
+
+    def rerank(self, query: str, articles: list[T]) -> list[T]: ...
 
 
 def parse_order(text: str, n: int) -> tuple[list[int], bool]:
@@ -91,4 +103,74 @@ class LLMReranker:
         order, complete = parse_order(text, len(head))
         if not complete:
             self.incomplete += 1
+        return [head[i] for i in order] + tail
+
+
+class PairScorer(Protocol):
+    """질문 · 지문 쌍의 관련도 점수. name 은 캐시 키에 쓴다 (모델 · 설정이 바뀌면 달라져야 한다)."""
+
+    name: str
+
+    def score(self, query: str, passages: list[str]) -> list[float]: ...
+
+
+class CrossEncoderScorer:
+    """bge-reranker-v2-m3 (FlagEmbedding). 처음 점수를 매길 때 모델을 불러온다 (2.2GB, 메모리 약 4GB).
+
+    threads 를 주면 torch 가 쓰는 CPU 코어 수를 제한한다 (프로세스 전체에 적용).
+    """
+
+    def __init__(
+        self,
+        model_name: str = "BAAI/bge-reranker-v2-m3",
+        max_length: int = 512,
+        batch_size: int = 32,
+        threads: int | None = None,
+    ) -> None:
+        self.model_name = model_name
+        self.max_length = max_length
+        self.batch_size = batch_size
+        self.threads = threads
+        self.name = f"{model_name}|max_length={max_length}"
+        self._model: Any = None
+
+    def _load(self) -> Any:
+        if self._model is None:
+            import torch
+            from FlagEmbedding import FlagReranker
+
+            if self.threads:
+                torch.set_num_threads(self.threads)
+            use_fp16 = torch.cuda.is_available()
+            self._model = FlagReranker(self.model_name, use_fp16=use_fp16)
+        return self._model
+
+    def score(self, query: str, passages: list[str]) -> list[float]:
+        out = self._load().compute_score(
+            [(query, p) for p in passages], max_length=self.max_length, batch_size=self.batch_size
+        )
+        return [float(x) for x in (out if isinstance(out, list) else [out])]
+
+
+def passage(a: Candidate) -> str:
+    return f"「{a.law_name}」 {a.label}\n{a.text}"
+
+
+class CrossEncoderReranker:
+    def __init__(self, scorer: PairScorer | None = None, top: int = 20) -> None:
+        self.scorer: PairScorer = scorer or CrossEncoderScorer()
+        self.top = top
+        self.failures = 0
+
+    def rerank(self, query: str, articles: list[T]) -> list[T]:
+        head, tail = articles[: self.top], articles[self.top :]
+        if len(head) < 2:
+            return articles
+        try:
+            scores = self.scorer.score(query, [passage(a) for a in head])
+        except Exception:
+            self.failures += 1
+            log.warning("cross-encoder 재정렬 실패, 원래 순서로 반환: %r", query, exc_info=True)
+            return articles
+        order = sorted(range(len(head)), key=lambda i: -scores[i])  # 같은 점수면 원래 순서
         return [head[i] for i in order] + tail

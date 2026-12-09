@@ -16,7 +16,7 @@ from pymilvus import MilvusClient
 from lawlens.indexing.milvus_schema import LAW_COLLECTION, LAW_OUTPUT_FIELDS
 from lawlens.retrieval.hybrid import SearchHit, SearchMode, build_filter, quote
 from lawlens.retrieval.query import parse_query
-from lawlens.retrieval.rerank import LLMReranker
+from lawlens.retrieval.rerank import Reranker
 from lawlens.retrieval.rewrite import QueryRewriter
 from lawlens.timeutil import MAX_DATE, parse_yyyymmdd, today_kst
 
@@ -128,7 +128,7 @@ class SearchService:
     """searcher 를 바로 주거나, 무거운 경우 searcher_factory 로 처음 쓸 때 만든다.
 
     rewriter 를 주면 질의를 법률 용어로 바꿔 쓴 검색어도 함께 검색한다 (LLM 호출 1회 추가).
-    reranker 를 주면 상위 reranker.top 개를 LLM 으로 다시 줄 세운다 (LLM 호출 1회 추가).
+    reranker 를 주면 상위 reranker.top 개를 다시 줄 세운다 (LLMReranker 면 LLM 호출 1회 추가).
     limit 이 top 보다 작아도 top 개를 받아 재정렬한 뒤 limit 개만 돌려준다.
     """
 
@@ -140,7 +140,7 @@ class SearchService:
         searcher_factory: Callable[[], Searcher] | None = None,
         collection: str = LAW_COLLECTION,
         rewriter: QueryRewriter | None = None,
-        reranker: LLMReranker | None = None,
+        reranker: Reranker | None = None,
     ) -> None:
         if (searcher is None) == (searcher_factory is None):
             raise ValueError("searcher 와 searcher_factory 중 하나만 주어야 합니다")

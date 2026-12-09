@@ -12,13 +12,18 @@ from typing import Any, Protocol
 
 from eval.dataset import EvalItem
 from eval.scoring.embed_cache import EmbeddingCache
-from eval.scoring.llm_cache import CachedLLM
 from eval.scoring.metrics import hit_at_k, mean, ndcg_at_k, percentile, recall_at_k, reciprocal_rank
 from lawlens.retrieval.hybrid import SearchMode
 from lawlens.retrieval.service import SearchResponse
 
 KS = (1, 5, 10, 20)
 TOP = max(KS)
+
+
+class SavesTime(Protocol):
+    """캐시로 아낀 시간(ms). 평가가 검색마다 0 으로 되돌리고, 검색 뒤 took_ms 에 더한다."""
+
+    saved_ms: int
 
 
 class Service(Protocol):
@@ -78,9 +83,9 @@ def run(
     progress: Callable[[str], None] | None = None,
     encoder: EmbeddingCache | None = None,
     every: int = 10,
-    llms: Sequence[CachedLLM] = (),
+    caches: Sequence[SavesTime] = (),
 ) -> list[ItemResult]:
-    """encoder · llms 캐시를 쓰면 캐시로 아낀 시간을 took_ms 에 다시 더해 서비스 기준 지연시간으로 맞춘다."""
+    """encoder · caches(LLM 응답, 재정렬 점수)를 쓰면 캐시로 아낀 시간을 took_ms 에 다시 더해 서비스 기준 지연시간으로 맞춘다."""
     out: list[ItemResult] = []
     modes = list(modes)
     for name, items in datasets.items():
@@ -90,14 +95,14 @@ def run(
             if not gains:
                 continue  # 정답을 하나도 law_id 로 못 바꾼 문항
             for mode in modes:
-                caches = [c for c in (encoder, *llms) if c is not None]
-                for c in caches:
+                savers = [c for c in (encoder, *caches) if c is not None]
+                for c in savers:
                     c.saved_ms = 0
                 resp = service.search(
                     it.query, limit=TOP, as_of=it.as_of, kinds=it.kinds, mode=mode
                 )
                 retrieved = ranking(resp)
-                took = resp.took_ms + sum(c.saved_ms for c in caches)
+                took = resp.took_ms + sum(c.saved_ms for c in savers)
                 out.append(
                     ItemResult(
                         dataset=name,

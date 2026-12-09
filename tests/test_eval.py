@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from eval.dataset import EvalItem, Gold, load_jsonl, resolve_law_ids, save_jsonl
+from eval.dataset import EvalItem, Gold, load_jsonl, pin_as_of, resolve_law_ids, save_jsonl
 from eval.golden.build_expc import build as build_expc
 from eval.golden.build_expc import extract_refs, mask
 from eval.golden.build_synth import Sample, _leaks
@@ -208,3 +208,12 @@ def test_synth_build_keep_and_types() -> None:
     assert {it.type for it in items} == {"synth_situation", "synth_term"}
     assert all(it.gold[0].grade == 2 and it.source == "synth" for it in items)
     assert "L0" not in {it.gold[0].law_id for it in items}
+
+
+def test_pin_as_of_fills_only_missing_dates() -> None:
+    items = [
+        EvalItem("a", "질문", [Gold("1", law_name="민법")]),
+        EvalItem("b", "질문", [Gold("1", law_name="민법")], as_of=date(2020, 1, 1)),
+    ]
+    assert pin_as_of(items, date(2026, 12, 7)) == 1
+    assert [it.as_of for it in items] == [date(2026, 12, 7), date(2020, 1, 1)]

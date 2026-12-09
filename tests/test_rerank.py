@@ -1,9 +1,15 @@
 from dataclasses import dataclass
 from datetime import date
+from pathlib import Path
 from typing import Any
 
+import pytest
+
+from eval.scoring.llm_cache import CachedLLM
+from eval.scoring.rerank_cache import CachedScorer
+from lawlens.generation.llm import LLMError
 from lawlens.retrieval.hybrid import SearchHit
-from lawlens.retrieval.rerank import LLMReranker, parse_order
+from lawlens.retrieval.rerank import CrossEncoderReranker, LLMReranker, parse_order
 from lawlens.retrieval.service import SearchService
 
 
@@ -108,3 +114,56 @@ def test_service_reranks_top_then_cuts_to_limit() -> None:
     # limit 3 이어도 상위 20개를 받아 재정렬한 뒤 3개만 돌려준다
     assert [a.article_no for a in resp.results] == ["20", "19", "1"]
     assert searcher.kw["limit"] == 20 * 3
+
+
+class FakeScorer:
+    name = "fake|max_length=512"
+
+    def __init__(self, scores: dict[str, float]) -> None:
+        self.scores = scores
+        self.calls: list[list[str]] = []
+
+    def score(self, query: str, passages: list[str]) -> list[float]:
+        self.calls.append(passages)
+        return [self.scores[p.split(" ")[0]] for p in passages]
+
+
+def test_cross_encoder_sorts_top_by_score_and_keeps_ties_in_order() -> None:
+    items = arts(4)
+    scorer = FakeScorer({"「법1」": 0.1, "「법2」": 0.9, "「법3」": 0.1, "「법4」": 5.0})
+    out = CrossEncoderReranker(scorer, top=3).rerank("질문", items)
+    assert [a.law_name for a in out] == ["법2", "법1", "법3", "법4"]  # 4번은 top 밖이라 그대로
+    assert scorer.calls[0][0] == "「법1」 제1조\n" + "가" * 1000  # 본문 전체를 넘긴다
+
+
+def test_cached_scorer_resumes_from_file_and_reports_saved_time(tmp_path: Path) -> None:
+    path = tmp_path / "scores.sqlite"
+    passages = ["「법1」 a", "「법2」 b"]
+    inner = FakeScorer({"「법1」": 1.0, "「법2」": 2.0})
+    first = CachedScorer(inner, path)
+    assert first.score("q", passages) == [1.0, 2.0]
+    assert first.new_pairs == 2
+    first.close()
+
+    inner2 = FakeScorer({"「법1」": 9.0, "「법2」": 9.0, "「법3」": 3.0})
+    again = CachedScorer(inner2, path)
+    assert again.score("q", [*passages, "「법3」 c"]) == [1.0, 2.0, 3.0]
+    assert inner2.calls == [["「법3」 c"]]  # 저장된 쌍은 다시 계산하지 않는다
+    assert (again.hit_pairs, again.new_pairs) == (2, 1)
+    assert again.saved_ms >= 0
+    again.close()
+
+
+def test_cached_llm_offline_never_calls_and_has_checks_store(tmp_path: Path) -> None:
+    path = tmp_path / "llm.jsonl"
+    online = CachedLLM(FakeLLM("응답"), path)
+    online.complete("sys", "질문", max_tokens=10, reasoning_effort="low")
+    online.close()
+
+    inner = FakeLLM("새 응답")
+    off = CachedLLM(inner, path, offline=True)
+    assert off.has("sys", "질문", 10, "low") and not off.has("sys", "다른 질문", 10, "low")
+    assert off.complete("sys", "질문", max_tokens=10, reasoning_effort="low") == "응답"
+    with pytest.raises(LLMError):
+        off.complete("sys", "다른 질문", max_tokens=10, reasoning_effort="low")
+    assert inner.calls == []

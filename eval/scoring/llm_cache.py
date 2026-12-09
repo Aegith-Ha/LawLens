@@ -21,7 +21,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import IO
 
-from lawlens.generation.llm import LLM
+from lawlens.generation.llm import LLM, LLMError
 
 DEFAULT_PATH = Path("eval/llm_responses.jsonl")
 
@@ -35,10 +35,18 @@ class CachedLLM:
     """LLM 을 감싸 complete() 결과를 저장 · 재사용한다. path 가 None 이면 메모리에만 둔다.
 
     refresh 면 저장된 응답을 읽지 않고 새로 호출해 파일 끝에 덧붙인다 (이후로는 새 응답이 쓰인다).
+    offline 이면 저장된 응답이 없을 때 LLM 을 부르지 않고 LLMError 를 낸다 (비용이 들지 않게).
     """
 
-    def __init__(self, inner: LLM, path: Path | None = DEFAULT_PATH, refresh: bool = False) -> None:
+    def __init__(
+        self,
+        inner: LLM,
+        path: Path | None = DEFAULT_PATH,
+        refresh: bool = False,
+        offline: bool = False,
+    ) -> None:
         self.inner = inner
+        self.offline = offline
         self.model = inner.model
         self.path = path
         self._mem: dict[str, tuple[str, int]] = {}
@@ -52,6 +60,11 @@ class CachedLLM:
         self.saved_ms = 0
         self.hits = 0
         self.misses = 0
+
+    def has(
+        self, system: str, user: str, max_tokens: int = 2048, reasoning_effort: str | None = None
+    ) -> bool:
+        return make_key(self.model, reasoning_effort, max_tokens, system, user) in self._mem
 
     def complete(
         self,
@@ -67,6 +80,8 @@ class CachedLLM:
                 self.hits += 1
                 self.saved_ms += cached[1]
                 return cached[0]
+        if self.offline:
+            raise LLMError("저장된 LLM 응답이 없습니다 (offline 이라 새로 호출하지 않음)")
         # 실패(예외)는 저장하지 않는다. 다음 실행 때 다시 호출한다.
         started = time.perf_counter()
         text: str = self.inner.complete(system, user, max_tokens, reasoning_effort)

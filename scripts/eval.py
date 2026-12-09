@@ -13,6 +13,7 @@
   # 평가 실행 (결과: eval/reports/<시각>/report.md, items.jsonl)
   uv run python -m scripts.eval run eval/datasets/expc.jsonl eval/datasets/synth.jsonl
   uv run python -m scripts.eval run eval/datasets/expc.jsonl --modes hybrid,dense,sparse --sample 100
+  # 검색 기준 날짜는 eval/dataset.py 의 EVAL_AS_OF 로 고정된다 (회차끼리 같은 법령으로 비교). --as-of 로 바꿀 수 있다
 
 평가셋 형식은 eval/dataset.py 참고.
 """
@@ -22,12 +23,13 @@ import logging
 import random
 from collections.abc import Iterator
 from contextlib import contextmanager
+from datetime import date
 from pathlib import Path
 from typing import Any
 
 import typer
 
-from eval.dataset import EvalItem, load_jsonl, resolve_law_ids, save_jsonl
+from eval.dataset import EVAL_AS_OF, EvalItem, load_jsonl, pin_as_of, resolve_law_ids, save_jsonl
 from eval.golden.catalog import LawCatalog
 from eval.scoring.embed_cache import DEFAULT_PATH as EMBED_CACHE
 from eval.scoring.embed_cache import EmbeddingCache
@@ -36,7 +38,9 @@ from eval.scoring.runner import run as run_eval
 from eval.scoring.runner import summarize, to_markdown, write_report
 from lawlens.config import get_settings
 from lawlens.retrieval.hybrid import HybridSearcher, SearchMode
+from lawlens.retrieval.rerank import CrossEncoderReranker, CrossEncoderScorer, LLMReranker
 from lawlens.storage.db import get_sessionmaker
+from lawlens.timeutil import today_kst
 
 app = typer.Typer(add_completion=False, no_args_is_help=True)
 DATASETS = Path("eval/datasets")
@@ -73,6 +77,12 @@ def run(
     modes: str = typer.Option("hybrid,dense,sparse", help="검색 방식 (쉼표로 조합)"),
     sample: int | None = typer.Option(None, help="데이터셋마다 무작위로 이만큼만 (빠른 확인용)"),
     seed: int = typer.Option(0, help="--sample 난수 시드"),
+    as_of: str = typer.Option(
+        EVAL_AS_OF.isoformat(),
+        "--as-of",
+        help="검색 기준 날짜 (YYYY-MM-DD). 문항에 as_of 가 없으면 이 날짜의 현행 법령으로 검색한다."
+        " 회차끼리 비교하려면 바꾸지 않는다. 'today' 면 실행한 날",
+    ),
     out: Path = typer.Option(Path("eval/reports"), help="결과 폴더"),
     cache: Path = typer.Option(EMBED_CACHE, help="질의 임베딩 캐시 파일"),
     no_cache: bool = typer.Option(False, "--no-cache", help="질의 임베딩을 파일에 저장하지 않음"),
@@ -88,7 +98,21 @@ def run(
     rerank: bool = typer.Option(
         False, "--rerank", help="검색 상위 후보를 LLM 으로 다시 줄 세움 (LLM 호출, 유료)"
     ),
-    rerank_top: int = typer.Option(20, help="LLM 으로 재정렬할 상위 후보 수"),
+    rerank_local: bool = typer.Option(
+        False,
+        "--rerank-local",
+        help="검색 상위 후보를 로컬 cross-encoder(bge-reranker-v2-m3)로 다시 줄 세움 (CPU, 느림)",
+    ),
+    rerank_top: int = typer.Option(20, help="재정렬할 상위 후보 수"),
+    rerank_max_length: int = typer.Option(512, help="--rerank-local 의 질의+조문 최대 토큰 수"),
+    threads: int | None = typer.Option(
+        None, help="torch 가 쓰는 CPU 코어 수 (기본: 전부). 다른 작업과 같이 돌릴 때 줄인다"
+    ),
+    llm_offline: bool = typer.Option(
+        False,
+        "--llm-offline",
+        help="저장된 LLM 응답만 씀. 바꿔 쓰기 응답이 하나라도 없으면 시작하지 않음 (비용 0 보장)",
+    ),
     llm_cache: Path = typer.Option(
         LLM_CACHE, help="LLM 응답 저장 파일 (git 에 커밋. 같은 호출은 다시 쓴다)"
     ),
@@ -100,12 +124,22 @@ def run(
 ) -> None:
     """평가셋으로 검색해 Recall@k · MRR · nDCG 등을 계산한다."""
     _quiet_logs()
+    if rerank and rerank_local:
+        raise typer.BadParameter("--rerank 와 --rerank-local 은 하나만 쓴다")
+    if threads:
+        import os
+
+        import torch
+
+        os.environ["TOKENIZERS_PARALLELISM"] = "false"  # 토크나이저가 코어를 다 쓰지 않게
+        torch.set_num_threads(threads)
     from lawlens.api.deps import get_search_service
 
     mode_list = [SearchMode(m.strip()) for m in modes.split(",") if m.strip()]
+    base_date = today_kst() if as_of == "today" else date.fromisoformat(as_of)
     loaded: dict[str, list[EvalItem]] = {}
     with get_sessionmaker()() as session:
-        catalog = LawCatalog.load(session)
+        catalog = LawCatalog.load(session, base_date)
     for path in datasets:
         items = load_jsonl(path)
         missing = resolve_law_ids(items, catalog.law_id)
@@ -113,6 +147,7 @@ def run(
             typer.echo(f"{path.name}: 법령명을 찾지 못한 정답 {len(missing)}개 (예: {missing[:3]})")
         if sample and len(items) > sample:
             items = random.Random(seed).sample(items, sample)
+        pin_as_of(items, base_date)
         loaded[path.stem] = items
         typer.echo(f"{path.name}: {len(items)}문항")
 
@@ -129,19 +164,42 @@ def run(
         from lawlens.generation.llm import get_llm
         from lawlens.retrieval.rewrite import QueryRewriter
 
-        cached_llm = CachedLLM(get_llm(), llm_cache, refresh=refresh_llm_cache)
-        service.rewriter = QueryRewriter(cached_llm, n=rewrite_n)
+        cached_llm = CachedLLM(get_llm(), llm_cache, refresh=refresh_llm_cache, offline=llm_offline)
+        rw = QueryRewriter(cached_llm, n=rewrite_n)
+        service.rewriter = rw
+        if llm_offline:
+            from lawlens.retrieval.rewrite import SYSTEM as REWRITE_SYSTEM
+
+            missing = [
+                it.query
+                for items in loaded.values()
+                for it in items
+                if not cached_llm.has(
+                    REWRITE_SYSTEM.format(n=rw.n), it.query, rw.max_tokens, rw.reasoning_effort
+                )
+            ]
+            if missing:
+                typer.echo(
+                    f"저장된 바꿔 쓰기 응답이 없는 질의 {len(missing)}개 (예: {missing[:2]})"
+                )
+                raise typer.Exit(1)
     if rerank:
         from eval.scoring.llm_cache import CachedLLM
         from lawlens.generation.llm import OpenAILLM, get_llm
-        from lawlens.retrieval.rerank import LLMReranker
 
         base = get_llm()
         # 토큰 사용량을 바꿔 쓰기와 따로 세려고 클라이언트만 같이 쓰는 인스턴스를 만든다
         inner = OpenAILLM(base.model, client=base._client) if isinstance(base, OpenAILLM) else base
-        rerank_llm = CachedLLM(inner, llm_cache, refresh=refresh_llm_cache)
+        rerank_llm = CachedLLM(inner, llm_cache, refresh=refresh_llm_cache, offline=llm_offline)
         service.reranker = LLMReranker(rerank_llm, top=rerank_top)
+    scorer = None
+    if rerank_local:
+        from eval.scoring.rerank_cache import CachedScorer
+
+        scorer = CachedScorer(CrossEncoderScorer(max_length=rerank_max_length, threads=threads))
+        service.reranker = CrossEncoderReranker(scorer, top=rerank_top)
     llms = [c for c in (cached_llm, rerank_llm) if c is not None]
+    caches: list[Any] = [*llms, *([scorer] if scorer is not None else [])]
     try:
         with _embedding_cache(service, None if no_cache else cache, refresh_cache) as embed_cache:
             results = run_eval(
@@ -150,10 +208,10 @@ def run(
                 mode_list,
                 progress=typer.echo,
                 encoder=embed_cache,
-                llms=llms,
+                caches=caches,
             )
     finally:
-        for c in llms:
+        for c in caches:
             c.close()
     summaries = summarize(results)
     config: dict[str, Any] = {
@@ -162,6 +220,7 @@ def run(
         "embedding_model": get_settings().embedding_model,
         "sample": sample,
         "seed": seed,
+        "as_of": base_date.isoformat(),
         "embedding_cache": None if no_cache else str(cache),
     }
     if isinstance(searcher, HybridSearcher):
@@ -182,7 +241,7 @@ def run(
             "output_tokens": getattr(inner, "output_tokens", None),
         }
         typer.echo(f"질의 바꿔 쓰기: {config['rewrite']}")
-    if rerank and rerank_llm is not None and service.reranker is not None:
+    if rerank and rerank_llm is not None and isinstance(service.reranker, LLMReranker):
         inner = rerank_llm.inner
         rr = service.reranker
         config["rerank"] = {
@@ -199,6 +258,17 @@ def run(
             "output_tokens": getattr(inner, "output_tokens", None),
         }
         typer.echo(f"LLM 재정렬: {config['rerank']}")
+    if rerank_local and scorer is not None and isinstance(service.reranker, CrossEncoderReranker):
+        config["rerank_local"] = {
+            "model": scorer.name,
+            "top": rerank_top,
+            "threads": threads,
+            "cached_pairs": scorer.hit_pairs,
+            "new_pairs": scorer.new_pairs,
+            "compute_min": round(scorer.compute_ms / 60000, 1),
+            "failures": service.reranker.failures,
+        }
+        typer.echo(f"로컬 재정렬: {config['rerank_local']}")
     report_dir = write_report(results, summaries, out, config)
     typer.echo("\n" + to_markdown(summaries))
     typer.echo(f"\n결과: {report_dir}/report.md")
