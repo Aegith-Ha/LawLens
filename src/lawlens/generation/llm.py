@@ -3,7 +3,7 @@
     from lawlens.generation.llm import get_llm
     text = get_llm().complete(system="...", user="...")
 
-제공사와 모델은 .env 의 LLM_PROVIDER · LLM_MODEL 로 고른다. 현재 구현: openai.
+제공사와 모델은 .env 의 LLM_PROVIDER · LLM_MODEL 로 고른다. 현재 구현: openai, anthropic.
 """
 
 from functools import lru_cache
@@ -96,6 +96,81 @@ class OpenAILLM:
         return text
 
 
+class AnthropicLLM:
+    """Anthropic Messages API 구현체 (예: claude-haiku-5-5).
+
+    reasoning_effort 는 OpenAI 와 같은 이름을 받는다. "none" 이면 생각하기(thinking)를 끄고
+    effort 를 low 로 둔다. low · medium · high 는 output_config.effort 로 그대로 넘긴다.
+    안전 분류기 거절(stop_reason=refusal)과 max_tokens 잘림은 LLMError 로 알린다.
+    """
+
+    def __init__(
+        self,
+        model: str,
+        api_key: str | None = None,
+        reasoning_effort: str | None = None,
+        client: Any = None,
+    ) -> None:
+        if client is None:
+            if not api_key:
+                raise LLMError("ANTHROPIC_API_KEY 가 설정되지 않았습니다 (.env 확인)")
+            import anthropic
+
+            client = anthropic.Anthropic(api_key=api_key)
+        self._client = client
+        self.model = model
+        self.reasoning_effort = reasoning_effort
+        self.calls = 0
+        self.input_tokens = 0
+        self.output_tokens = 0
+
+    def complete(
+        self,
+        system: str,
+        user: str,
+        max_tokens: int = 2048,
+        reasoning_effort: str | None = None,
+    ) -> str:
+        kwargs: dict[str, Any] = {
+            "model": self.model,
+            "max_tokens": max_tokens,
+            "system": system,
+            "messages": [{"role": "user", "content": user}],
+        }
+        effort = reasoning_effort or self.reasoning_effort
+        if effort == "none":
+            kwargs["thinking"] = {"type": "disabled"}
+            kwargs["output_config"] = {"effort": "low"}
+        elif effort:
+            kwargs["output_config"] = {"effort": effort}
+
+        resp = self._client.messages.create(**kwargs)
+        self.calls += 1
+        usage = getattr(resp, "usage", None)
+        if usage is not None:
+            self.input_tokens += usage.input_tokens
+            self.output_tokens += usage.output_tokens
+
+        if resp.stop_reason == "refusal":
+            raise LLMError("안전 분류기가 응답을 거절했습니다 (stop_reason=refusal)")
+        if resp.stop_reason == "max_tokens":
+            raise LLMError("응답이 중간에 끊겼습니다 (max_tokens). max_tokens 를 늘려 보세요.")
+        text = "".join(b.text for b in resp.content if b.type == "text")
+        if not text.strip():
+            raise LLMError(f"빈 응답 (stop_reason={resp.stop_reason})")
+        return text
+
+
+def make_llm(model: str, reasoning_effort: str | None = None) -> LLM:
+    """모델 이름으로 제공사를 정해 만든다 (claude-* 는 anthropic, 나머지는 openai)."""
+    s = get_settings()
+    if model.startswith("claude"):
+        key = s.anthropic_api_key.get_secret_value() if s.anthropic_api_key else None
+        return AnthropicLLM(model, api_key=key, reasoning_effort=reasoning_effort)
+    key = s.openai_api_key.get_secret_value() if s.openai_api_key else None
+    return OpenAILLM(model, api_key=key, reasoning_effort=reasoning_effort)
+
+
 @lru_cache
 def get_llm() -> LLM:
     """설정(.env)에 맞는 LLM 을 만든다. 프로세스당 하나를 재사용한다."""
@@ -103,4 +178,7 @@ def get_llm() -> LLM:
     if s.llm_provider == "openai":
         key = s.openai_api_key.get_secret_value() if s.openai_api_key else None
         return OpenAILLM(s.llm_model, api_key=key, reasoning_effort=s.llm_reasoning_effort)
-    raise LLMError(f"지원하지 않는 LLM_PROVIDER: {s.llm_provider!r} (현재: openai)")
+    if s.llm_provider == "anthropic":
+        key = s.anthropic_api_key.get_secret_value() if s.anthropic_api_key else None
+        return AnthropicLLM(s.llm_model, api_key=key, reasoning_effort=s.llm_reasoning_effort)
+    raise LLMError(f"지원하지 않는 LLM_PROVIDER: {s.llm_provider!r} (현재: openai, anthropic)")

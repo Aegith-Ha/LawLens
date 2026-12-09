@@ -3,7 +3,7 @@ from typing import Any
 
 import pytest
 
-from lawlens.generation.llm import LLMError, OpenAILLM
+from lawlens.generation.llm import AnthropicLLM, LLMError, OpenAILLM
 
 
 class FakeResponses:
@@ -59,3 +59,42 @@ def test_empty_response_raises() -> None:
 def test_missing_api_key_raises() -> None:
     with pytest.raises(LLMError, match="OPENAI_API_KEY"):
         OpenAILLM("gpt-5.4-mini", api_key=None)
+
+
+class FakeMessages:
+    def __init__(self, resp: Any) -> None:
+        self.resp = resp
+        self.kwargs: dict[str, Any] = {}
+
+    def create(self, **kwargs: Any) -> Any:
+        self.kwargs = kwargs
+        return self.resp
+
+
+def _claude(stop: str = "end_turn", text: str = "3,1,2") -> tuple[AnthropicLLM, FakeMessages]:
+    resp = SimpleNamespace(
+        stop_reason=stop,
+        content=[SimpleNamespace(type="text", text=text)],
+        usage=SimpleNamespace(input_tokens=100, output_tokens=5),
+    )
+    fake = FakeMessages(resp)
+    return AnthropicLLM("claude-haiku-5-5", client=SimpleNamespace(messages=fake)), fake
+
+
+def test_anthropic_none_effort_disables_thinking_and_counts_tokens() -> None:
+    llm, fake = _claude()
+    assert llm.complete("sys", "질문", max_tokens=64, reasoning_effort="none") == "3,1,2"
+    assert fake.kwargs["thinking"] == {"type": "disabled"}
+    assert fake.kwargs["output_config"] == {"effort": "low"}
+    assert fake.kwargs["system"] == "sys" and fake.kwargs["max_tokens"] == 64
+    assert (llm.calls, llm.input_tokens, llm.output_tokens) == (1, 100, 5)
+
+    llm.complete("sys", "질문", reasoning_effort="medium")
+    assert "thinking" not in fake.kwargs and fake.kwargs["output_config"] == {"effort": "medium"}
+
+
+@pytest.mark.parametrize("stop", ["refusal", "max_tokens"])
+def test_anthropic_refusal_and_truncation_raise(stop: str) -> None:
+    llm, _ = _claude(stop=stop)
+    with pytest.raises(LLMError):
+        llm.complete("sys", "질문")

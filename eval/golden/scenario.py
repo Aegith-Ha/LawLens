@@ -153,6 +153,18 @@ def generate_codex(model: str | None = None, log_dir: Path | None = None) -> Gen
     return gen
 
 
+def generate_claude_code(model: str | None = None, log_dir: Path | None = None) -> GenFn:
+    """Claude Code CLI 로 생성 (eval.golden.claude_code 참고, 구독 사용량 · API 키 안 씀)."""
+    from eval.golden.claude_code import run_json
+
+    def gen(area: Area, n: int) -> list[Scenario]:
+        log = log_dir / f"{area.key}.log" if log_dir else None
+        out: list[Scenario] = run_json(prompt(area, n), SCHEMA, model, log=log)["scenarios"]
+        return out
+
+    return gen
+
+
 def from_answers(path: Path) -> GenFn:
     """{분야 key: [상황...]} 파일 (생성 결과를 저장해 둔 것)."""
     data: dict[str, list[Scenario]] = json.loads(path.read_text("utf-8"))
@@ -239,15 +251,17 @@ def law_names_for_leak(names: list[str]) -> list[str]:
 
 
 def build(
-    generated: dict[str, list[Scenario]], law_names: list[str], generator: str
+    generated: dict[str, list[Scenario]], law_names: list[str], generator: str, prefix: str = "scn"
 ) -> tuple[list[EvalItem], dict[str, int], list[dict[str, Any]]]:
-    """→ (평가셋, 통계, 검토용 행). 유출된 질의는 빼고, 질의가 하나도 안 남은 상황은 뺀다."""
+    """→ (평가셋, 통계, 검토용 행). 유출된 질의는 빼고, 질의가 하나도 안 남은 상황은 뺀다.
+
+    prefix 는 상황 id 앞부분이다. 생성기가 다른 셋을 합칠 때 id 가 겹치지 않게 바꾼다."""
     items: list[EvalItem] = []
     review: list[dict[str, Any]] = []
     stats: Counter[str] = Counter()
     for area in AREAS:
         for i, s in enumerate(generated.get(area.key, []), start=1):
-            case = f"scn-{area.key}-{i:02d}"
+            case = f"{prefix}-{area.key}-{i:02d}"
             stats["scenarios"] += 1
             row: dict[str, Any] = {"case": case, "area": area.name, **s}
             kept = 0

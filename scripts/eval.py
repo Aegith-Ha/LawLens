@@ -104,6 +104,10 @@ def run(
         help="검색 상위 후보를 로컬 cross-encoder(bge-reranker-v2-m3)로 다시 줄 세움 (CPU, 느림)",
     ),
     rerank_top: int = typer.Option(20, help="재정렬할 상위 후보 수"),
+    rerank_model: str | None = typer.Option(
+        None,
+        help="--rerank 에 쓸 모델 (기본: LLM_MODEL). claude-* 는 Anthropic, 나머지는 OpenAI",
+    ),
     rerank_max_length: int = typer.Option(512, help="--rerank-local 의 질의+조문 최대 토큰 수"),
     threads: int | None = typer.Option(
         None, help="torch 가 쓰는 CPU 코어 수 (기본: 전부). 다른 작업과 같이 돌릴 때 줄인다"
@@ -126,6 +130,8 @@ def run(
     _quiet_logs()
     if rerank and rerank_local:
         raise typer.BadParameter("--rerank 와 --rerank-local 은 하나만 쓴다")
+    if rerank_model and not rerank:
+        raise typer.BadParameter("--rerank-model 은 --rerank 와 함께 쓴다")
     if threads:
         import os
 
@@ -185,11 +191,17 @@ def run(
                 raise typer.Exit(1)
     if rerank:
         from eval.scoring.llm_cache import CachedLLM
-        from lawlens.generation.llm import OpenAILLM, get_llm
+        from lawlens.generation.llm import LLM, OpenAILLM, get_llm, make_llm
 
         base = get_llm()
-        # 토큰 사용량을 바꿔 쓰기와 따로 세려고 클라이언트만 같이 쓰는 인스턴스를 만든다
-        inner = OpenAILLM(base.model, client=base._client) if isinstance(base, OpenAILLM) else base
+        inner: LLM
+        if rerank_model and rerank_model != base.model:
+            inner = make_llm(rerank_model)
+        elif isinstance(base, OpenAILLM):
+            # 토큰 사용량을 바꿔 쓰기와 따로 세려고 클라이언트만 같이 쓰는 인스턴스를 만든다
+            inner = OpenAILLM(base.model, client=base._client)
+        else:
+            inner = base
         rerank_llm = CachedLLM(inner, llm_cache, refresh=refresh_llm_cache, offline=llm_offline)
         service.reranker = LLMReranker(rerank_llm, top=rerank_top)
     scorer = None
@@ -302,10 +314,21 @@ def build_synth(
     keep: int = typer.Option(None, help="쓸 수 있는 조문을 표본 순서대로 이만큼만 남김"),
     seed: str = typer.Option("lawlens-eval-v1", help="표본 시드 (같으면 같은 조문)"),
     backend: str = typer.Option(
-        "claude", help="생성기: claude (Anthropic API) | codex (Codex CLI)"
+        "claude",
+        help="생성기: claude (Anthropic API, 유료) | codex (Codex CLI) | claude-code (Claude Code CLI, 구독)",
     ),
-    model: str = typer.Option(None, help="생성 모델 (codex 만. 기본: codex 설정값)"),
+    model: str = typer.Option(
+        None, help="생성 모델 (codex · claude-code. 기본: codex 설정값 / claude-code 는 opus)"
+    ),
     workers: int = typer.Option(4, help="동시 요청 수"),
+    prefix: str = typer.Option("synth", help="문항 id 앞부분 (다른 생성기 셋과 겹치지 않게)"),
+    articles_from: Path = typer.Option(
+        None,
+        help="표본을 새로 뽑지 않고 이 평가셋의 핵심 정답 조문을 쓴다 (같은 조문으로 생성기만 바꿔 비교)",
+    ),
+    articles_as_of: str = typer.Option(
+        None, help="--articles-from 조문 본문의 기준 날짜 (YYYY-MM-DD, 기본: 오늘)"
+    ),
     output: Path = typer.Option(DATASETS / "synth.jsonl", help="저장 경로"),
 ) -> None:
     """평가셋 B: 현행 조문을 뽑아 질문을 만든다. 정답 seed = 원래 조문 (pool · judge 로 다듬는다).
@@ -319,14 +342,38 @@ def build_synth(
     if backend == "codex":
         gen = B.generate_codex(model, log_dir=Path(".cache/codex_synth"))
         label = f"codex:{model or 'default'}"
+    elif backend == "claude-code":
+        cc_model = model or "opus"
+        gen = B.generate_claude_code(cc_model, log_dir=Path(".cache/claude_code_synth"))
+        label = f"claude-code:{cc_model}"
     elif backend == "claude":
         gen, label = partial(B.generate_one, _anthropic_client()), B.MODEL
     else:
         raise typer.BadParameter(f"backend: {backend}")
     with get_sessionmaker()() as session:
-        samples = B.sample_articles(session, n, seed)
+        if articles_from:
+            src = load_jsonl(articles_from)
+            resolve_law_ids(src, LawCatalog.load(session).law_id)
+            want = {
+                (g.law_id, g.article_no) for it in src for g in it.gold if g.grade == 2 and g.law_id
+            }
+            d = date.fromisoformat(articles_as_of) if articles_as_of else today_kst()
+            samples = B.load_articles(session, want, d)
+            typer.echo(
+                f"{articles_from.name} 핵심 조문 {len(want)}개 중 {len(samples)}개 ({d} 본문)"
+            )
+        else:
+            samples = B.sample_articles(session, n, seed)
     typer.echo(f"조문 {len(samples)}개 → {label} 로 질문 생성")
-    items, stats = B.build(samples, gen, workers=workers, progress=typer.echo, keep=keep)
+    items, stats = B.build(
+        samples,
+        gen,
+        workers=workers,
+        progress=typer.echo,
+        keep=keep,
+        prefix=prefix,
+        generator=label,
+    )
     saved = save_jsonl(items, output)
     typer.echo(f"{stats}\n→ {output} ({saved}문항)")
 
@@ -382,8 +429,13 @@ def rewrite_expc(
 @app.command()
 def scenario(
     per_area: int = typer.Option(6, help="분야마다 만들 상황 수 (분야 15개)"),
-    model: str = typer.Option(None, help="생성 모델 (codex. 기본: codex 설정값)"),
+    backend: str = typer.Option(
+        "codex",
+        help="생성기: codex (Codex CLI) | claude-code (Claude Code CLI, 구독 · API 키 안 씀)",
+    ),
+    model: str = typer.Option(None, help="생성 모델 (기본: codex 설정값 / claude-code 는 opus)"),
     workers: int = typer.Option(3, help="동시 요청 수"),
+    prefix: str = typer.Option("scn", help="상황 id 앞부분 (다른 생성기 셋과 겹치지 않게)"),
     output: Path = typer.Option(DATASETS / "scenario.jsonl", help="저장 경로"),
     answers: Path = typer.Option(
         None, help="생성기 대신 저장해 둔 생성 결과 JSON ({분야: [상황...]})"
@@ -399,15 +451,21 @@ def scenario(
     raw = output.with_name(output.name.removesuffix(".jsonl") + ".answers.json")
     if answers:
         gen, label = S.from_answers(answers), str(answers)
-    else:
+    elif backend == "codex":
         gen = S.generate_codex(model, log_dir=Path(".cache/codex_scenario"))
         label = f"codex:{model or 'default'}"
+    elif backend == "claude-code":
+        cc_model = model or "opus"
+        gen = S.generate_claude_code(cc_model, log_dir=Path(".cache/claude_code_scenario"))
+        label = f"claude-code:{cc_model}"
+    else:
+        raise typer.BadParameter(f"backend: {backend}")
     generated = S.generate_all(gen, per_area, workers, typer.echo)
     if not answers:
         raw.write_text(json.dumps(generated, ensure_ascii=False, indent=1) + "\n", "utf-8")
     with get_sessionmaker()() as session:
         names = S.law_names_for_leak(list(LawCatalog.load(session).name_to_id))
-    items, stats, review = S.build(generated, names, label)
+    items, stats, review = S.build(generated, names, label, prefix=prefix)
     save_jsonl(items, output)
     md = output.with_name(output.name.removesuffix(".jsonl") + ".review.md")
     md.write_text(S.review_markdown(review, stats), "utf-8")
@@ -431,6 +489,7 @@ def pool(
 
     _quiet_logs()
     items = load_jsonl(dataset)
+    pin_as_of(items, EVAL_AS_OF)  # 평가와 같은 기준 날짜의 법령으로 후보를 모은다
     mode_list = [SearchMode(m.strip()) for m in modes.split(",") if m.strip()]
     if need == "auto":
         if all(it.source == "expc" for it in items):
@@ -447,7 +506,7 @@ def pool(
     out = output or _sibling(dataset, "pool")
     service = get_search_service()
     with get_sessionmaker()() as session:
-        resolve_law_ids(items, LawCatalog.load(session).law_id)
+        resolve_law_ids(items, LawCatalog.load(session, EVAL_AS_OF).law_id)
         with _embedding_cache(service, cache, False):
             cases, stats = P.build(items, service, session, mode_list, depth, need_fn, typer.echo)
     P.save(cases, out)
@@ -462,9 +521,11 @@ def judge(
         None, help='API 대신 미리 판정한 JSON ({상황: {"2": [키], "1": [키]}})'
     ),
     backend: str = typer.Option(
-        "claude", help="answers 가 없을 때 판정기: claude (Anthropic API) | codex (Codex CLI)"
+        "claude",
+        help="answers 가 없을 때 판정기: claude (Anthropic API, 유료) | codex (Codex CLI)"
+        " | claude-code (Claude Code CLI, 구독 · API 키 안 씀)",
     ),
-    model: str = typer.Option(None, help="판정 모델 (codex 만. 기본: codex 설정값)"),
+    model: str = typer.Option(None, help="판정 모델 (기본: codex 설정값 / claude-code 는 opus)"),
     tag: str = typer.Option(
         None, help="결과 파일 이름에 붙일 표시 (예: codex → <평가셋>.codex.judgments.jsonl)"
     ),
@@ -490,6 +551,10 @@ def judge(
     elif backend == "codex":
         fn = partial(J.judge_codex, model=model, log_dir=Path(".cache/codex_judge"))
         label = f"codex:{model or 'default'}"
+    elif backend == "claude-code":
+        cc_model = model or "opus"
+        fn = partial(J.judge_claude_code, model=cc_model, log_dir=Path(".cache/claude_code_judge"))
+        label = f"claude-code:{cc_model}"
     elif backend == "claude":
         fn, label = partial(J.judge_api, _anthropic_client()), J.MODEL
     else:

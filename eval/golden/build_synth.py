@@ -12,6 +12,7 @@ import re
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
+from datetime import date
 from typing import Any
 
 from sqlalchemy import text
@@ -98,6 +99,21 @@ def sample_articles(
     return out
 
 
+def load_articles(session: Session, keys: set[tuple[str, str]], as_of: date) -> list[Sample]:
+    """정해진 조문들을 as_of 시점 본문으로 불러온다 (같은 조문으로 생성기만 바꿔 비교할 때)."""
+    rows = session.execute(
+        text(
+            "select l.law_id, l.name, l.law_type, a.article_no, coalesce(a.title, ''), a.text"
+            " from article a join law_version v using (version_key) join law l using (law_id)"
+            " where v.valid_from <= :d and v.valid_to > :d and not a.is_deleted"
+            " and l.law_id = any(:ids)"
+        ),
+        {"d": as_of, "ids": sorted({k[0] for k in keys})},
+    )
+    out = [Sample(r[0], r[1], r[2], r[3], _label(r[3], r[4]), r[5]) for r in rows]
+    return [s for s in out if (s.law_id, s.article_no) in keys]
+
+
 def _leaks(q: str, s: Sample) -> bool:
     """질문에 법령명 · 조문번호 · 원문의 긴 구절이 들어갔는지."""
     if not q or _ARTICLE_NO.search(q) or s.law_name.replace(" ", "") in q.replace(" ", ""):
@@ -145,14 +161,34 @@ def generate_codex(
     return gen
 
 
+def generate_claude_code(
+    model: str | None = None, log_dir: Any = None
+) -> Callable[[Sample], dict[str, Any] | None]:
+    """Claude Code CLI 로 생성 (eval.golden.claude_code 참고, 구독 사용량 · API 키 안 씀)."""
+    from pathlib import Path
+
+    from eval.golden.claude_code import run_json
+
+    def gen(s: Sample) -> dict[str, Any] | None:
+        log = Path(log_dir) / f"{s.law_id}-{s.article_no}.log" if log_dir else None
+        data: dict[str, Any] = run_json(f"{SYSTEM}\n\n{_user_text(s)}", SCHEMA, model, log=log)
+        return data
+
+    return gen
+
+
 def build(
     samples: list[Sample],
     gen: Callable[[Sample], dict[str, Any] | None],
     workers: int = 4,
     progress: Callable[[str], None] | None = None,
     keep: int | None = None,
+    prefix: str = "synth",
+    generator: str = "",
 ) -> tuple[list[EvalItem], dict[str, int]]:
-    """조문마다 질문 2개(situation · term). keep 이 있으면 쓸 수 있는 조문을 섞은 순서대로 그만큼만 남긴다."""
+    """조문마다 질문 2개(situation · term). keep 이 있으면 쓸 수 있는 조문을 섞은 순서대로 그만큼만 남긴다.
+
+    prefix 는 문항 id 앞부분이다. 생성기가 다른 셋을 합칠 때 id 가 겹치지 않게 바꾼다."""
     stats = {
         "samples": len(samples),
         "unusable": 0,
@@ -187,6 +223,8 @@ def build(
             got: list[EvalItem] = []
             gold = [Gold(article_no=s.article_no, law_name=s.law_name, law_id=s.law_id, grade=2)]
             meta = {"law_type": s.law_type, "label": s.label}
+            if generator:
+                meta["generator"] = generator
             for typ in ("situation", "term"):
                 q = str(data.get(typ) or "").strip()
                 if _leaks(q, s):
@@ -194,7 +232,7 @@ def build(
                     continue
                 got.append(
                     EvalItem(
-                        id=f"synth-{s.law_id}-{s.article_no}-{typ}",
+                        id=f"{prefix}-{s.law_id}-{s.article_no}-{typ}",
                         query=q,
                         gold=gold,
                         type=f"synth_{typ}",

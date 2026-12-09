@@ -99,6 +99,16 @@ def judge_codex(
     return _parse(p, run_json(f"{SYSTEM}\n\n{prompt(p)}", SCHEMA, model, timeout, log))
 
 
+def judge_claude_code(
+    p: PoolCase, model: str | None = None, timeout: int = 900, log_dir: Path | None = None
+) -> Judgments | None:
+    """Claude Code CLI 로 판정 (eval.golden.claude_code 참고, 구독 사용량 · API 키 안 씀)."""
+    from eval.golden.claude_code import run_json as run_claude
+
+    log = log_dir / f"{p.case}.log" if log_dir else None
+    return _parse(p, run_claude(f"{SYSTEM}\n\n{prompt(p)}", SCHEMA, model, timeout, log))
+
+
 def _parse(p: PoolCase, resp: str | dict[str, Any]) -> Judgments:
     by_id = {f"c{i}": c.key for i, c in enumerate(p.candidates, start=1)}
     out: Judgments = {}

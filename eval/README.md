@@ -205,13 +205,19 @@ uv run python -m scripts.eval build-expc
 uv run python -m scripts.eval build-synth --n 300
 # Codex 로 (로그인한 계정 사용량). 50개를 뽑아 쓸 수 있는 조문 30개만 남김
 uv run python -m scripts.eval build-synth --n 50 --keep 30 --backend codex
+# 같은 조문으로 생성기만 바꿔 (Claude Code CLI, 구독 사용량 · API 키 안 씀)
+uv run python -m scripts.eval build-synth --backend claude-code --articles-from eval/datasets/synth.jsonl \
+  --articles-as-of 2026-11-18 --prefix synthc --output eval/datasets/synth_claude.jsonl
 ```
 
 | 옵션 | 기본값 | 설명 |
 |---|---|---|
 | `--n` | `300` | 뽑을 조문 수 (조문당 질문 최대 2개) |
 | `--keep` | 없음 | 쓸 수 있는 조문을 해시 순서로 이만큼만 남깁니다. 법령 종류가 고르게 남습니다 |
-| `--backend` | `claude` | `claude`(Anthropic API) / `codex`(Codex CLI) |
+| `--backend` | `claude` | `claude`(Anthropic API) / `codex`(Codex CLI) / `claude-code`(Claude Code CLI, 구독) |
+| `--model` | 없음 | `codex` · `claude-code` 의 모델. 없으면 codex 설정값 / `opus` |
+| `--prefix` | `synth` | 문항 id 앞부분. 생성기가 다른 셋과 id 가 겹치지 않게 바꿉니다 |
+| `--articles-from` | 없음 | 새로 뽑지 않고 이 평가셋의 핵심 정답 조문으로 만듭니다. `--articles-as-of`(기본 오늘)의 본문을 씁니다 |
 | `--seed` | `lawlens-eval-v1` | 같으면 같은 조문이 뽑힘 |
 | `--workers` | `4` | 동시 요청 수 |
 | `--output` | `eval/datasets/synth.jsonl` | 저장 경로 |
@@ -228,13 +234,15 @@ uv run python -m scripts.eval scenario --per-area 6
 # → scenario.jsonl, scenario.answers.json (생성 결과), scenario.review.md (검토 문서)
 uv run python -m scripts.eval scenario --answers eval/datasets/scenario.answers.json
 # 생성 결과를 다시 써서 유출 검사 · 저장만 다시
+uv run python -m scripts.eval scenario --backend claude-code --prefix scc --output eval/datasets/scenario_claude.jsonl
+# Claude Code CLI 로 (구독 사용량). 같은 분야 · 같은 지시문, 상황 id 는 scc-…
 ```
 
 - 상황마다 질의 2개: `scenario_user`(구어체 1~3문장), `scenario_short`(짧은 검색어).
 - 법령명 · 조문번호가 들어간 질의는 뺍니다. 법령명은 공백을 무시하고 찾고, 뒤에 다른 한글이 이어지면 다른 단어의 일부로 봅니다.
 - 생성기가 법률 용어로 바꿔 쓴 검색어(`meta.pool_queries`)는 평가에 쓰지 않고 `pool`에서 후보를 더 모으는 데만 씁니다. 현재 검색기가 일반인 말투로는 못 찾는 정답도 판정 대상에 들게 하기 위해서입니다.
 - `pool`은 `meta.need`(생성기가 쓴 상황 설명)를 판정자에게 보여 줍니다.
-- 상황 설명과 질의 생성 요청이 OpenAI(Codex)로 전송됩니다.
+- 상황 설명과 질의 생성 요청이 OpenAI(Codex) 또는 Anthropic(`claude-code`)으로 전송됩니다.
 
 ### 정답 다듬기 — `pool` · `judge`
 
@@ -277,7 +285,7 @@ uv run python -m scripts.eval judge-agree eval/datasets/expc_rewrite.human.jsonl
 | `pool --depth` | `20` | 검색 방식 · 질의마다 상위 몇 개를 모을지. 판정량이 이 값에 거의 비례합니다 (시범 50건: 10 → 1,486개, 20 → 2,813개) |
 | `pool --need` | `auto` | 판정자가 보는 상황 설명. `expc`(해석례 안건명 · 질의요지 · 회답, 조문 번호는 지움) / `query`(질의 그대로) |
 | `judge --answers` | 없음 | `{상황: {"2": [키], "1": [키]}}` JSON. 적지 않은 후보는 0. 키는 `law_id:조문번호` |
-| `judge --backend` | `claude` | `--answers` 가 없을 때 판정기. `claude`(Anthropic API, 키 필요) / `codex`(`codex exec`, 빈 임시 폴더 · 읽기 전용 샌드박스 · 응답 스키마 고정) |
+| `judge --backend` | `claude` | `--answers` 가 없을 때 판정기. `claude`(Anthropic API, 키 필요) / `codex`(`codex exec`, 빈 임시 폴더 · 읽기 전용 샌드박스 · 응답 스키마 고정) / `claude-code`(`claude -p`, 구독 사용량. 아래 참고) |
 | `judge --tag` | 없음 | 결과 파일 이름에 붙일 표시. 다른 판정기 결과를 따로 둘 때 씁니다 |
 | `judge-merge --overrides` | 없음 | 0 ↔ 2로 갈린 조문을 사람이 정한 `{상황: {키: 등급}}`. 없으면 1로 두고 미해결로 출력합니다 |
 
@@ -286,6 +294,8 @@ uv run python -m scripts.eval judge-agree eval/datasets/expc_rewrite.human.jsonl
 - `--depth 10`으로 모았으면 11~20위 결과는 판정받지 못해 오답으로 계산됩니다. 그래서 recall@20은 낮게 나올 수 있습니다.
 - API 판정 시 상황 설명과 조문 본문(공개 자료)이 Anthropic API(`claude`) 또는 OpenAI(`codex`)로 전송됩니다.
 - `judge` 는 결과 파일에 이미 판정된 상황을 다시 판정하지 않습니다. 사용량 한도 등으로 중간에 실패하면 같은 명령을 다시 실행하면 됩니다. Codex 상황별 로그는 `.cache/codex_judge/`에 남습니다.
+- `claude-code` 백엔드(`eval/golden/claude_code.py`)는 Anthropic API 키로 과금되지 않게 막습니다. 실행 환경에서 `ANTHROPIC_API_KEY` · `ANTHROPIC_AUTH_TOKEN` · 다른 제공사 설정을 빼고, 처음 부를 때 `claude auth status` 가 claude.ai 구독 로그인이 아니면 멈춥니다. 도구 · MCP 를 끄고 빈 임시 폴더에서 실행합니다. 로그는 `.cache/claude_code_*/`에 남습니다.
+- `pool` 은 평가와 같은 기준 날짜(`EVAL_AS_OF`)의 법령으로 후보를 모읍니다.
 - `judge-merge` 규칙: 같으면 그대로 / 1 차이는 seed 면 높은 쪽, 아니면 B / 0 ↔ 2 는 overrides. B 에는 조문 전문을 읽은 판정기를 둡니다.
 
 ### 조정용 · 최종 확인용 분할 — `split`
