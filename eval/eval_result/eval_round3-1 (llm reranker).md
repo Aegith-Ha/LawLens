@@ -1,6 +1,6 @@
 # 3차 검색 평가: LLM 재정렬 (2026-12-08)
 
-2차 평가(`eval_round2.md`)의 검색(원문 + 바꿔 쓴 질의)에 **LLM 재정렬**을 더한 결과입니다. 2차와 같은 평가셋 · 같은 검색 설정 · 같은 바꿔 쓰기 응답(저장된 것)을 써서 재정렬만의 효과를 봅니다. 튜닝용(dev) 셋으로 비교하고, 최종 확인용(test) 셋으로 한 번 확인했습니다.
+2차 평가(`eval_round2 (query rewrite).md`)의 검색(원문 + 바꿔 쓴 질의)에 **LLM 재정렬**을 더한 결과입니다. 2차와 같은 평가셋 · 같은 검색 설정 · 같은 바꿔 쓰기 응답(저장된 것)을 써서 재정렬만의 효과를 봅니다. 튜닝용(dev) 셋으로 비교하고, 최종 확인용(test) 셋으로 한 번 확인했습니다.
 
 ## 요약
 
@@ -70,12 +70,12 @@
 
 dev 첫 실행(`20261208-114001/`)에서는 OpenAI 크레딧이 떨어져 재정렬 11번이 실패(`429 You have no credits remaining`)했습니다. 충전 후 같은 명령을 다시 돌려, 저장된 389개는 그대로 쓰고 실패한 11개만 새로 호출했습니다. 아래 dev 결과는 다시 실행한 것입니다.
 
-다시 돌리는 명령 (저장된 LLM 응답을 그대로 써서 추가 비용 없음):
+다시 돌리는 명령 (저장된 LLM 응답을 그대로 써서 추가 비용 없음). 3차는 검색 기준 날짜가 실행한 날(2026-12-08)이었습니다. 지금 코드는 기준 날짜를 2026-12-07로 고정하므로, `--as-of 2026-12-08`을 붙여야 후보가 같아져 저장된 재정렬 응답을 씁니다. 붙이지 않으면 후보가 바뀐 문항은 재정렬을 새로 호출합니다(유료).
 
 ```bash
 uv run python -m scripts.eval run eval/datasets/expc_rewrite.judged.dev.jsonl \
   eval/datasets/scenario.judged.dev.jsonl eval/datasets/synth.judged.dev.jsonl \
-  --modes hybrid --rewrite --rerank
+  --modes hybrid --rewrite --rerank --as-of 2026-12-08
 # test 는 파일 이름의 dev 를 test 로 바꾼다
 ```
 
