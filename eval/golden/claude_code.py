@@ -67,17 +67,13 @@ def check_subscription_login() -> None:
         _checked = True
 
 
-def run_json(
-    text: str,
-    schema: dict[str, Any],
-    model: str | None = None,
-    timeout: int = 900,
-    log: Path | None = None,
-) -> Any:
-    """text 를 프롬프트로 보내고, schema 에 맞는 JSON 응답(structured_output)을 돌려준다."""
+def _run(
+    text: str, extra: list[str], model: str | None, timeout: int, log: Path | None
+) -> dict[str, Any]:
+    """claude -p 한 번. 성공한 응답 JSON 을 돌려준다."""
     check_subscription_login()
     cmd = ["claude", "-p", "--output-format", "json", "--tools", "", "--strict-mcp-config",
-           "--no-session-persistence", "--json-schema", json.dumps(schema)]  # fmt: skip
+           "--no-session-persistence", *extra]  # fmt: skip
     if model:
         cmd += ["--model", model]
     with tempfile.TemporaryDirectory() as tmp:
@@ -94,10 +90,68 @@ def run_json(
         log.parent.mkdir(parents=True, exist_ok=True)
         log.write_text(r.stdout + "\n--- stderr ---\n" + r.stderr)
     try:
-        out = json.loads(r.stdout)
+        out: dict[str, Any] = json.loads(r.stdout)
     except json.JSONDecodeError as e:
         raise RuntimeError(f"claude 종료 코드 {r.returncode}: {r.stderr[-500:]}") from e
-    if r.returncode != 0 or out.get("is_error") or out.get("structured_output") is None:
-        why = out.get("api_error_status") or out.get("subtype") or out.get("result", "")[:300]
+    if r.returncode != 0 or out.get("is_error"):
+        why = out.get("api_error_status") or out.get("subtype") or str(out.get("result", ""))[:300]
         raise RuntimeError(f"claude 실패 (종료 코드 {r.returncode}): {why}")
+    return out
+
+
+def run_json(
+    text: str,
+    schema: dict[str, Any],
+    model: str | None = None,
+    timeout: int = 900,
+    log: Path | None = None,
+) -> Any:
+    """text 를 프롬프트로 보내고, schema 에 맞는 JSON 응답(structured_output)을 돌려준다."""
+    out = _run(text, ["--json-schema", json.dumps(schema)], model, timeout, log)
+    if out.get("structured_output") is None:
+        raise RuntimeError(f"claude 실패: 구조화 응답 없음 ({out.get('subtype')})")
     return out["structured_output"]
+
+
+class ClaudeCodeLLM:
+    """lawlens LLM 인터페이스(complete)를 claude -p 로 구현한다. 평가용 (예: 재정렬 모델 비교).
+
+    Claude Code 기본 시스템 프롬프트 대신 호출한 쪽의 system 을 쓴다 (--system-prompt).
+    CLI 에 effort "none" 이 없어 none 은 가장 낮은 low 로 보낸다. 호출마다 CLI 를 새로 띄우므로
+    지연시간은 API 와 비교할 수 없다. max_tokens 는 CLI 에서 정할 수 없어 쓰지 않는다.
+    """
+
+    def __init__(self, model: str, timeout: int = 300) -> None:
+        self.cli_model = model
+        self.model = f"claude-code:{model}"  # 응답 저장소 키가 API 모델과 겹치지 않게
+        self.timeout = timeout
+        self.calls = 0
+        self.input_tokens = 0
+        self.output_tokens = 0
+        self.models: set[str] = set()  # 실제로 응답한 모델 (modelUsage)
+        self._lock = threading.Lock()
+
+    def complete(
+        self,
+        system: str,
+        user: str,
+        max_tokens: int = 2048,
+        reasoning_effort: str | None = None,
+    ) -> str:
+        effort = "low" if reasoning_effort in (None, "none", "minimal") else reasoning_effort
+        extra = ["--system-prompt", system, "--effort", effort]
+        out = _run(user, extra, self.cli_model, self.timeout, None)
+        usage = out.get("usage") or {}
+        with self._lock:
+            self.calls += 1
+            self.input_tokens += (
+                int(usage.get("input_tokens") or 0)
+                + int(usage.get("cache_read_input_tokens") or 0)
+                + int(usage.get("cache_creation_input_tokens") or 0)
+            )
+            self.output_tokens += int(usage.get("output_tokens") or 0)
+            self.models |= set(out.get("modelUsage") or {})
+        text = str(out.get("result") or "").strip()
+        if not text:
+            raise RuntimeError("claude 빈 응답")
+        return text

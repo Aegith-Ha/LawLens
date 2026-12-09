@@ -55,3 +55,19 @@ def test_error_reply_raises(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(C.subprocess, "run", fake)
     with pytest.raises(RuntimeError, match="error_max_turns"):
         C.run_json("질문", {"type": "object"})
+
+
+def test_llm_uses_given_system_prompt_and_low_effort(monkeypatch: pytest.MonkeyPatch) -> None:
+    reply = {"result": "2,1", "usage": {"input_tokens": 10, "output_tokens": 3},
+             "modelUsage": {"claude-sonnet-5-5": {}}}  # fmt: skip
+    fake = FakeRun({"loggedIn": True, "authMethod": "claude.ai"}, reply)
+    monkeypatch.setattr(C.subprocess, "run", fake)
+    llm = C.ClaudeCodeLLM("sonnet")
+    assert llm.model == "claude-code:sonnet"
+    assert llm.complete("시스템", "질문", reasoning_effort="none") == "2,1"
+    cmd, env = fake.calls[-1]
+    assert "ANTHROPIC_API_KEY" not in env
+    assert cmd[cmd.index("--system-prompt") + 1] == "시스템"
+    assert cmd[cmd.index("--effort") + 1] == "low" and cmd[cmd.index("--model") + 1] == "sonnet"
+    assert (llm.calls, llm.input_tokens, llm.output_tokens) == (1, 10, 3)
+    assert llm.models == {"claude-sonnet-5-5"}

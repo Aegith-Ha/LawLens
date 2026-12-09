@@ -1,12 +1,16 @@
-# 3-3차 검색 평가: Haiku 재정렬과 평가셋 편향 점검 (2026-12-09)
+# 3-3차 검색 평가: Claude 재정렬(Haiku · Sonnet)과 평가셋 편향 점검 (2026-12-09)
 
-3-1차(`eval_round3-1 (llm reranker).md`)의 LLM 재정렬을 두 가지로 다시 확인했습니다.
+3-1차(`eval_round3-1 (llm reranker).md`)의 LLM 재정렬을 세 가지로 다시 확인했습니다.
 
 1. **재정렬 모델을 Claude Haiku 5.5로 바꾸면 어떤가.** 3-1차의 `gpt-5.4-mini`와 같은 입력 · 같은 프롬프트로 dev 셋만 돌렸습니다.
-2. **평가셋이 GPT 쪽에 유리하게 만들어지지 않았는가.** C(일반인 상황) · B(조문→질문)는 Codex(GPT)가 질문을 만들고 정답을 판정했습니다. 그래서 GPT 재정렬의 이득이 부풀었을 수 있다는 걱정이 있었습니다. 판정자를 바꿔 보고(판정 편향), Claude가 질문을 새로 만들어 보았습니다(생성 편향).
+2. **Claude Sonnet 5.5로 바꾸면 어떤가.** 같은 조건으로 dev와 test를 돌렸습니다. Claude Code CLI(구독)로 불러 API 비용 없이 품질만 쟀습니다.
+3. **평가셋이 GPT 쪽에 유리하게 만들어지지 않았는가.** C(일반인 상황) · B(조문→질문)는 Codex(GPT)가 질문을 만들고 정답을 판정했습니다. 그래서 GPT 재정렬의 이득이 부풀었을 수 있다는 걱정이 있었습니다. 판정자를 바꿔 보고(판정 편향), Claude가 질문을 새로 만들어 보았습니다(생성 편향).
 
 ## 요약
 
+- **Sonnet 5.5 재정렬이 지금까지 가장 좋습니다.** 가중 nDCG@10이 dev 0.780 (GPT 0.749), test 0.769 (GPT 0.708)입니다. Sonnet − GPT = dev +0.031 [+0.010, +0.051], test +0.061 [+0.026, +0.096]. 1위 정답 비율(가중 hit@1)은 dev 0.822 → 0.888, test 0.755 → 0.875로 크게 올랐습니다.
+- **GPT가 test에서 약했던 A(해석례)에서 Sonnet은 유지됩니다.** test A nDCG가 GPT 0.655, Sonnet 0.736입니다. 다만 C는 test에서 GPT와 차이가 없습니다 (+0.008 [−0.028, +0.041]).
+- **서비스에 쓰려면 API 비용 · 속도를 따로 재야 합니다.** 이번에는 구독 CLI로 품질만 쟀습니다. 검색 1회에 입력 약 10.6K 토큰, 출력 약 50토큰입니다.
 - **Haiku 재정렬은 GPT 재정렬보다 크게 못합니다.** dev 가중 nDCG@10이 재정렬 없음 0.615, GPT 0.749, Haiku 0.622입니다. Haiku − GPT = −0.127 [−0.160, −0.095]. 1위 정답 비율(가중 hit@1)은 Haiku가 0.555로 재정렬 없음(0.672)보다도 낮습니다.
 - **Haiku가 나은 곳은 C 하나입니다** (재정렬 없음 대비 +0.063 [+0.025, +0.102]). A는 −0.009, B는 −0.061로 이득이 없습니다. Claude가 질문을 만든 A에서 GPT와의 차이가 가장 커서, 편향이 아니라 모델 차이로 봅니다.
 - **판정 편향은 없습니다.** 같은 후보를 Claude와 Codex가 각각 판정했을 때 C · B 모두 98% 같은 등급(kappa 0.84 · 0.85)이고, 어느 쪽 판정으로 채점해도 GPT 재정렬 이득이 같습니다 (차이 C −0.002, B −0.012, A +0.004, 모두 구간이 0을 포함).
@@ -58,9 +62,63 @@ Haiku − 재정렬 없음 (상황 단위 paired bootstrap, 5000회):
 
 - Haiku는 정답을 상위 10개 안으로 끌어올리기는 합니다 (recall@10 A 0.620 → 0.665, hit@10 0.938 → 0.958). 하지만 1위 자리를 자주 틀린 조문에 내줍니다. A에서 재정렬 없음과 비교해 1위 정답을 새로 맞힌 문항이 26개, 잃은 문항이 64개입니다.
 - 크게 떨어진 문항을 보면, 재정렬 전 1위였던 정답 조문을 내리고 다른 법령의 조문을 1위에 둔 경우가 많습니다.
-- 생각(thinking)을 켜거나 더 큰 모델(Sonnet)을 쓰면 나아질 수 있지만, 유료 API라 이번에는 시험하지 않았습니다.
+- 생각(thinking)을 켜면 나아질 수 있지만 시험하지 않았습니다. 더 큰 모델(Sonnet)은 아래 2에서 시험했습니다.
 
-## 2. 평가셋 편향 점검
+## 2. Sonnet 5.5 재정렬 (dev · test)
+
+### 실행 조건
+
+| 항목 | 값 |
+|---|---|
+| 평가셋 · 검색 · 재정렬 입력 | Haiku와 같음 (상위 20개, 본문 앞 600자, 같은 프롬프트, 기준 날짜 2026-12-08) |
+| 모델 | Claude Sonnet 5.5 (응답한 모델 `claude-sonnet-5-5` 확인) |
+| 호출 | Claude Code CLI `claude -p` (구독 사용량, **API 키 안 씀**). 기본 시스템 프롬프트 대신 재정렬 프롬프트를 `--system-prompt`로, 도구 · MCP 끔, effort `low`(CLI에 `none`이 없음) |
+| 보고서 dev | 재정렬 없음 `20261209-151608`, GPT `20261208-134230`, Sonnet `20261209-165633` |
+| 보고서 test | 재정렬 없음 `20261209-170937` (2026-12-08로 다시 돌림), GPT `20261208-134624`, Sonnet `20261209-170921` |
+
+```bash
+uv run python -m scripts.eval run eval/datasets/expc_rewrite.judged.dev.jsonl eval/datasets/scenario.judged.dev.jsonl \
+  eval/datasets/synth.judged.dev.jsonl --modes hybrid --rewrite --rerank --rerank-model claude-code:sonnet --as-of 2026-12-08
+# test 는 *.judged.test.jsonl 로 같은 명령
+```
+
+- dev 400번(시험 6번 포함), 실패 0, 번호 일부 누락 12번(3.0%). test 200번, 실패 0, 누락 4번(2.0%).
+- 토큰: dev 입력 4.25M · 출력 20.5K, test 입력 2.11M · 출력 10.1K. 출력이 문항당 약 50토큰이라 생각은 거의 하지 않았습니다.
+- 호출 시간 중앙값 2.4초(p95 3.0초)지만 CLI를 매번 새로 띄우는 시간이 들어 있어 API 지연시간과 비교할 수 없습니다. 아래 표에는 검색 시간을 넣지 않았습니다.
+
+### 결과
+
+| 지표 | dev 없음 | dev GPT | dev Haiku | **dev Sonnet** | test 없음 | test GPT | **test Sonnet** |
+|---|---|---|---|---|---|---|---|
+| 가중 nDCG@10 | 0.615 | 0.749 | 0.622 | **0.780** | 0.623 | 0.708 | **0.769** |
+| 가중 hit@1 | 0.672 | 0.822 | 0.555 | **0.888** | 0.695 | 0.755 | **0.875** |
+| 가중 MRR@10 | 0.769 | 0.876 | 0.721 | **0.917** | 0.786 | 0.828 | **0.897** |
+| A nDCG@10 | 0.602 | 0.732 | 0.593 | **0.758** | 0.601 | 0.655 | **0.736** |
+| C nDCG@10 | 0.582 | 0.743 | 0.645 | **0.787** | 0.655 | 0.790 | **0.798** |
+| B nDCG@10 | 0.792 | 0.870 | 0.731 | **0.890** | 0.661 | 0.775 | **0.882** |
+| A hit@1 | 0.671 | 0.821 | 0.512 | **0.875** | 0.692 | 0.700 | **0.858** |
+
+Sonnet − GPT (상황 단위 paired bootstrap, 5000회):
+
+| 평가셋 | dev [95%] | test [95%] |
+|---|---|---|
+| A | +0.026 [+0.008, +0.044] | +0.080 [+0.050, +0.110] |
+| C | +0.044 [+0.019, +0.068] | +0.008 [−0.028, +0.041] |
+| B | +0.020 [−0.002, +0.049] | +0.107 [+0.044, +0.181] |
+| **가중** | **+0.031 [+0.010, +0.051]** | **+0.061 [+0.026, +0.096]** |
+
+- **1위 정확도가 가장 크게 좋아졌습니다.** GPT와 비교해 1위 정답을 새로 맞힌 문항 / 잃은 문항이 dev A 24 / 11, C 12 / 1, test A 22 / 3, C 5 / 4, B 4 / 0입니다.
+- **test에서 GPT보다 차이가 더 벌어졌습니다.** GPT는 A에서 dev +0.130 → test +0.054로 이득이 줄었지만, Sonnet은 dev +0.156 → test +0.135로 거의 유지됩니다. 이번에는 설정을 dev에서 고르지 않았으므로 dev 숫자가 부풀 이유도 적습니다.
+- **Haiku와는 격차가 큽니다** (dev 0.622 vs 0.780). Haiku가 약했던 것은 Claude라서가 아니라 모델 크기 · 등급 때문으로 봅니다.
+- **편향으로 보기 어렵습니다.** A는 Claude가 질문을 만들었지만, Codex가 만들고 판정한 C · B에서도 Sonnet이 GPT 이상입니다 (dev C +0.044, test B +0.107). 3에서 GPT 쪽 생성 · 판정 편향은 보이지 않았습니다. Claude 쪽 생성 편향(Claude 재정렬이 Claude가 쓴 질문에 유리한지)은 따로 재지 않았습니다.
+
+### 서비스에 쓰려면
+
+- 구독 CLI는 평가용입니다. 서비스는 Anthropic API(`AnthropicLLM`, `--rerank-model claude-sonnet-5-5`)로 불러야 하고, 이때 비용 · 지연시간을 다시 재야 합니다.
+- 비용은 검색 1회에 입력 약 10.6K · 출력 약 50토큰 기준으로 Sonnet API 가격을 곱해 계산합니다. GPT-mini보다 비쌀 것으로 봅니다.
+- 상위 20개 대신 10개, 본문 600자 대신 더 짧게 하면 비용을 줄일 수 있지만 점수를 다시 확인해야 합니다.
+
+## 3. 평가셋 편향 점검
 
 ### 평가셋을 누가 만들었나
 
@@ -75,7 +133,7 @@ GPT 재정렬(`gpt-5.4-mini`)이 같은 계열이 만든 C · B에서 유리할 
 - **판정 편향:** GPT 계열 판정자가 GPT 재정렬이 고르는 조문을 정답으로 더 잘 쳐 준다.
 - **생성 편향:** GPT 계열이 쓴 질문의 말투나 용어가 GPT 재정렬에 더 맞는다.
 
-### 2-1. 판정 편향: 같은 후보를 Claude로 다시 판정
+### 3-1. 판정 편향: 같은 후보를 Claude로 다시 판정
 
 C · B의 판정 후보(pool)를 그대로 두고 Claude(Opus 5.5)가 다시 판정했습니다. 그다음 같은 검색 결과(dev)를 Claude 판정과 Codex 판정으로 각각 채점했습니다.
 
@@ -88,7 +146,7 @@ C · B의 판정 후보(pool)를 그대로 두고 Claude(Opus 5.5)가 다시 판
 - 두 판정자가 거의 같게 판정하고, 어느 쪽으로 채점해도 GPT 이득이 같습니다. Claude 판정으로 채점하면 이득이 오히려 조금 큽니다.
 - Haiku 이득도 판정자와 무관합니다 (C: Claude 판정 +0.062, Codex 판정 +0.063).
 
-### 2-2. 생성 편향: Claude가 질문을 새로 만듦
+### 3-2. 생성 편향: Claude가 질문을 새로 만듦
 
 **만든 방법**
 
@@ -132,7 +190,7 @@ C · B의 판정 후보(pool)를 그대로 두고 Claude(Opus 5.5)가 다시 판
 - B: 편향이라면 Codex 질문에서 이득이 커야 하는데 반대입니다. Claude가 쓴 상황 질문이 더 구어체라 재정렬 전 검색이 어려웠고(0.587 vs 0.687), GPT 재정렬이 그만큼 만회했습니다. 이득의 차이는 누가 썼는지보다 **질문의 말투 · 난이도**에서 옵니다.
 - C의 차이는 상황 단위 독립 bootstrap(두 셋은 상황이 다름), B의 차이는 같은 조문끼리 짝지은 bootstrap입니다 (5000회).
 
-### 2-3. 결론
+### 3-3. 결론
 
 - 판정 편향과 생성 편향 모두 GPT 재정렬 이득을 설명할 만큼 크지 않습니다. 3-1차의 "C · B는 GPT 계열이 만들고 판정해 이득이 부풀 수 있다"는 주의는 이번 점검으로 해소됐습니다.
 - 평가셋은 1~3차와 같은 것을 계속 씁니다. 바꾸면 이전 회차와 비교할 수 없게 됩니다.
@@ -166,7 +224,7 @@ uv run python -m scripts.eval run eval/datasets/scenario_claude.claude.judged.js
 ```
 
 - 새 셋 240문항의 바꿔 쓰기 · GPT 재정렬은 OpenAI API를 새로 불렀습니다 (바꿔 쓰기 238번, 재정렬 240번. 응답은 `eval/llm_responses.jsonl`에 저장). 기존 셋은 저장된 응답만 썼습니다.
-- Claude가 만든 셋을 Codex로도 판정하려 했지만, Codex 설정 모델(`gpt-6.1-sol`)을 ChatGPT 계정에서 더는 쓸 수 없어 실패했습니다. 판정 편향은 2-1에서 없다고 확인했으므로 Claude 판정만 썼습니다.
+- Claude가 만든 셋을 Codex로도 판정하려 했지만, Codex 설정 모델(`gpt-6.1-sol`)을 ChatGPT 계정에서 더는 쓸 수 없어 실패했습니다. 판정 편향은 3-1에서 없다고 확인했으므로 Claude 판정만 썼습니다.
 
 ### 추가한 코드
 
@@ -175,5 +233,6 @@ uv run python -m scripts.eval run eval/datasets/scenario_claude.claude.judged.js
 | `eval/golden/claude_code.py` | `claude -p`를 JSON 응답 함수로 씀. API 키 · 다른 제공사 환경 변수 제거, 구독 로그인 확인, 도구 · MCP 끔, 빈 임시 폴더 |
 | `eval/golden/scenario.py`, `build_synth.py`, `judge.py` | `generate_claude_code`, `judge_claude_code`. 문항 id 앞부분(`prefix`), 생성기 기록(`meta.generator`), 정해진 조문 불러오기(`load_articles`) |
 | `scripts/eval.py` | `scenario` · `build-synth` · `judge`에 `--backend claude-code`. `build-synth --articles-from/--articles-as-of/--prefix`, `scenario --prefix`. `run --rerank-model` (claude-* 는 Anthropic). `pool`을 `EVAL_AS_OF` 기준으로 검색 |
+| `eval/golden/claude_code.py` (`ClaudeCodeLLM`) | 재정렬 등 `complete()` 호출을 `claude -p`로. `--rerank-model claude-code:<모델>`로 씀. 실제 응답 모델을 `served_by`에 기록 |
 | `src/lawlens/generation/llm.py` | `AnthropicLLM`, 모델 이름으로 OpenAI / Anthropic을 고르는 `make_llm` |
 | `tests/test_claude_code.py`, `tests/test_llm.py` | API 키가 빠지는지, 구독 로그인이 아니면 멈추는지, `AnthropicLLM` 응답 처리 |

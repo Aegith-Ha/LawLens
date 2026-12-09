@@ -106,7 +106,7 @@ def run(
     rerank_top: int = typer.Option(20, help="재정렬할 상위 후보 수"),
     rerank_model: str | None = typer.Option(
         None,
-        help="--rerank 에 쓸 모델 (기본: LLM_MODEL). claude-* 는 Anthropic, 나머지는 OpenAI",
+        help="--rerank 에 쓸 모델 (기본: LLM_MODEL). claude-* 는 Anthropic API, claude-code:<모델> 은 Claude Code CLI(구독, API 키 안 씀), 나머지는 OpenAI",
     ),
     rerank_max_length: int = typer.Option(512, help="--rerank-local 의 질의+조문 최대 토큰 수"),
     threads: int | None = typer.Option(
@@ -195,7 +195,12 @@ def run(
 
         base = get_llm()
         inner: LLM
-        if rerank_model and rerank_model != base.model:
+        if rerank_model and rerank_model.startswith("claude-code:"):
+            # Claude Code CLI (구독 사용량). API 키를 쓰지 않는다 (eval/golden/claude_code.py)
+            from eval.golden.claude_code import ClaudeCodeLLM
+
+            inner = ClaudeCodeLLM(rerank_model.split(":", 1)[1])
+        elif rerank_model and rerank_model != base.model:
             inner = make_llm(rerank_model)
         elif isinstance(base, OpenAILLM):
             # 토큰 사용량을 바꿔 쓰기와 따로 세려고 클라이언트만 같이 쓰는 인스턴스를 만든다
@@ -269,6 +274,8 @@ def run(
             "input_tokens": getattr(inner, "input_tokens", None),
             "output_tokens": getattr(inner, "output_tokens", None),
         }
+        if hasattr(inner, "models"):  # claude-code: 실제로 응답한 모델
+            config["rerank"]["served_by"] = sorted(inner.models)
         typer.echo(f"LLM 재정렬: {config['rerank']}")
     if rerank_local and scorer is not None and isinstance(service.reranker, CrossEncoderReranker):
         config["rerank_local"] = {
