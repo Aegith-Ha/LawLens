@@ -121,6 +121,11 @@ def run(
         "--llm-offline",
         help="저장된 LLM 응답만 씀. 바꿔 쓰기 응답이 하나라도 없으면 시작하지 않음 (비용 0 보장)",
     ),
+    rewrite_offline: bool = typer.Option(
+        False,
+        "--rewrite-offline",
+        help="바꿔 쓰기만 저장된 응답으로 (없으면 시작하지 않음). 재정렬은 새로 부를 수 있다",
+    ),
     llm_cache: Path = typer.Option(
         LLM_CACHE, help="LLM 응답 저장 파일 (git 에 커밋. 같은 호출은 다시 쓴다)"
     ),
@@ -176,10 +181,11 @@ def run(
         from lawlens.generation.llm import get_llm
         from lawlens.retrieval.rewrite import QueryRewriter
 
-        cached_llm = CachedLLM(get_llm(), llm_cache, refresh=refresh_llm_cache, offline=llm_offline)
+        rw_offline = llm_offline or rewrite_offline
+        cached_llm = CachedLLM(get_llm(), llm_cache, refresh=refresh_llm_cache, offline=rw_offline)
         rw = QueryRewriter(cached_llm, n=rewrite_n)
         service.rewriter = rw
-        if llm_offline:
+        if rw_offline:
             from lawlens.retrieval.rewrite import SYSTEM as REWRITE_SYSTEM
 
             missing = [

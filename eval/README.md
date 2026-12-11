@@ -334,6 +334,8 @@ uv run python -m scripts.eval rescore eval/reports/<보고서> ... \
 - `pool-add` 는 조문 본문을 평가 기준 날짜(`EVAL_AS_OF`)부터 보고서들의 검색 기준 날짜 순으로 찾습니다.
 - `rescore` 는 `items.jsonl` 의 상위 10개만 쓰므로 recall@20 은 빈칸입니다. `--pool` 을 주면 상위 10개 중 판정 안 된 비율(`unjudged@10`)을 함께 냅니다.
 - `codex` 백엔드도 실행 환경에서 `OPENAI_API_KEY` 등을 빼고, `codex login status` 가 ChatGPT 로그인이 아니면 멈춥니다.
+- 정답 버전: v1(1차 검색 pool) → v2(3-4차) → **v3**(3-5차, 지금 기준). 새 방식을 비교할 때는 `*.v3.judged.{dev,test}.jsonl` 을 씁니다.
+- 새 재정렬을 돌리면서 바꿔 쓰기는 저장된 응답만 쓰려면 `run --rewrite-offline` 을 붙입니다 (`--llm-offline` 은 재정렬까지 새로 부르지 않음).
 
 ### 조정용 · 최종 확인용 분할 — `split`
 
