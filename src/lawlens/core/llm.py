@@ -1,4 +1,4 @@
-"""LLM 클라이언트 추상화. 제공사를 바꿔도 generation/agent 코드는 그대로 둔다.
+"""LLM 클라이언트 추상화. 제공사를 바꿔도 검색 · 답변 · agent 코드는 그대로 둔다.
 
     from lawlens.core.llm import get_llm
     text = get_llm().complete(system="...", user="...")

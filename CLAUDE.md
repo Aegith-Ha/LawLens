@@ -1,5 +1,10 @@
 # LawLens
 
+## 코드 구조
+
+- 폴더 구조 · 의존 방향 · 규칙은 `STRUCTURE.md`를 따른다. 새 API 기능은 `src/lawlens/features/<기능>/`, 배치는 `src/lawlens/batch/`, 둘이 같이 쓰는 인프라 연결은 `src/lawlens/core/`에 둔다.
+- 검색 프롬프트(`features/search/prompts/*.md`)는 글자 하나만 바뀌어도 평가의 LLM 응답 저장본을 못 쓰고 새로 호출(유료)한다. 의도한 변경이 아니면 건드리지 않는다.
+
 ## 인프라 (Milvus · PostgreSQL)
 
 - Milvus와 PostgreSQL은 원격 서버에서 동작한다. 접속 주소는 `.env`의 `MILVUS_URI`, `DATABASE_URL`에 있다.

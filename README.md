@@ -80,109 +80,101 @@ Open API는 크게 **목록 조회**(`lawSearch.do`)와 **본문 조회**(`lawSe
 
 ## 4. 디렉터리 구조
 
+폴더 규칙(의존 방향, 새 기능 · 배치 추가 방법, 로그, 오류 응답)은 [STRUCTURE.md](STRUCTURE.md)에 있습니다.
+
 ```
 lawlens/
 ├── README.md
+├── STRUCTURE.md                # 폴더 구조와 규칙
+├── CLAUDE.md                   # 작업 규칙 (이 PC 에서 Docker 를 켜지 않음 등)
 ├── pyproject.toml              # uv로 의존성 관리
-├── .env.example                # LAW_API_OC, DB_URL, MILVUS_URI, LLM API KEY 등
-├── docker-compose.yml          # milvus standalone v3.0.5(+etcd, minio), attu, milvus-backup, postgres 18
+├── .env.example                # LAW_API_OC, DATABASE_URL, MILVUS_URI, LLM API KEY, LOG_DIR 등
+├── docker-compose.yml          # 인프라를 새로 구성할 때만: milvus standalone, attu, milvus-backup, postgres
 ├── docker/milvus-backup/       # milvus-backup 설정 (backup.yaml)
 │
 ├── src/lawlens/
-│   ├── config.py               # pydantic-settings 기반 설정
+│   ├── main.py                 # FastAPI 앱 생성 · 라우터 등록 · 검색 모델 미리 불러오기
 │   │
-│   ├── sources/                # ── Phase 1: 외부 API 클라이언트
-│   │   └── lawgo/
-│   │       ├── client.py       # HTTP 클라이언트 (rate limit, retry, 캐시)
-│   │       ├── targets.py      # target별 요청 파라미터·응답 스키마
+│   ├── core/                   # 인프라 연결 (API · 배치 공통)
+│   │   ├── config.py           # pydantic-settings 기반 설정 (.env)
+│   │   ├── database.py         # SQLAlchemy 엔진 · 세션, init_db
+│   │   ├── db_schema.py        # 테이블 정의 (law, law_version, article, sync_state …)
+│   │   ├── milvus.py           # Milvus 클라이언트
+│   │   ├── milvus_schema.py    # collection 스키마 · 인덱스 정의
+│   │   ├── encoder.py          # dense + sparse 벡터 생성 (bge-m3)
+│   │   ├── llm.py              # LLM 클라이언트 추상화 (OpenAI · Anthropic)
+│   │   ├── lawgo/              # 국가법령정보 Open API 클라이언트 (rate limit, retry)
+│   │   └── logging_setup.py    # 로그 설정 (콘솔 + 날짜별 JSON 파일, request_id)
+│   ├── common/                 # 외부 연결 없는 유틸: timeutil.py, text.py(개정 표시 정리)
+│   ├── domain/                 # 도메인 모델: statute.py, precedent.py, citation.py,
+│   │                           #   references.py ("제12조제1항", "같은 법 시행령" 인용 추출)
 │   │
-│   ├── ingest/                 # ── Phase 1: 수집 파이프라인
-│   │   ├── collector.py        # 목록 조회 → 본문 조회 → raw 저장 (판례 등 raw 수집용)
-│   │   ├── law_sync.py         # 법령 전체 배치 · 일배치 (6장 참고)
-│   │   ├── prec_sync.py        # 판례 전체 배치 · 일배치 (구현 예정)
-│   │   └── raw_store.py        # data/raw/{target}/{id}.json 저장·조회
+│   ├── api/                    # HTTP 공통
+│   │   ├── health.py           # /health (검색 모델 준비 상태 포함)
+│   │   ├── web.py              # / → static/index.html (빌드 없는 단일 HTML 검색 화면)
+│   │   ├── errors.py           # 공통 오류 응답 {"detail", "request_id"}
+│   │   └── middleware.py       # request_id, access 로그
 │   │
-│   ├── parsing/                # ── Phase 1: 정규화
-│   │   ├── statute.py          # 법령 → 조/항/호/목 트리
-│   │   ├── precedent.py        # 판례 → 판시사항/판결요지/참조조문/전문
-│   │   ├── references.py       # "제12조제1항", "같은 법 시행령" 등 인용 추출
-│   │   └── text.py             # 공백·한자 병기·개정 표시(<개정 …>) 정리
+│   ├── features/               # API 기능. 기능 하나 = 폴더 하나 (__init__.py 의 ROUTERS 에 등록)
+│   │   ├── search/             # ── Phase 2: 검색
+│   │   │   ├── router.py       # /api/search, /api/articles/{id}, /api/meta, /api/parse
+│   │   │   ├── schemas.py      # 요청 스키마
+│   │   │   ├── service.py      # 검색 서비스: 조문 바로가기 + 결과를 조문 단위로 묶기
+│   │   │   ├── hybrid.py       # Milvus dense + sparse 검색, 가중 RRF, 기준일 · 종류 필터
+│   │   │   ├── repository.py   # 조문 전체 본문 · 버전 조회 (PostgreSQL)
+│   │   │   ├── query.py        # 쿼리 분석: 법령명 · 조문번호 · 사건번호 인식
+│   │   │   ├── rewrite.py      # 질의 바꿔 쓰기 (LLM)
+│   │   │   ├── rerank.py       # 재정렬 (LLM listwise · cross-encoder)
+│   │   │   ├── expand.py       # 인용 조문 · 하위법령 · 판례로 컨텍스트 확장 (예정)
+│   │   │   ├── deps.py         # Milvus · bge-m3 · LLM 을 묶은 검색 서비스 (프로세스당 1개)
+│   │   │   └── prompts/        # rewrite.md, rerank.md
+│   │   ├── answer/             # ── Phase 2: 인용 포함 답변 (예정). prompts/answer.md
+│   │   └── agent/              # ── Phase 3: tool-use 루프, Tool 정의, 대화 상태, 안전장치 (예정)
 │   │
-│   ├── domain/                 # 핵심 도메인 모델 (DB/인덱스와 무관)
-│   │   ├── statute.py          # Law, LawVersion, Article, Paragraph ...
-│   │   ├── precedent.py        # Precedent, Holding ...
-│   │   └── citation.py         # Citation (출처 표기 규칙)
-│   │
-│   ├── storage/                # 저장소 계층
-│   │   ├── db.py               # SQLAlchemy 엔진/세션, init_db
-│   │   ├── schema.py           # 테이블 정의 (law, law_version, article, sync_state …)
-│   │   └── repositories.py     # 버전 저장·삭제, 유효기간 계산, 색인 대기 목록
-│   │
-│   ├── indexing/               # ── Phase 2: 색인
-│   │   ├── chunker.py          # 조문 단위 청크 + 계층 헤더 부착
-│   │   ├── encoder.py          # dense + sparse 벡터 생성 (모델 추상화)
-│   │   ├── milvus_schema.py    # collection 스키마·인덱스 정의
-│   │   ├── indexer.py          # Indexer 인터페이스 (버전 색인 / 유효기간 갱신 / 삭제)
-│   │   └── milvus_store.py     # MilvusIndexer 구현
-│   │
-│   ├── retrieval/              # ── Phase 2: 검색
-│   │   ├── query.py            # 쿼리 분석: 법령명·조문번호·사건번호 인식, 용어 확장
-│   │   ├── hybrid.py           # Milvus hybrid_search (dense + sparse, RRF) + 기준일·종류 필터
-│   │   ├── service.py          # 검색 서비스: 조문 바로가기 + 결과를 조문 단위로 묶기
-│   │   ├── reranker.py         # cross-encoder 재정렬
-│   │   └── expand.py           # 인용 조문·하위법령·관련 판례로 컨텍스트 확장
-│   │
-│   ├── generation/             # ── Phase 2: 답변 생성
-│   │   ├── llm.py              # LLM 클라이언트 추상화
-│   │   ├── prompts/            # 프롬프트 템플릿
-│   │   └── answer.py           # 컨텍스트 → 인용 포함 답변, 근거 검증
-│   │
-│   ├── agent/                  # ── Phase 3: Agent
-│   │   ├── tools.py            # retrieval/storage를 감싼 Tool 정의
-│   │   ├── loop.py             # tool-use 루프 (계획 → 검색 → 검증 → 답변)
-│   │   ├── memory.py           # 대화/세션 상태
-│   │   └── policies.py         # 안전장치: 면책 문구, 근거 없는 단정 금지
-│   │
-│   └── api/                    # FastAPI
-│       ├── main.py             # 앱 + 검색 모델 미리 불러오기
-│       ├── deps.py             # Milvus·bge-m3·DB 세션 의존성
-│       ├── static/index.html   # 검색 화면 (빌드 없는 단일 HTML)
-│       └── routers/            # /api/search, /api/articles/{id}, /api/meta
+│   └── batch/                  # ── Phase 1: 수집 · 적재 · 색인 (API 쪽과 서로 import 하지 않음)
+│       ├── pipeline/           # 배치 공통 부품
+│       │   ├── collector.py    # 목록 조회 → 본문 조회 → raw 저장
+│       │   ├── raw_store.py    # data/raw/{target}/{id}.json 저장 · 조회
+│       │   ├── statute_parser.py   # 법령 → 조/항/호/목 트리
+│       │   ├── precedent_parser.py # 판례 → 판시사항/판결요지/참조조문/전문 (예정)
+│       │   ├── repositories.py # 버전 저장 · 삭제, 유효기간 계산, 색인 대기 목록
+│       │   ├── chunker.py      # 조문 단위 청크 + 계층 헤더
+│       │   ├── indexer.py      # Indexer 인터페이스 (버전 색인 / 유효기간 갱신 / 삭제)
+│       │   └── milvus_indexer.py   # MilvusIndexer 구현
+│       ├── law/sync.py         # 법령 전체 배치 · 일배치 (6장)
+│       └── precedent/sync.py   # 판례 전체 배치 · 일배치 (예정)
 │
 ├── scripts/                    # CLI 진입점 (typer)
 │   ├── sync.py                 # 동기화: law full|daily|reindex, prec full|daily
 │   ├── ingest.py               # raw 수집만 (판례 등): --target prec --query 손해배상
-│   ├── init_milvus.py          # collection 생성·인덱스 빌드
-│   └── eval.py                 # 평가셋 만들기(build-expc, build-synth) · 평가 실행(run)
+│   ├── init_milvus.py          # collection 생성 · 인덱스 빌드
+│   ├── eval.py                 # 평가셋 만들기 · 판정 · 평가 실행 · 다시 채점
+│   └── fastAPI_start/stop/show.sh  # 검색 서버 백그라운드 실행 · 종료 · 로그
 │
 ├── eval/                       # 평가 (10장)
-│   ├── datasets/               # 평가셋 jsonl (expc.jsonl, synth.jsonl)
-│   ├── reports/                # (git ignore) 실행 결과 report.md · items.jsonl
-│   ├── cache/                  # (git ignore) 질의 임베딩 캐시
 │   ├── README.md               # 평가 실행 방법 · 옵션 · 지표
 │   ├── dataset.py              # 평가셋 형식 · 불러오기 (golden · scoring 공통)
-│   ├── golden/                 # 평가셋(질의 + 정답) 만들기
-│   │   ├── build_expc.py       # 평가셋 C: 법령해석례 질의요지 → 인용 조문
-│   │   ├── rewrite_expc.py     # 평가셋 C 질의를 검색창 질의로 다시 쓰기
-│   │   ├── build_synth.py      # 평가셋 B: 조문 → Claude 가 만든 질문
-│   │   └── catalog.py          # 법령명 → law_id, 현행 조문 확인
-│   └── scoring/                # 평가 실행 · 점수 계산
-│       ├── runner.py           # 검색 실행 · 데이터셋/유형/방식별 집계 · 리포트
-│       ├── metrics.py          # Recall@k, Hit@k, MRR, nDCG
-│       └── embed_cache.py      # 질의 임베딩 디스크 캐시 (SQLite)
+│   ├── golden/                 # 평가셋(질의 + 정답) 만들기 · LLM 판정 · 판정 보충
+│   ├── scoring/                # 검색 실행 · 지표 · 리포트, 임베딩 · LLM 응답 · 리랭커 점수 캐시
+│   ├── datasets/               # 평가셋 · 판정 파일 (v1 · v2 · v3)
+│   ├── eval_result/            # 회차별 평가 결과 문서
+│   ├── llm_responses.jsonl     # LLM 응답 저장본 (같은 호출은 다시 쓴다)
+│   ├── reports/                # (git ignore) 실행 결과 report.md · items.jsonl
+│   └── cache/                  # (git ignore) 질의 임베딩 캐시
 │
-├── data/                       # (git ignore) raw/, processed/
+├── docs/                       # eval_datasets.xlsx (평가셋을 엑셀로)
+├── data/                       # (git ignore) raw/
+├── logs/                       # (git ignore) api/app · access-YYYY-MM-DD.log, batch/<배치>-YYYY-MM-DD.log
 ├── notebooks/                  # 탐색용
 ├── web/                        # (Phase 3) 프론트엔드
 └── tests/
     ├── fixtures/               # 실제 API 응답 샘플 (난민법 eflaw 본문)
-    ├── test_statute_parser.py  # 실제 응답 파싱
-    ├── test_validity.py        # 유효기간 계산
-    ├── test_law_sync.py        # 법령 전체·일배치 시나리오 (개정·정정·삭제·폐지)
-    └── …
+    ├── unit/                   # src 구조를 따라감: core/, domain/, api/, features/search/, batch/, eval/
+    │                           #   test_structure.py: 폴더 사이 import 방향 검사
+    └── integration/            # 원격 Milvus · PostgreSQL 연결 (uv run pytest -m integration)
 ```
 
-**레이어 의존 방향:** `api → agent → retrieval/generation → indexing → storage → domain`. `sources`와 `parsing`은 `ingest`에서만 사용합니다. Agent는 retrieval을 **Tool로 감싸서** 쓰기 때문에, Phase 2 코드를 고치지 않고 Phase 3을 올릴 수 있습니다.
+**의존 방향:** `main · api → features/<기능> → core · domain → common`, `scripts → batch → core · domain → common`. API 쪽(`features`, `api`)과 배치(`batch`)는 서로 import 하지 않고, 기능끼리도 import 하지 않습니다 (`tests/unit/test_structure.py`가 검사). Agent는 검색을 **Tool로 감싸서** 쓰기 때문에, Phase 2 코드를 고치지 않고 Phase 3을 올릴 수 있습니다.
 
 ---
 
@@ -309,7 +301,7 @@ Phase 2의 기능을 **Tool**로 노출하고, LLM이 여러 단계로 조사하
 
 **예상 흐름:** 질문 분석 → 관련 법령 탐색 → 조문 원문 확인 → 하위법령·정의 조항 확인 → 판례로 해석 확인 → 근거를 인용하며 답변.
 
-**구현 방식:** 우선 LLM 제공사의 tool-use API로 직접 루프를 구현하고(`agent/loop.py`), 분기·체크포인트가 복잡해지면 LangGraph 같은 프레임워크 도입을 검토합니다. Tool은 MCP 서버로도 노출할 수 있게 설계해, 다른 Agent 클라이언트에서도 재사용할 수 있게 합니다.
+**구현 방식:** 우선 LLM 제공사의 tool-use API로 직접 루프를 구현하고(`features/agent/loop.py`), 분기·체크포인트가 복잡해지면 LangGraph 같은 프레임워크 도입을 검토합니다. Tool은 MCP 서버로도 노출할 수 있게 설계해, 다른 Agent 클라이언트에서도 재사용할 수 있게 합니다.
 
 ---
 
@@ -324,7 +316,7 @@ Phase 2의 기능을 **Tool**로 노출하고, LLM이 여러 단계로 조사하
 | Milvus 클라이언트 | **`pymilvus>=3.0.2,<3.1`** | Milvus 3.0.5 릴리스 노트의 호환 Python SDK가 3.0.2. 2.6.x 클라이언트와 섞어 쓰지 않음 |
 | 키워드 검색 | Milvus sparse 벡터 (bge-m3 sparse 또는 Kiwi 기반 BM25) | 별도 검색엔진을 두지 않음 |
 | 임베딩 / 리랭커 | `bge-m3` / `bge-reranker-v2-m3` 등 | 평가 결과로 결정 |
-| LLM | Claude 등, 설정으로 교체 가능 | `generation/llm.py`에서 추상화 |
+| LLM | Claude 등, 설정으로 교체 가능 | `core/llm.py`에서 추상화 |
 | 작업 실행 | 처음에는 CLI 스크립트 + cron → 필요 시 Prefect 등 | |
 | 테스트 / 품질 | pytest, ruff, mypy | |
 
