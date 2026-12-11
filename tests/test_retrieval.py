@@ -3,9 +3,9 @@ from datetime import date
 from lawlens.common.timeutil import MAX_DATE
 from lawlens.core.milvus_schema import DENSE_FIELD, SPARSE_FIELD, law_schema
 from lawlens.domain.statute import Article, Law, LawVersion
+from lawlens.features.search.hybrid import build_filter
+from lawlens.features.search.query import parse_query
 from lawlens.indexing.chunker import chunk_law_version
-from lawlens.retrieval.hybrid import build_filter
-from lawlens.retrieval.query import parse_query
 
 
 def test_parse_query_structured() -> None:
@@ -78,7 +78,7 @@ def test_milvus_schema_builds_offline() -> None:
 
 
 def test_fuse_rrf_weights_and_dedup() -> None:
-    from lawlens.retrieval.hybrid import SearchHit, fuse_rrf
+    from lawlens.features.search.hybrid import SearchHit, fuse_rrf
 
     def hits(*ids: str) -> list[SearchHit]:
         return [SearchHit(chunk_id=i, score=0.0, fields={"id": i}) for i in ids]

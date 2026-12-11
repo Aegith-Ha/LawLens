@@ -15,7 +15,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from lawlens.retrieval.rerank import PairScorer
+from lawlens.features.search.rerank import PairScorer
 
 DEFAULT_PATH = Path("eval/cache/rerank_scores.sqlite")
 

@@ -27,7 +27,7 @@ fi
 mkdir -p logs
 # setsid + nohup: 터미널 세션과 분리해 터미널을 닫아도(SIGHUP) 죽지 않게 한다.
 # setsid 로 새 프로세스 그룹의 리더가 되므로 종료 때 그룹 전체(uv + uvicorn)를 한 번에 끌 수 있다.
-setsid nohup uv run uvicorn lawlens.api.main:app "$@" >>"$LOG" 2>&1 </dev/null &
+setsid nohup uv run uvicorn lawlens.main:app "$@" >>"$LOG" 2>&1 </dev/null &
 pid=$!
 echo "$pid" >"$PIDFILE"
 

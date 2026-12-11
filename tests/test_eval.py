@@ -14,8 +14,8 @@ from eval.golden.build_synth import Sample, _leaks
 from eval.golden.catalog import LawCatalog
 from eval.scoring.metrics import hit_at_k, ndcg_at_k, percentile, recall_at_k, reciprocal_rank
 from eval.scoring.runner import run, summarize, to_markdown
-from lawlens.retrieval.hybrid import SearchMode
-from lawlens.retrieval.service import ArticleResult, SearchResponse
+from lawlens.features.search.hybrid import SearchMode
+from lawlens.features.search.service import ArticleResult, SearchResponse
 
 
 def test_metrics() -> None:

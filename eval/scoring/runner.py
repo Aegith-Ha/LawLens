@@ -13,8 +13,8 @@ from typing import Any, Protocol
 from eval.dataset import EvalItem
 from eval.scoring.embed_cache import EmbeddingCache
 from eval.scoring.metrics import hit_at_k, mean, ndcg_at_k, percentile, recall_at_k, reciprocal_rank
-from lawlens.retrieval.hybrid import SearchMode
-from lawlens.retrieval.service import SearchResponse
+from lawlens.features.search.hybrid import SearchMode
+from lawlens.features.search.service import SearchResponse
 
 KS = (1, 5, 10, 20)
 TOP = max(KS)

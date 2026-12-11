@@ -9,9 +9,9 @@ import pytest
 from eval.scoring.llm_cache import CachedLLM
 from eval.scoring.rerank_cache import CachedScorer
 from lawlens.core.llm import LLMError
-from lawlens.retrieval.hybrid import SearchHit
-from lawlens.retrieval.rerank import CrossEncoderReranker, LLMReranker, parse_order
-from lawlens.retrieval.service import SearchService
+from lawlens.features.search.hybrid import SearchHit
+from lawlens.features.search.rerank import CrossEncoderReranker, LLMReranker, parse_order
+from lawlens.features.search.service import SearchService
 
 
 class FakeLLM:

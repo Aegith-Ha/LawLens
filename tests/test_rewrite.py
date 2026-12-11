@@ -7,9 +7,9 @@ import pytest
 
 from eval.scoring.llm_cache import CachedLLM
 from lawlens.core.encoder import Encoded
-from lawlens.retrieval.hybrid import HybridSearcher, SearchHit, SearchMode
-from lawlens.retrieval.rewrite import QueryRewriter, parse_lines
-from lawlens.retrieval.service import SearchService
+from lawlens.features.search.hybrid import HybridSearcher, SearchHit, SearchMode
+from lawlens.features.search.rewrite import QueryRewriter, parse_lines
+from lawlens.features.search.service import SearchService
 
 
 class FakeLLM:

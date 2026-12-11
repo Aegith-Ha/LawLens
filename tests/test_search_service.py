@@ -6,10 +6,10 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
-from lawlens.api.deps import get_search_service
-from lawlens.api.main import app
-from lawlens.retrieval.hybrid import SearchHit, SearchMode, build_filter
-from lawlens.retrieval.service import SearchService, group_by_article, split_header
+from lawlens.features.search.deps import get_search_service
+from lawlens.features.search.hybrid import SearchHit, SearchMode, build_filter
+from lawlens.features.search.service import SearchService, group_by_article, split_header
+from lawlens.main import app
 
 HEADER = "「민법」 > 제3편 채권 > 제5장 불법행위 > 제750조(불법행위의 내용)"
 
@@ -104,7 +104,7 @@ def test_search_api(monkeypatch: pytest.MonkeyPatch) -> None:
     searcher = FakeSearcher([SearchHit("x", 0.03, _fields("750"))])
     svc = SearchService(FakeClient([]), searcher)  # type: ignore[arg-type]
     app.dependency_overrides[get_search_service] = lambda: svc
-    monkeypatch.setattr("lawlens.api.main._warm_up", lambda: None)
+    monkeypatch.setattr("lawlens.main._warm_up", lambda: None)
     try:
         with TestClient(app) as c:
             r = c.post(

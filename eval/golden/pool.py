@@ -26,8 +26,8 @@ from sqlalchemy.orm import Session
 from eval.dataset import EvalItem
 from eval.golden.build_expc import _clean
 from eval.golden.catalog import article_text
-from lawlens.retrieval.hybrid import SearchMode
-from lawlens.retrieval.service import SearchResponse
+from lawlens.features.search.hybrid import SearchMode
+from lawlens.features.search.service import SearchResponse
 
 DEPTH = 20
 MAX_TEXT = 2000  # 판정용 조문 본문 최대 글자 수 (긴 조문은 앞부분만)

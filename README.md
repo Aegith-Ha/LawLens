@@ -403,7 +403,7 @@ uv run python -m scripts.sync law full                    # 현행+시행예정 
 uv run python -m scripts.sync law daily                   # 이후 매일 (cron)
 
 # 6. 검색 서버 (ml extra 필요, bge-m3 를 처음 한 번 내려받음 약 2.3GB)
-uv run uvicorn lawlens.api.main:app           # 검색 화면 http://localhost:8000/ , API 문서 /docs
+uv run uvicorn lawlens.main:app           # 검색 화면 http://localhost:8000/ , API 문서 /docs
                                               # 시작 후 15초 정도 모델을 불러온다 (/health 의 model: ready)
 ```
 
@@ -414,7 +414,7 @@ uv run uvicorn lawlens.api.main:app           # 검색 화면 http://localhost:8
 ```bash
 docker compose up -d                   # Milvus · PostgreSQL 등 켜기 (PC 재시작 후에는 꺼져 있음)
 docker compose ps                      # milvus-standalone 이 healthy 인지 확인
-uv run uvicorn lawlens.api.main:app    # 검색 서버
+uv run uvicorn lawlens.main:app    # 검색 서버
 ```
 
 | 주소 | 내용 |

@@ -39,8 +39,8 @@ from eval.scoring.runner import summarize, to_markdown, write_report
 from lawlens.common.timeutil import today_kst
 from lawlens.core.config import get_settings
 from lawlens.core.database import get_sessionmaker
-from lawlens.retrieval.hybrid import HybridSearcher, SearchMode
-from lawlens.retrieval.rerank import CrossEncoderReranker, CrossEncoderScorer, LLMReranker
+from lawlens.features.search.hybrid import HybridSearcher, SearchMode
+from lawlens.features.search.rerank import CrossEncoderReranker, CrossEncoderScorer, LLMReranker
 
 app = typer.Typer(add_completion=False, no_args_is_help=True)
 DATASETS = Path("eval/datasets")
@@ -150,7 +150,7 @@ def run(
 
         os.environ["TOKENIZERS_PARALLELISM"] = "false"  # 토크나이저가 코어를 다 쓰지 않게
         torch.set_num_threads(threads)
-    from lawlens.api.deps import get_search_service
+    from lawlens.features.search.deps import get_search_service
 
     mode_list = [SearchMode(m.strip()) for m in modes.split(",") if m.strip()]
     base_date = today_kst() if as_of == "today" else date.fromisoformat(as_of)
@@ -179,14 +179,14 @@ def run(
     if rewrite:
         from eval.scoring.llm_cache import CachedLLM
         from lawlens.core.llm import get_llm
-        from lawlens.retrieval.rewrite import QueryRewriter
+        from lawlens.features.search.rewrite import QueryRewriter
 
         rw_offline = llm_offline or rewrite_offline
         cached_llm = CachedLLM(get_llm(), llm_cache, refresh=refresh_llm_cache, offline=rw_offline)
         rw = QueryRewriter(cached_llm, n=rewrite_n)
         service.rewriter = rw
         if rw_offline:
-            from lawlens.retrieval.rewrite import SYSTEM as REWRITE_SYSTEM
+            from lawlens.features.search.rewrite import SYSTEM as REWRITE_SYSTEM
 
             missing = [
                 it.query
@@ -505,7 +505,7 @@ def pool(
 ) -> None:
     """정답 후보 모으기: 상황마다 여러 검색 방식의 상위 결과 + 기존 정답(seed)을 합친다."""
     from eval.golden import pool as P
-    from lawlens.api.deps import get_search_service
+    from lawlens.features.search.deps import get_search_service
 
     _quiet_logs()
     items = load_jsonl(dataset)

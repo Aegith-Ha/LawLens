@@ -15,10 +15,10 @@ from pymilvus import MilvusClient
 
 from lawlens.common.timeutil import MAX_DATE, parse_yyyymmdd, today_kst
 from lawlens.core.milvus_schema import LAW_COLLECTION, LAW_OUTPUT_FIELDS
-from lawlens.retrieval.hybrid import SearchHit, SearchMode, build_filter, quote
-from lawlens.retrieval.query import parse_query
-from lawlens.retrieval.rerank import Reranker
-from lawlens.retrieval.rewrite import QueryRewriter
+from lawlens.features.search.hybrid import SearchHit, SearchMode, build_filter, quote
+from lawlens.features.search.query import parse_query
+from lawlens.features.search.rerank import Reranker
+from lawlens.features.search.rewrite import QueryRewriter
 
 # 하이브리드 결과는 청크 단위라 같은 조문이 여러 번 나올 수 있어 넉넉히 받아 묶는다
 _OVERFETCH = 3
