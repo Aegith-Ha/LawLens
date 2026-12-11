@@ -2,11 +2,11 @@ from pathlib import Path
 
 import httpx
 
+from lawlens.batch.pipeline.collector import collect
+from lawlens.batch.pipeline.raw_store import RawStore
 from lawlens.core.config import Settings
 from lawlens.core.lawgo.client import LawGoClient
 from lawlens.core.lawgo.targets import SPECS, Target
-from lawlens.ingest.collector import collect
-from lawlens.ingest.raw_store import RawStore
 
 
 def test_eflaw_service_params_and_doc_id() -> None:

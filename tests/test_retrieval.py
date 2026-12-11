@@ -1,11 +1,11 @@
 from datetime import date
 
+from lawlens.batch.pipeline.chunker import chunk_law_version
 from lawlens.common.timeutil import MAX_DATE
 from lawlens.core.milvus_schema import DENSE_FIELD, SPARSE_FIELD, law_schema
 from lawlens.domain.statute import Article, Law, LawVersion
 from lawlens.features.search.hybrid import build_filter
 from lawlens.features.search.query import parse_query
-from lawlens.indexing.chunker import chunk_law_version
 
 
 def test_parse_query_structured() -> None:

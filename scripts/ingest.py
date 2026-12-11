@@ -11,11 +11,11 @@ import logging
 
 import typer
 
+from lawlens.batch.pipeline.collector import collect
+from lawlens.batch.pipeline.raw_store import RawStore
 from lawlens.core.config import get_settings
 from lawlens.core.lawgo.client import LawGoClient
 from lawlens.core.lawgo.targets import Target
-from lawlens.ingest.collector import collect
-from lawlens.ingest.raw_store import RawStore
 
 app = typer.Typer(add_completion=False)
 

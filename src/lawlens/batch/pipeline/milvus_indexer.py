@@ -5,11 +5,11 @@ from datetime import date
 
 from pymilvus import MilvusClient
 
+from lawlens.batch.pipeline.chunker import chunk_law_version
 from lawlens.common.timeutil import to_yyyymmdd
 from lawlens.core.encoder import Encoder
 from lawlens.core.milvus_schema import DENSE_FIELD, LAW_COLLECTION, SPARSE_FIELD
 from lawlens.domain.statute import LawVersion
-from lawlens.indexing.chunker import chunk_law_version
 
 # Milvus query 한 번에 돌려받을 수 있는 최대 행 수
 _QUERY_LIMIT = 16384

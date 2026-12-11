@@ -2,7 +2,7 @@ import json
 from datetime import date
 from pathlib import Path
 
-from lawlens.parsing.statute import parse_law
+from lawlens.batch.pipeline.statute_parser import parse_law
 
 FIXTURE = Path(__file__).parent / "fixtures" / "eflaw_188376_20161220.json"
 

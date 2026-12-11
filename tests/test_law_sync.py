@@ -11,14 +11,14 @@ import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
+from lawlens.batch.law.sync import LAW_DAILY_JOB, LawSync
+from lawlens.batch.pipeline.raw_store import RawStore
+from lawlens.batch.pipeline.repositories import LawRepository, SyncStateRepository
 from lawlens.common.timeutil import MAX_DATE
 from lawlens.core.config import Settings
 from lawlens.core.database import get_sessionmaker, init_db
 from lawlens.core.lawgo.client import LawGoClient
 from lawlens.domain.statute import LawVersion
-from lawlens.ingest.law_sync import LAW_DAILY_JOB, LawSync
-from lawlens.ingest.raw_store import RawStore
-from lawlens.storage.repositories import LawRepository, SyncStateRepository
 
 LAW_ID = "000001"
 

@@ -20,14 +20,14 @@ from datetime import date
 
 import typer
 
+from lawlens.batch.law.sync import LawSync, SyncStats
+from lawlens.batch.pipeline.indexer import Indexer
+from lawlens.batch.pipeline.raw_store import RawStore
+from lawlens.batch.pipeline.repositories import LawRepository
 from lawlens.common.timeutil import parse_yyyymmdd
 from lawlens.core.config import get_settings
 from lawlens.core.database import get_sessionmaker, init_db
 from lawlens.core.lawgo.client import LawGoClient
-from lawlens.indexing.indexer import Indexer
-from lawlens.ingest.law_sync import LawSync, SyncStats
-from lawlens.ingest.raw_store import RawStore
-from lawlens.storage.repositories import LawRepository
 
 app = typer.Typer(add_completion=False, no_args_is_help=True)
 law_app = typer.Typer(no_args_is_help=True, help="법령 (eflaw)")
@@ -43,10 +43,10 @@ def _setup_logging() -> None:
 
 
 def _build_indexer() -> Indexer:
+    from lawlens.batch.pipeline.milvus_indexer import MilvusIndexer
     from lawlens.core.encoder import BGEM3Encoder
     from lawlens.core.milvus import get_milvus_client
     from lawlens.core.milvus_schema import ensure_law_collection
-    from lawlens.indexing.milvus_store import MilvusIndexer
 
     settings = get_settings()
     client = get_milvus_client(settings)
