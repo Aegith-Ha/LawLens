@@ -109,6 +109,10 @@ def run(
         help="--rerank 에 쓸 모델 (기본: LLM_MODEL). claude-* 는 Anthropic API, claude-code:<모델> 은 Claude Code CLI(구독, API 키 안 씀), 나머지는 OpenAI",
     ),
     rerank_max_length: int = typer.Option(512, help="--rerank-local 의 질의+조문 최대 토큰 수"),
+    rerank_mix: float | None = typer.Option(
+        None,
+        help="--rerank-local 점수를 1차 검색 점수와 섞는 비중 (예: 0.6 = 리랭커 6 : 1차 4, 질의마다 표준화)",
+    ),
     threads: int | None = typer.Option(
         None, help="torch 가 쓰는 CPU 코어 수 (기본: 전부). 다른 작업과 같이 돌릴 때 줄인다"
     ),
@@ -132,6 +136,8 @@ def run(
         raise typer.BadParameter("--rerank 와 --rerank-local 은 하나만 쓴다")
     if rerank_model and not rerank:
         raise typer.BadParameter("--rerank-model 은 --rerank 와 함께 쓴다")
+    if rerank_mix is not None and not rerank_local:
+        raise typer.BadParameter("--rerank-mix 는 --rerank-local 과 함께 쓴다")
     if threads:
         import os
 
@@ -214,7 +220,7 @@ def run(
         from eval.scoring.rerank_cache import CachedScorer
 
         scorer = CachedScorer(CrossEncoderScorer(max_length=rerank_max_length, threads=threads))
-        service.reranker = CrossEncoderReranker(scorer, top=rerank_top)
+        service.reranker = CrossEncoderReranker(scorer, top=rerank_top, mix=rerank_mix)
     llms = [c for c in (cached_llm, rerank_llm) if c is not None]
     caches: list[Any] = [*llms, *([scorer] if scorer is not None else [])]
     try:
@@ -281,6 +287,7 @@ def run(
         config["rerank_local"] = {
             "model": scorer.name,
             "top": rerank_top,
+            "mix": rerank_mix,
             "threads": threads,
             "cached_pairs": scorer.hit_pairs,
             "new_pairs": scorer.new_pairs,
@@ -646,6 +653,152 @@ def judge_merge(
     unresolved = [c for c in conflicts if c["why"] == "unresolved"]
     for c in unresolved:
         typer.echo(f"미해결 0↔2: {c['case']} {c['key']} {c['law_name']} {c['article_no']}")
+
+
+@app.command("pool-add")
+def pool_add(
+    pool_path: Path = typer.Argument(..., help="기존 pool 파일 (*.pool.jsonl.gz)"),
+    reports: list[Path] = typer.Option(
+        ..., "--report", help="평가 보고서 폴더 (여러 번 줄 수 있음)"
+    ),
+    final: Path = typer.Option(
+        ..., help="기존 최종 판정 (*.judgments.jsonl). 기준점(anchor)을 고를 때만 쓴다"
+    ),
+    anchors_rel: int = typer.Option(4, help="상황마다 넣을 기준점 중 관련 이상 조문 수"),
+    anchors_irr: int = typer.Option(4, help="상황마다 넣을 기준점 중 무관 조문 수"),
+    output: Path = typer.Option(..., help="보충 pool 저장 경로 (*.pool.jsonl)"),
+) -> None:
+    """판정 보충: 보고서 상위 10개 중 pool 에 없던 조문 + 기준점으로 보충 pool 을 만든다.
+
+    보충 pool 을 judge 로 판정한 뒤 pool-combine 으로 기존 pool · 판정과 합친다."""
+    from sqlalchemy import text as sql
+
+    from eval.golden import judge as J
+    from eval.golden import pool as P
+    from eval.golden import supplement as S
+    from eval.golden.catalog import article_text
+
+    pool = P.load(pool_path)
+    found = S.new_keys(pool, S.report_rows(reports))
+    # 보고서마다 검색 기준 날짜가 다를 수 있다 (12-07 · 12-08). 평가 기준 날짜부터 찾아본다
+    dates = [EVAL_AS_OF]
+    for d in reports:
+        c = json.loads((d / "config.json").read_text("utf-8"))
+        day = date.fromisoformat(c.get("as_of") or f"{d.name[:4]}-{d.name[4:6]}-{d.name[6:8]}")
+        if day not in dates:
+            dates.append(day)
+    with get_sessionmaker()() as session:
+        names: dict[str, str] = dict(session.execute(sql("select law_id, name from law")).all())
+
+        def fetch(law_id: str, article_no: str) -> tuple[str, str] | None:
+            for day in dates:
+                if (t := article_text(session, law_id, article_no, day)) is not None:
+                    return names[law_id], t
+            return None
+
+        cases, stats = S.build_add(
+            pool, J.load_judgments(final), found, fetch, anchors_rel, anchors_irr
+        )
+    P.save(cases, output)
+    typer.echo(f"보고서 {len(reports)}개, 기준 날짜 {[str(d) for d in dates]}\n{stats}\n→ {output}")
+
+
+@app.command("pool-combine")
+def pool_combine(
+    pool_path: Path = typer.Argument(..., help="기존 pool 파일 (*.pool.jsonl.gz)"),
+    add: Path = typer.Option(..., help="판정을 마친 보충 pool (pool-add 결과)"),
+    tags: list[str] = typer.Option(
+        ...,
+        "--tag",
+        help="합칠 판정기 표시 (예: codex → <기존>.codex.judgments.jsonl + <보충>.codex.judgments.jsonl)",
+    ),
+    output: Path = typer.Option(..., help="v2 이름 (예: eval/datasets/scenario.v2)"),
+) -> None:
+    """기존 pool · 판정 + 보충 → <v2>.pool.jsonl(.gz), <v2>.<tag>.judgments.jsonl.
+
+    기존 후보의 등급은 그대로 두고, 기준점을 다시 판정한 결과로 판정 기준이 흔들렸는지 출력한다."""
+    import gzip
+    import shutil
+
+    from eval.golden import pool as P
+    from eval.golden import supplement as S
+    from eval.golden.judge import load_judgments
+
+    pool, add_pool = P.load(pool_path), P.load(add)
+    old_base, add_base = _base(pool_path), _base(add)
+    v2_pool: list[Any] = []
+    for tag in tags:
+        old_path = old_base.with_name(f"{old_base.name}.{tag}.judgments.jsonl")
+        add_path = add_base.with_name(f"{add_base.name}.{tag}.judgments.jsonl")
+        v2_pool, v2, anchors = S.combine(
+            pool, add_pool, load_judgments(old_path), load_judgments(add_path)
+        )
+        # 줄마다 원래 판정기 표시(judge)를 남긴다: 기존 후보는 기존 줄, 새 후보는 보충 줄
+        rows: dict[tuple[str, str], str] = {}
+        for path in (add_path, old_path):  # 기존 줄이 기준점 줄을 덮어쓴다
+            for ln in path.open(encoding="utf-8"):
+                if ln.strip():
+                    r = json.loads(ln)
+                    rows[(r["case"], r["key"])] = ln.rstrip("\n")
+        out = output.with_name(f"{output.name}.{tag}.judgments.jsonl")
+        with out.open("w", encoding="utf-8") as f:
+            for p in v2_pool:
+                if p.case in v2:
+                    for c in p.candidates:
+                        f.write(rows[(p.case, c.key)] + "\n")
+        n_new = sum(len(j) for j in v2.values()) - sum(
+            len(j) for c, j in load_judgments(old_path).items() if c in v2
+        )
+        typer.echo(f"{tag}: 새 후보 {n_new}개 → {out}")
+        typer.echo(f"  기준점: {json.dumps(S.anchor_stats(anchors), ensure_ascii=False)}")
+    plain = output.with_name(f"{output.name}.pool.jsonl")
+    P.save(v2_pool, plain)
+    with plain.open("rb") as src, gzip.open(plain.with_suffix(".jsonl.gz"), "wb") as dst:
+        shutil.copyfileobj(src, dst)
+    typer.echo(
+        f"pool: 상황 {len(v2_pool)}개, 후보 {sum(len(p.candidates) for p in v2_pool)}개 → {plain}(.gz)"
+    )
+
+
+@app.command()
+def rescore(
+    reports: list[Path] = typer.Argument(..., help="다시 채점할 보고서 폴더"),
+    gold: list[Path] = typer.Option(..., "--gold", help="새 정답 평가셋 (*.judged.jsonl, 여러 번)"),
+    pools: list[Path] = typer.Option(
+        [], "--pool", help="판정된 후보를 알려 줄 pool (주면 상위 10개 중 판정 안 된 비율을 더함)"
+    ),
+    suffix: str = typer.Option("v2", help="결과 폴더 이름: <보고서>-<suffix>"),
+    out: Path = typer.Option(Path("eval/reports"), help="결과 폴더"),
+) -> None:
+    """저장된 보고서의 상위 10개를 새 정답으로 다시 채점한다. 검색 · LLM 호출을 다시 하지 않는다.
+
+    items.jsonl 에 상위 10개만 있어 recall@20 은 빈칸이다."""
+    from eval.golden.pool import load as load_pool
+    from eval.scoring.runner import rescore as rescore_rows
+
+    gains: dict[str, dict[str, int]] = {}
+    with get_sessionmaker()() as session:
+        catalog = LawCatalog.load(session, EVAL_AS_OF)
+    for path in gold:
+        items = load_jsonl(path)
+        resolve_law_ids(items, catalog.law_id)
+        gains.update({it.id: it.gains() for it in items})
+    judged: dict[str, set[str]] | None = None
+    if pools:
+        judged = {}
+        for path in pools:
+            for p in load_pool(path):
+                keys = {c.key for c in p.candidates}
+                judged.update({q["id"]: keys for q in p.queries})
+    for d in reports:
+        rows = [json.loads(ln) for ln in (d / "items.jsonl").open(encoding="utf-8") if ln.strip()]
+        results, dropped = rescore_rows(rows, gains, judged)
+        config = json.loads((d / "config.json").read_text("utf-8"))
+        config = {**config, "rescored_from": str(d), "rescored_gold": [str(g) for g in gold],
+                  "rescored_dropped": dropped}  # fmt: skip
+        summaries = summarize(results)
+        rd = write_report(results, summaries, out, config, name=f"{d.name}-{suffix}")
+        typer.echo(f"{d.name}: {len(results)}문항 (정답 없어 뺀 문항 {dropped}) → {rd}")
 
 
 @app.command()

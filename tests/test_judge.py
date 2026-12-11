@@ -118,7 +118,12 @@ def test_judge_codex_parses_schema_output(monkeypatch: pytest.MonkeyPatch) -> No
     p = _pool()[0]
     seen: dict[str, object] = {}
 
-    def fake_run(cmd: list[str], input: str, **kw: object) -> object:
+    def fake_run(cmd: list[str], input: str = "", **kw: object) -> object:
+        assert "OPENAI_API_KEY" not in kw["env"]  # type: ignore[operator]
+        if cmd[1:] == ["login", "status"]:
+            return type(
+                "R", (), {"returncode": 0, "stdout": "Logged in using ChatGPT", "stderr": ""}
+            )()
         seen["cmd"], seen["input"] = cmd, input
         out = Path(cmd[cmd.index("-o") + 1])
         grades = [{"id": f"c{i}", "grade": g} for i, g in enumerate([2, 0, 1], start=1)]
@@ -126,8 +131,28 @@ def test_judge_codex_parses_schema_output(monkeypatch: pytest.MonkeyPatch) -> No
         return type("R", (), {"returncode": 0, "stdout": "", "stderr": ""})()
 
     monkeypatch.setattr("eval.golden.codex.subprocess.run", fake_run)
+    monkeypatch.setattr("eval.golden.codex._checked", False)
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
     got = J.judge_codex(p)
     assert got == {p.candidates[0].key: 2, p.candidates[1].key: 0, p.candidates[2].key: 1}
     cmd = seen["cmd"]
     assert isinstance(cmd, list) and "read-only" in cmd and "--output-schema" in cmd
     assert J.SYSTEM in str(seen["input"])
+
+
+def test_codex_refuses_without_chatgpt_login(monkeypatch: pytest.MonkeyPatch) -> None:
+    from eval.golden import codex as X
+
+    calls: list[list[str]] = []
+
+    def fake_run(cmd: list[str], **kw: object) -> object:
+        calls.append(cmd)
+        return type(
+            "R", (), {"returncode": 0, "stdout": "Logged in using an API key", "stderr": ""}
+        )()
+
+    monkeypatch.setattr("eval.golden.codex.subprocess.run", fake_run)
+    monkeypatch.setattr("eval.golden.codex._checked", False)
+    with pytest.raises(RuntimeError, match="ChatGPT"):
+        X.run_json("질문", {"type": "object"})
+    assert calls == [["codex", "login", "status"]]  # 판정 요청은 보내지 않는다

@@ -156,10 +156,24 @@ def passage(a: Candidate) -> str:
     return f"「{a.law_name}」 {a.label}\n{a.text}"
 
 
+def zscores(xs: list[float]) -> list[float]:
+    """질의 안에서 표준화. 값이 모두 같으면 0."""
+    m = sum(xs) / len(xs)
+    sd = (sum((x - m) ** 2 for x in xs) / len(xs)) ** 0.5
+    return [(x - m) / sd if sd else 0.0 for x in xs]
+
+
 class CrossEncoderReranker:
-    def __init__(self, scorer: PairScorer | None = None, top: int = 20) -> None:
+    """mix 를 주면 리랭커 점수만 쓰지 않고 1차 검색 점수(score)와 섞는다:
+    질의마다 둘을 표준화한 뒤 mix × 리랭커 + (1 − mix) × 1차.
+    (eval/eval_result/eval_round3-2 (cross-encoder reranker).md 의 "점수 섞기", a = 0.6)"""
+
+    def __init__(
+        self, scorer: PairScorer | None = None, top: int = 20, mix: float | None = None
+    ) -> None:
         self.scorer: PairScorer = scorer or CrossEncoderScorer()
         self.top = top
+        self.mix = mix
         self.failures = 0
 
     def rerank(self, query: str, articles: list[T]) -> list[T]:
@@ -172,5 +186,11 @@ class CrossEncoderReranker:
             self.failures += 1
             log.warning("cross-encoder 재정렬 실패, 원래 순서로 반환: %r", query, exc_info=True)
             return articles
+        if self.mix is not None:
+            first = zscores([float(getattr(a, "score", 0.0)) for a in head])
+            scores = [
+                self.mix * c + (1 - self.mix) * f
+                for c, f in zip(zscores(scores), first, strict=True)
+            ]
         order = sorted(range(len(head)), key=lambda i: -scores[i])  # 같은 점수면 원래 순서
         return [head[i] for i in order] + tail

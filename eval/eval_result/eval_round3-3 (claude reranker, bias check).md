@@ -1,5 +1,7 @@
 # 3-3차 검색 평가: Claude 재정렬(Haiku · Sonnet)과 평가셋 편향 점검 (2026-12-09)
 
+> **정답 v2 (2026-12-11):** 이 문서의 수치는 정답 v1 기준입니다. 판정 안 된 조문을 보충한 v2로 다시 채점한 결과는 `eval_round3-4 (judging supplement).md`에 있습니다. 결론(Sonnet > GPT)은 같습니다.
+
 3-1차(`eval_round3-1 (llm reranker).md`)의 LLM 재정렬을 세 가지로 다시 확인했습니다.
 
 1. **재정렬 모델을 Claude Haiku 5.5로 바꾸면 어떤가.** 3-1차의 `gpt-5.4-mini`와 같은 입력 · 같은 프롬프트로 dev 셋만 돌렸습니다.

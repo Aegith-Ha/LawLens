@@ -1,0 +1,502 @@
+{"case": "synth-000183-15의2", "key": "001733:9", "law_name": "전기통신사업법", "article_no": "9", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000183-15의2", "key": "000202:11의2", "law_name": "사회복지사업법", "article_no": "11의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000183-15의2", "key": "001997:3", "law_name": "임용결격공무원 등에 대한 퇴직보상금지급 등에 관한 특례법", "article_no": "3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000183-15의2", "key": "002671:58", "law_name": "국가유공자 등 예우 및 지원에 관한 법률 시행령", "article_no": "58", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000183-15의2", "key": "009221:89", "law_name": "부패방지 및 국민권익위원회의 설치와 운영에 관한 법률", "article_no": "89", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000183-15의2", "key": "007137:16", "law_name": "모자보건법 시행규칙", "article_no": "16", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000183-15의2", "key": "000183:15의8", "law_name": "모자보건법", "article_no": "15의8", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000183-15의2", "key": "001718:17", "law_name": "공직자윤리법", "article_no": "17", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000183-15의2", "key": "010029:27", "law_name": "특수임무유공자 예우 및 단체설립에 관한 법률 시행령", "article_no": "27", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000183-15의2", "key": "011642:53", "law_name": "보훈보상대상자 지원에 관한 법률 시행령", "article_no": "53", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000183-15의2", "key": "011537:11의5", "law_name": "아이돌봄 지원법", "article_no": "11의5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000183-15의2", "key": "011009:6", "law_name": "변호사시험법", "article_no": "6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000183-15의2", "key": "007137:19의2", "law_name": "모자보건법 시행규칙", "article_no": "19의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000183-15의2", "key": "009683:22의6", "law_name": "야생생물 보호 및 관리에 관한 법률", "article_no": "22의6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000183-15의2", "key": "010161:14의9", "law_name": "교통약자의 이동편의 증진법 시행령", "article_no": "14의9", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000183-15의2", "key": "007373:54", "law_name": "산업재해보상보험법 시행규칙", "article_no": "54", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000183-15의2", "key": "011187:35의2", "law_name": "성폭력범죄의 처벌 등에 관한 특례법", "article_no": "35의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000183-15의2", "key": "000183:15의2", "law_name": "모자보건법", "article_no": "15의2", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-000319-54", "key": "000319:8", "law_name": "소금산업 진흥법", "article_no": "8", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000319-54", "key": "011863:29", "law_name": "목재의 지속가능한 이용에 관한 법률 시행규칙", "article_no": "29", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000319-54", "key": "000319:15의2", "law_name": "소금산업 진흥법", "article_no": "15의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000319-54", "key": "000319:16", "law_name": "소금산업 진흥법", "article_no": "16", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000319-54", "key": "000319:1", "law_name": "소금산업 진흥법", "article_no": "1", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000319-54", "key": "001978:104", "law_name": "농수산물 품질관리법", "article_no": "104", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000319-54", "key": "000319:20", "law_name": "소금산업 진흥법", "article_no": "20", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000319-54", "key": "000319:3", "law_name": "소금산업 진흥법", "article_no": "3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000319-54", "key": "000319:52", "law_name": "소금산업 진흥법", "article_no": "52", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000319-54", "key": "000319:54", "law_name": "소금산업 진흥법", "article_no": "54", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-000319-54", "key": "000319:10", "law_name": "소금산업 진흥법", "article_no": "10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000319-54", "key": "012288:24", "law_name": "수산업ㆍ어촌 공익기능 증진을 위한 직접지불제도 운영에 관한 법률 시행규칙", "article_no": "24", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000319-54", "key": "007724:17", "law_name": "소금산업 진흥법 시행규칙", "article_no": "17", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000319-54", "key": "000319:6", "law_name": "소금산업 진흥법", "article_no": "6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000319-54", "key": "001589:18", "law_name": "소비자기본법", "article_no": "18", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000319-54", "key": "007724:31", "law_name": "소금산업 진흥법 시행규칙", "article_no": "31", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000319-54", "key": "001589:32", "law_name": "소비자기본법", "article_no": "32", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "001565:115", "law_name": "소득세법", "article_no": "115", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "003956:165", "law_name": "소득세법 시행령", "article_no": "165", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "000621:7", "law_name": "증권거래세법", "article_no": "7", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "001584:128", "law_name": "조세특례제한법", "article_no": "128", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "001584:117", "law_name": "조세특례제한법", "article_no": "117", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "001571:57", "law_name": "부가가치세법", "article_no": "57", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "001565:174의2", "law_name": "소득세법", "article_no": "174의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "003956:169", "law_name": "소득세법 시행령", "article_no": "169", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "002384:5의2", "law_name": "공직자윤리법 시행령", "article_no": "5의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "000621:2", "law_name": "증권거래세법", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "001565:114", "law_name": "소득세법", "article_no": "114", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "006035:3의3", "law_name": "공직자윤리법의 시행에 관한 중앙선거관리위원회 규칙", "article_no": "3의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "008301:2", "law_name": "증권거래세법 시행규칙", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "003956:177의2", "law_name": "소득세법 시행령", "article_no": "177의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "007507:99의5", "law_name": "소득세법 시행규칙", "article_no": "99의5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "003956:178의11", "law_name": "소득세법 시행령", "article_no": "178의11", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "000621:10", "law_name": "증권거래세법", "article_no": "10", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "001565:156", "law_name": "소득세법", "article_no": "156", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "001718:6의2", "law_name": "공직자윤리법", "article_no": "6의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "003956:178", "law_name": "소득세법 시행령", "article_no": "178", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "003666:75", "law_name": "부가가치세법 시행령", "article_no": "75", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "001586:26의2", "law_name": "국세기본법", "article_no": "26의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "005077:100의28", "law_name": "지방세법 시행령", "article_no": "100의28", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "003956:27", "law_name": "소득세법 시행령", "article_no": "27", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-000621-11", "key": "000621:11", "law_name": "증권거래세법", "article_no": "11", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-001444-53", "key": "001416:73", "law_name": "국회법", "article_no": "73", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-53", "key": "009676:7", "law_name": "일제강점하 반민족행위 진상규명에 관한 특별법", "article_no": "7", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-53", "key": "011169:18", "law_name": "대일항쟁기 강제동원 피해조사 및 국외강제동원 희생자 등 지원에 관한 특별법", "article_no": "18", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-53", "key": "001444:53", "law_name": "대한민국헌법", "article_no": "53", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-001444-53", "key": "014796:17", "law_name": "해양이용영향평가법 시행령", "article_no": "17", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-53", "key": "001550:92", "law_name": "한국은행법", "article_no": "92", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-53", "key": "001416:63의2", "law_name": "국회법", "article_no": "63의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-53", "key": "001416:109", "law_name": "국회법", "article_no": "109", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-53", "key": "001416:121", "law_name": "국회법", "article_no": "121", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-53", "key": "001444:89", "law_name": "대한민국헌법", "article_no": "89", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-53", "key": "001444:49", "law_name": "대한민국헌법", "article_no": "49", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-53", "key": "001416:91", "law_name": "국회법", "article_no": "91", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-53", "key": "001725:194", "law_name": "공직선거법", "article_no": "194", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-53", "key": "006008:18", "law_name": "국회도서관 운영에 관한 규칙", "article_no": "18", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-61", "key": "006097:7", "law_name": "헌법재판소 자문위원회 규칙", "article_no": "7", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-61", "key": "001412:3", "law_name": "국정감사 및 조사에 관한 법률", "article_no": "3", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-61", "key": "010374:48의2", "law_name": "국가재정법 시행령", "article_no": "48의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-61", "key": "001444:56", "law_name": "대한민국헌법", "article_no": "56", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-61", "key": "001416:128", "law_name": "국회법", "article_no": "128", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-61", "key": "010301:40", "law_name": "국가재정법", "article_no": "40", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-61", "key": "001410:1", "law_name": "국회에서의 증언ㆍ감정 등에 관한 법률", "article_no": "1", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-61", "key": "001416:23", "law_name": "국회법", "article_no": "23", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-61", "key": "000729:8", "law_name": "보조금 관리에 관한 법률", "article_no": "8", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-61", "key": "001410:5", "law_name": "국회에서의 증언ㆍ감정 등에 관한 법률", "article_no": "5", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-61", "key": "009146:22", "law_name": "국가인권위원회법", "article_no": "22", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-61", "key": "001371:16", "law_name": "국가정보원법", "article_no": "16", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-61", "key": "001416:129", "law_name": "국회법", "article_no": "129", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-61", "key": "001412:10", "law_name": "국정감사 및 조사에 관한 법률", "article_no": "10", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-61", "key": "001372:23", "law_name": "감사원법", "article_no": "23", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001444-61", "key": "009939:30", "law_name": "진실ㆍ화해를 위한 과거사정리 기본법", "article_no": "30", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001598-47의2", "key": "014244:16", "law_name": "지역 산업위기 대응 및 지역경제 회복을 위한 특별법 시행령", "article_no": "16", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001598-47의2", "key": "002907:51의3", "law_name": "국유재산법 시행령", "article_no": "51의3", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001598-47의2", "key": "010146:17", "law_name": "공유재산 및 물품 관리법 시행령", "article_no": "17", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001598-47의2", "key": "000660:13의2", "law_name": "외국인투자 촉진법", "article_no": "13의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001598-47의2", "key": "001598:34", "law_name": "국유재산법", "article_no": "34", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001598-47의2", "key": "014645:16", "law_name": "도심항공교통 활용 촉진 및 지원에 관한 법률 시행령", "article_no": "16", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001598-47의2", "key": "010000:24", "law_name": "공유재산 및 물품 관리법", "article_no": "24", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001598-47의2", "key": "009767:18", "law_name": "전통시장 및 상점가 육성을 위한 특별법", "article_no": "18", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001598-47의2", "key": "014138:21", "law_name": "지역 산업위기 대응 및 지역경제 회복을 위한 특별법", "article_no": "21", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001598-47의2", "key": "003980:3", "law_name": "소비자생활협동조합법 시행령", "article_no": "3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001598-47의2", "key": "010000:43의8", "law_name": "공유재산 및 물품 관리법", "article_no": "43의8", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001598-47의2", "key": "001598:47의2", "law_name": "국유재산법", "article_no": "47의2", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-001598-47의2", "key": "009897:7", "law_name": "전통시장 및 상점가 육성을 위한 특별법 시행령", "article_no": "7", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001598-47의2", "key": "001598:47", "law_name": "국유재산법", "article_no": "47", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001598-47의2", "key": "014984:8", "law_name": "부산 해양수도 이전기관 지원에 관한 특별법", "article_no": "8", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001598-47의2", "key": "010000:34", "law_name": "공유재산 및 물품 관리법", "article_no": "34", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001871-153", "key": "007880:77의2", "law_name": "디자인보호법 시행규칙", "article_no": "77의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001871-153", "key": "001871:11", "law_name": "디자인보호법", "article_no": "11", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001871-153", "key": "001871:154", "law_name": "디자인보호법", "article_no": "154", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001871-153", "key": "007395:73", "law_name": "상표법 시행규칙", "article_no": "73", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001871-153", "key": "001871:13", "law_name": "디자인보호법", "article_no": "13", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001871-153", "key": "007880:84", "law_name": "디자인보호법 시행규칙", "article_no": "84", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001871-153", "key": "010574:8", "law_name": "헌법재판소 심판 규칙", "article_no": "8", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001871-153", "key": "008561:68", "law_name": "특허법 시행규칙", "article_no": "68", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001871-153", "key": "001870:152", "law_name": "상표법", "article_no": "152", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001871-153", "key": "005866:6", "law_name": "변호사보수의 소송비용 산입에 관한 규칙", "article_no": "6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001871-153", "key": "010355:22", "law_name": "정부법무공단법", "article_no": "22", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001871-153", "key": "008560:5", "law_name": "특허료 등의 징수규칙", "article_no": "5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001871-153", "key": "001871:7", "law_name": "디자인보호법", "article_no": "7", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-001871-153", "key": "001871:153", "law_name": "디자인보호법", "article_no": "153", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-001871-153", "key": "001871:122", "law_name": "디자인보호법", "article_no": "122", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003424-11", "key": "003424:11", "law_name": "도시공원 및 녹지 등에 관한 법률 시행령", "article_no": "11", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-003424-11", "key": "010005:11", "law_name": "산림자원의 조성 및 관리에 관한 법률", "article_no": "11", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003424-11", "key": "001813:13", "law_name": "도시공원 및 녹지 등에 관한 법률", "article_no": "13", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003424-11", "key": "004270:26의2", "law_name": "외국인투자 촉진법 시행령", "article_no": "26의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003424-11", "key": "009844:35", "law_name": "주한미군기지 이전에 따른 평택시 등의 지원 등에 관한 특별법", "article_no": "35", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003424-11", "key": "001748:40의3", "law_name": "화물자동차 운수사업법", "article_no": "40의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003424-11", "key": "014414:25", "law_name": "농촌공간 재구조화 및 재생지원에 관한 법률", "article_no": "25", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003424-11", "key": "010507:10", "law_name": "산림조합의 구조개선에 관한 법률", "article_no": "10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003424-11", "key": "006335:42", "law_name": "산업집적활성화 및 공장설립에 관한 법률 시행규칙", "article_no": "42", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003424-11", "key": "014636:14", "law_name": "농촌공간 재구조화 및 재생지원에 관한 법률 시행령", "article_no": "14", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003424-11", "key": "001813:12의2", "law_name": "도시공원 및 녹지 등에 관한 법률", "article_no": "12의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003424-11", "key": "014295:10", "law_name": "인구감소지역 지원 특별법", "article_no": "10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003424-11", "key": "001771:16", "law_name": "폐기물관리법", "article_no": "16", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003424-11", "key": "004577:11", "law_name": "임업 및 산촌 진흥촉진에 관한 법률 시행령", "article_no": "11", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003424-11", "key": "009878:40", "law_name": "연구개발특구의 육성에 관한 특별법", "article_no": "40", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003424-11", "key": "001702:651", "law_name": "상법", "article_no": "651", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003948-3", "key": "014678:6", "law_name": "장애영유아를 위한 어린이집의 설치 및 운영 등에 관한 규칙", "article_no": "6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003948-3", "key": "001660:5", "law_name": "보호소년 등의 처우에 관한 법률", "article_no": "5", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003948-3", "key": "001660:28", "law_name": "보호소년 등의 처우에 관한 법률", "article_no": "28", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003948-3", "key": "005896:34", "law_name": "소년심판규칙", "article_no": "34", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003948-3", "key": "003948:79", "law_name": "보호소년 등의 처우에 관한 법률 시행령", "article_no": "79", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003948-3", "key": "003948:10", "law_name": "보호소년 등의 처우에 관한 법률 시행령", "article_no": "10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003948-3", "key": "003948:3", "law_name": "보호소년 등의 처우에 관한 법률 시행령", "article_no": "3", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-003948-3", "key": "001660:41", "law_name": "보호소년 등의 처우에 관한 법률", "article_no": "41", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003948-3", "key": "001660:9", "law_name": "보호소년 등의 처우에 관한 법률", "article_no": "9", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003948-3", "key": "001662:1", "law_name": "소년법", "article_no": "1", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003948-3", "key": "009681:31", "law_name": "청소년복지 지원법", "article_no": "31", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003948-3", "key": "004830:5", "law_name": "정신건강증진 및 정신질환자 복지서비스 지원에 관한 법률 시행령", "article_no": "5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003948-3", "key": "001660:2", "law_name": "보호소년 등의 처우에 관한 법률", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003948-3", "key": "005896:1", "law_name": "소년심판규칙", "article_no": "1", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003948-3", "key": "001660:50의2", "law_name": "보호소년 등의 처우에 관한 법률", "article_no": "50의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003948-3", "key": "001660:8", "law_name": "보호소년 등의 처우에 관한 법률", "article_no": "8", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003948-3", "key": "009815:44의3", "law_name": "보호소년 등의 처우에 관한 법률 시행규칙", "article_no": "44의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003948-3", "key": "009815:21", "law_name": "보호소년 등의 처우에 관한 법률 시행규칙", "article_no": "21", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003948-3", "key": "003626:153", "law_name": "병역법 시행령", "article_no": "153", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003948-3", "key": "003948:2", "law_name": "보호소년 등의 처우에 관한 법률 시행령", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003948-3", "key": "001660:3", "law_name": "보호소년 등의 처우에 관한 법률", "article_no": "3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003968-15", "key": "009696:16", "law_name": "소방기본법 시행령", "article_no": "16", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003968-15", "key": "006071:11의2", "law_name": "공직자윤리법의 시행에 관한 헌법재판소 규칙", "article_no": "11의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003968-15", "key": "009694:24", "law_name": "소방시설 설치 및 관리에 관한 법률 시행령", "article_no": "24", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003968-15", "key": "003968:15", "law_name": "소방공무원 징계령", "article_no": "15", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-003968-15", "key": "001653:19", "law_name": "지방공무원법", "article_no": "19", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003968-15", "key": "000956:29", "law_name": "소방공무원법", "article_no": "29", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003968-15", "key": "001281:17", "law_name": "검사징계법", "article_no": "17", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003968-15", "key": "003948:30의4", "law_name": "보호소년 등의 처우에 관한 법률 시행령", "article_no": "30의4", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003968-15", "key": "003968:14", "law_name": "소방공무원 징계령", "article_no": "14", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003968-15", "key": "001629:60의2", "law_name": "군인사법", "article_no": "60의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003968-15", "key": "009695:12의4", "law_name": "소방시설공사업법 시행령", "article_no": "12의4", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003968-15", "key": "006077:115", "law_name": "헌법재판소 공무원 규칙", "article_no": "115", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003968-15", "key": "009250:30의5", "law_name": "의무소방대설치법 시행령", "article_no": "30의5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003968-15", "key": "014353:12", "law_name": "화재의 예방 및 안전관리에 관한 법률 시행령", "article_no": "12", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003968-15", "key": "002521:5의5", "law_name": "관세사법 시행령", "article_no": "5의5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003968-15", "key": "010871:10의2", "law_name": "소방산업의 진흥에 관한 법률 시행령", "article_no": "10의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003968-15", "key": "002366:14의3", "law_name": "공인노무사법 시행령", "article_no": "14의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003968-15", "key": "000139:21", "law_name": "노동위원회법", "article_no": "21", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003997-39", "key": "000179:13", "law_name": "재해구호법", "article_no": "13", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003997-39", "key": "007528:19", "law_name": "수상에서의 수색ㆍ구조 등에 관한 법률 시행규칙", "article_no": "19", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003997-39", "key": "014229:3", "law_name": "3ㆍ15의거 참여자의 명예회복 등에 관한 법률 시행령", "article_no": "3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003997-39", "key": "003997:30의2", "law_name": "수상에서의 수색ㆍ구조 등에 관한 법률 시행령", "article_no": "30의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003997-39", "key": "012245:10", "law_name": "4ㆍ16세월호참사 피해구제 및 지원 등을 위한 특별법", "article_no": "10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003997-39", "key": "003997:38", "law_name": "수상에서의 수색ㆍ구조 등에 관한 법률 시행령", "article_no": "38", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003997-39", "key": "004856:13의6", "law_name": "제주4ㆍ3사건 진상규명 및 희생자 명예회복에 관한 특별법 시행령", "article_no": "13의6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003997-39", "key": "007528:11", "law_name": "수상에서의 수색ㆍ구조 등에 관한 법률 시행규칙", "article_no": "11", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003997-39", "key": "014196:12", "law_name": "재난안전통신망법 시행령", "article_no": "12", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003997-39", "key": "011358:27", "law_name": "공익신고자 보호법", "article_no": "27", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003997-39", "key": "009823:25", "law_name": "특수임무수행자 보상에 관한 법률 시행령", "article_no": "25", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003997-39", "key": "013069:10", "law_name": "제2연평해전 전사자 보상에 관한 특별법", "article_no": "10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003997-39", "key": "004678:6", "law_name": "재해구호법 시행령", "article_no": "6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003997-39", "key": "003997:39", "law_name": "수상에서의 수색ㆍ구조 등에 관한 법률 시행령", "article_no": "39", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-003997-39", "key": "012250:10", "law_name": "농업ㆍ농촌 공익기능 증진 직접지불제도 운영에 관한 법률 시행규칙", "article_no": "10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003997-39", "key": "007528:12", "law_name": "수상에서의 수색ㆍ구조 등에 관한 법률 시행규칙", "article_no": "12", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003997-39", "key": "013070:12", "law_name": "재난적의료비 지원에 관한 법률", "article_no": "12", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003997-39", "key": "000977:39", "law_name": "수상에서의 수색ㆍ구조 등에 관한 법률", "article_no": "39", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-003997-39", "key": "000977:41", "law_name": "수상에서의 수색ㆍ구조 등에 관한 법률", "article_no": "41", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-004920-13", "key": "001584:13", "law_name": "조세특례제한법", "article_no": "13", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-004920-13", "key": "004920:13", "law_name": "조세특례제한법 시행령", "article_no": "13", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-004920-13", "key": "001584:46의8", "law_name": "조세특례제한법", "article_no": "46의8", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-004920-13", "key": "001584:46의7", "law_name": "조세특례제한법", "article_no": "46의7", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-004920-13", "key": "001584:13의2", "law_name": "조세특례제한법", "article_no": "13의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-004920-13", "key": "011178:153", "law_name": "지방세특례제한법", "article_no": "153", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-004920-13", "key": "001584:14", "law_name": "조세특례제한법", "article_no": "14", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-004920-13", "key": "004920:14", "law_name": "조세특례제한법 시행령", "article_no": "14", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-004920-13", "key": "004920:43의2", "law_name": "조세특례제한법 시행령", "article_no": "43의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-004920-13", "key": "001584:16의2", "law_name": "조세특례제한법", "article_no": "16의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007038-71의3", "key": "007038:71의3", "law_name": "대기환경보전법 시행규칙", "article_no": "71의3", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-007038-71의3", "key": "014255:19", "law_name": "기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본법 시행령", "article_no": "19", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007038-71의3", "key": "007939:19", "law_name": "자동차 및 자동차부품의 성능과 기준에 관한 규칙", "article_no": "19", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007038-71의3", "key": "001773:76의4", "law_name": "대기환경보전법", "article_no": "76의4", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007038-71의3", "key": "001773:76의2", "law_name": "대기환경보전법", "article_no": "76의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007038-71의3", "key": "007038:77", "law_name": "대기환경보전법 시행규칙", "article_no": "77", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007038-71의3", "key": "001773:50의3", "law_name": "대기환경보전법", "article_no": "50의3", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007038-71의3", "key": "001773:46", "law_name": "대기환경보전법", "article_no": "46", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007038-71의3", "key": "001773:76의6", "law_name": "대기환경보전법", "article_no": "76의6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007038-71의3", "key": "007038:62", "law_name": "대기환경보전법 시행규칙", "article_no": "62", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007038-71의3", "key": "007939:106", "law_name": "자동차 및 자동차부품의 성능과 기준에 관한 규칙", "article_no": "106", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007895-4", "key": "011178:120", "law_name": "지방세특례제한법", "article_no": "120", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007895-4", "key": "010185:4", "law_name": "채무자 회생 및 파산에 관한 규칙", "article_no": "4", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007895-4", "key": "007895:4", "law_name": "인지세법 시행규칙", "article_no": "4", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-007895-4", "key": "001568:1", "law_name": "인지세법", "article_no": "1", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007895-4", "key": "004530:11의3", "law_name": "인지세법 시행령", "article_no": "11의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007895-4", "key": "007803:43", "law_name": "우편대체법 시행규칙", "article_no": "43", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007895-4", "key": "001230:5", "law_name": "어음법", "article_no": "5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007895-4", "key": "001586:26의2", "law_name": "국세기본법", "article_no": "26의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007895-4", "key": "001568:9", "law_name": "인지세법", "article_no": "9", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007895-4", "key": "001584:21의2", "law_name": "조세특례제한법", "article_no": "21의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007895-4", "key": "009339:42", "law_name": "5ㆍ18민주유공자예우 및 단체설립에 관한 법률 시행령", "article_no": "42", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007895-4", "key": "001561:41의4", "law_name": "상속세 및 증여세법", "article_no": "41의4", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007895-4", "key": "010029:45", "law_name": "특수임무유공자 예우 및 단체설립에 관한 법률 시행령", "article_no": "45", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007895-4", "key": "001568:8", "law_name": "인지세법", "article_no": "8", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007895-4", "key": "001568:3", "law_name": "인지세법", "article_no": "3", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-007895-4", "key": "001568:8의2", "law_name": "인지세법", "article_no": "8의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009168-5", "key": "009168:5", "law_name": "감사원 변상판정청구에 관한 규칙", "article_no": "5", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-009168-5", "key": "001706:395", "law_name": "민법", "article_no": "395", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009168-5", "key": "001215:32", "law_name": "소송촉진 등에 관한 특례법", "article_no": "32", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009168-5", "key": "001202:5의2", "law_name": "민사조정법", "article_no": "5의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009168-5", "key": "001242:15", "law_name": "국가배상법", "article_no": "15", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009168-5", "key": "001700:473", "law_name": "민사소송법", "article_no": "473", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009168-5", "key": "010503:26", "law_name": "상업등기법", "article_no": "26", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009168-5", "key": "010574:70", "law_name": "헌법재판소 심판 규칙", "article_no": "70", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009168-5", "key": "001706:172", "law_name": "민법", "article_no": "172", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009168-5", "key": "005805:114", "law_name": "법원공무원규칙", "article_no": "114", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009168-5", "key": "001700:465", "law_name": "민사소송법", "article_no": "465", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009168-5", "key": "001700:468", "law_name": "민사소송법", "article_no": "468", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009168-5", "key": "001870:128", "law_name": "상표법", "article_no": "128", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009168-5", "key": "002974:93", "law_name": "군무원인사법 시행령", "article_no": "93", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009168-5", "key": "008776:6", "law_name": "감사원심사규칙", "article_no": "6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009168-5", "key": "001132:59", "law_name": "가정폭력범죄의 처벌 등에 관한 특례법", "article_no": "59", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009168-5", "key": "001700:474", "law_name": "민사소송법", "article_no": "474", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009168-5", "key": "001761:92", "law_name": "고용보험법", "article_no": "92", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009168-5", "key": "001455:141", "law_name": "특허법", "article_no": "141", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009168-5", "key": "003988:6", "law_name": "소청절차규정", "article_no": "6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009168-5", "key": "004862:24", "law_name": "조달사업에 관한 법률 시행령", "article_no": "24", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009168-5", "key": "009823:17", "law_name": "특수임무수행자 보상에 관한 법률 시행령", "article_no": "17", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009453-4", "key": "009294:40의5", "law_name": "국토의 계획 및 이용에 관한 법률", "article_no": "40의5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009453-4", "key": "001706:289의2", "law_name": "민법", "article_no": "289의2", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009453-4", "key": "000166:4의5", "law_name": "물환경보전법", "article_no": "4의5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009453-4", "key": "003400:27", "law_name": "도로법 시행령", "article_no": "27", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009453-4", "key": "009847:12의3", "law_name": "철도의 건설 및 철도시설 유지관리에 관한 법률", "article_no": "12의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009453-4", "key": "009595:15", "law_name": "공공주택 특별법", "article_no": "15", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009453-4", "key": "000958:5", "law_name": "소하천정비법", "article_no": "5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009453-4", "key": "000262:12", "law_name": "지하수법", "article_no": "12", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009453-4", "key": "009294:43", "law_name": "국토의 계획 및 이용에 관한 법률", "article_no": "43", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009453-4", "key": "009294:46", "law_name": "국토의 계획 및 이용에 관한 법률", "article_no": "46", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009453-4", "key": "001836:6", "law_name": "하천법", "article_no": "6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009453-4", "key": "009453:4", "law_name": "도시ㆍ군계획시설의 결정ㆍ구조 및 설치기준에 관한 규칙", "article_no": "4", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-009453-4", "key": "001818:60의3", "law_name": "수도법", "article_no": "60의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009453-4", "key": "012468:2", "law_name": "지하안전관리에 관한 특별법", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009453-4", "key": "009453:2", "law_name": "도시ㆍ군계획시설의 결정ㆍ구조 및 설치기준에 관한 규칙", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009453-4", "key": "000091:22의5", "law_name": "물류시설의 개발 및 운영에 관한 법률", "article_no": "22의5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009453-4", "key": "001818:60의2", "law_name": "수도법", "article_no": "60의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009536-25", "key": "000127:22", "law_name": "진폐의 예방과 진폐근로자의 보호 등에 관한 법률", "article_no": "22", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009536-25", "key": "008392:36", "law_name": "진폐의 예방과 진폐근로자의 보호 등에 관한 법률 시행규칙", "article_no": "36", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009536-25", "key": "009569:33", "law_name": "철도산업발전기본법시행령", "article_no": "33", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009536-25", "key": "009538:7", "law_name": "국가철도공단법", "article_no": "7", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009536-25", "key": "009538:1", "law_name": "국가철도공단법", "article_no": "1", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009536-25", "key": "009766:4", "law_name": "철도안전법", "article_no": "4", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009536-25", "key": "012159:19", "law_name": "4ㆍ16세월호참사 진상규명 및 안전사회 건설 등을 위한 특별법", "article_no": "19", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009536-25", "key": "009536:2", "law_name": "철도산업발전기본법", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009536-25", "key": "000394:6", "law_name": "청원산림보호직원 배치에 관한 법률", "article_no": "6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009536-25", "key": "009992:2", "law_name": "철도사업법 시행령", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009536-25", "key": "009594:10", "law_name": "한국철도공사법", "article_no": "10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009536-25", "key": "002108:6", "law_name": "건설근로자의 고용개선 등에 관한 법률 시행령", "article_no": "6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009536-25", "key": "000120:20", "law_name": "건설근로자의 고용개선 등에 관한 법률", "article_no": "20", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009536-25", "key": "009536:25", "law_name": "철도산업발전기본법", "article_no": "25", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-009536-25", "key": "009930:281", "law_name": "채무자 회생 및 파산에 관한 법률", "article_no": "281", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009536-25", "key": "009992:5", "law_name": "철도사업법 시행령", "article_no": "5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009536-25", "key": "013091:19", "law_name": "5ㆍ18민주화운동 진상규명을 위한 특별법", "article_no": "19", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009536-25", "key": "010016:4", "law_name": "철도차량운전규칙", "article_no": "4", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009536-25", "key": "009536:14", "law_name": "철도산업발전기본법", "article_no": "14", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009536-25", "key": "002115:83", "law_name": "건설산업기본법 시행령", "article_no": "83", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009536-25", "key": "009847:1", "law_name": "철도의 건설 및 철도시설 유지관리에 관한 법률", "article_no": "1", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009536-25", "key": "009569:28", "law_name": "철도산업발전기본법시행령", "article_no": "28", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009640-33", "key": "014390:56", "law_name": "재난관리자원의 관리 등에 관한 법률", "article_no": "56", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009640-33", "key": "004817:9", "law_name": "정부청사관리규정", "article_no": "9", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009640-33", "key": "009708:29의2", "law_name": "재난 및 안전관리 기본법 시행령", "article_no": "29의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009640-33", "key": "009708:38", "law_name": "재난 및 안전관리 기본법 시행령", "article_no": "38", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009640-33", "key": "009640:77", "law_name": "재난 및 안전관리 기본법", "article_no": "77", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009640-33", "key": "009640:66의9", "law_name": "재난 및 안전관리 기본법", "article_no": "66의9", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009640-33", "key": "009640:33", "law_name": "재난 및 안전관리 기본법", "article_no": "33", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-009640-33", "key": "009708:40", "law_name": "재난 및 안전관리 기본법 시행령", "article_no": "40", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009640-33", "key": "010757:6", "law_name": "지방자치단체 전자인사관리시스템 구축ㆍ운영 등에 관한 규정", "article_no": "6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009640-33", "key": "009640:74의3", "law_name": "재난 및 안전관리 기본법", "article_no": "74의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009640-33", "key": "007619:27의3", "law_name": "시설물의 안전 및 유지관리에 관한 특별법 시행규칙", "article_no": "27의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009640-33", "key": "014376:19", "law_name": "재난안전산업 진흥법 시행령", "article_no": "19", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009640-33", "key": "009640:74의4", "law_name": "재난 및 안전관리 기본법", "article_no": "74의4", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009640-33", "key": "009640:31의2", "law_name": "재난 및 안전관리 기본법", "article_no": "31의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009640-33", "key": "007081:32의2", "law_name": "도로법 시행규칙", "article_no": "32의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009640-33", "key": "013614:16", "law_name": "교육시설 등의 안전 및 유지관리 등에 관한 법률", "article_no": "16", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009640-33", "key": "011895:37", "law_name": "공공데이터의 제공 및 이용 활성화에 관한 법률", "article_no": "37", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009640-33", "key": "007619:16의3", "law_name": "시설물의 안전 및 유지관리에 관한 특별법 시행규칙", "article_no": "16의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-009640-33", "key": "009708:41", "law_name": "재난 및 안전관리 기본법 시행령", "article_no": "41", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010011-10의3", "key": "010710:1", "law_name": "중증장애인생산품 우선구매 특별법", "article_no": "1", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010011-10의3", "key": "001763:30", "law_name": "장애인고용촉진 및 직업재활법", "article_no": "30", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010011-10의3", "key": "010011:8의2", "law_name": "장애인기업활동 촉진법", "article_no": "8의2", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010011-10의3", "key": "004626:29", "law_name": "장애인고용촉진 및 직업재활법 시행령", "article_no": "29", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010011-10의3", "key": "005988:84의10", "law_name": "형사소송규칙", "article_no": "84의10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010011-10의3", "key": "001763:22", "law_name": "장애인고용촉진 및 직업재활법", "article_no": "22", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010011-10의3", "key": "000187:46", "law_name": "장애인복지법", "article_no": "46", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010011-10의3", "key": "002664:24", "law_name": "국가정보원직원법 시행령", "article_no": "24", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010011-10의3", "key": "011443:9", "law_name": "장애아동 복지지원법", "article_no": "9", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010011-10의3", "key": "004626:21", "law_name": "장애인고용촉진 및 직업재활법 시행령", "article_no": "21", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010011-10의3", "key": "001763:21의2", "law_name": "장애인고용촉진 및 직업재활법", "article_no": "21의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010011-10의3", "key": "010011:10의3", "law_name": "장애인기업활동 촉진법", "article_no": "10의3", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-010011-10의3", "key": "010055:7의3", "law_name": "장애인기업활동 촉진법 시행령", "article_no": "7의3", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010011-10의3", "key": "009848:34의2", "law_name": "기업도시개발 특별법", "article_no": "34의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010011-10의3", "key": "001763:18", "law_name": "장애인고용촉진 및 직업재활법", "article_no": "18", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010011-10의3", "key": "004626:19", "law_name": "장애인고용촉진 및 직업재활법 시행령", "article_no": "19", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010027-30", "key": "006287:12", "law_name": "고엽제후유의증 등 환자지원 및 단체설립에 관한 법률 시행규칙", "article_no": "12", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010027-30", "key": "010998:6", "law_name": "중소기업제품 구매촉진 및 판로지원에 관한 법률", "article_no": "6", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010027-30", "key": "011101:9", "law_name": "중소기업제품 구매촉진 및 판로지원에 관한 법률 시행령", "article_no": "9", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010027-30", "key": "008408:14", "law_name": "참전유공자 예우 및 단체설립에 관한 법률 시행규칙", "article_no": "14", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010027-30", "key": "010027:28", "law_name": "특수임무유공자 예우 및 단체설립에 관한 법률 시행규칙", "article_no": "28", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010027-30", "key": "010027:30", "law_name": "특수임무유공자 예우 및 단체설립에 관한 법률 시행규칙", "article_no": "30", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-010027-30", "key": "014337:7", "law_name": "임업ㆍ산림 공익기능 증진을 위한 직접지불제도 운영에 관한 법률 시행령", "article_no": "7", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010027-30", "key": "010998:7의2", "law_name": "중소기업제품 구매촉진 및 판로지원에 관한 법률", "article_no": "7의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010027-30", "key": "012392:6", "law_name": "대한민국재향군인회법 시행규칙", "article_no": "6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010027-30", "key": "014190:8", "law_name": "임업ㆍ산림 공익기능 증진을 위한 직접지불제도 운영에 관한 법률", "article_no": "8", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010027-30", "key": "011103:7", "law_name": "중소기업제품 구매촉진 및 판로지원에 관한 법률 시행규칙", "article_no": "7", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010027-30", "key": "011101:6", "law_name": "중소기업제품 구매촉진 및 판로지원에 관한 법률 시행령", "article_no": "6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010592-23", "key": "000249:21의3", "law_name": "유료도로법", "article_no": "21의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010592-23", "key": "011034:5", "law_name": "벌금 미납자의 사회봉사 집행에 관한 특례법 시행규칙", "article_no": "5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010592-23", "key": "010437:40", "law_name": "전기ㆍ전자제품 및 자동차의 자원순환에 관한 법률", "article_no": "40", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010592-23", "key": "010592:23", "law_name": "질서위반행위규제법", "article_no": "23", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-010592-23", "key": "011358:31", "law_name": "공익신고자 보호법", "article_no": "31", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010592-23", "key": "010592:2", "law_name": "질서위반행위규제법", "article_no": "2", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010592-23", "key": "001656:156", "law_name": "지방자치법", "article_no": "156", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010592-23", "key": "011177:128", "law_name": "지방세기본법", "article_no": "128", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010592-23", "key": "010592:1", "law_name": "질서위반행위규제법", "article_no": "1", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010592-23", "key": "011032:5", "law_name": "벌금 미납자의 사회봉사 집행에 관한 특례법 시행령", "article_no": "5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010592-23", "key": "011177:108의2", "law_name": "지방세기본법", "article_no": "108의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010592-23", "key": "010775:4", "law_name": "질서위반행위규제법 시행령", "article_no": "4", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010592-23", "key": "011177:132", "law_name": "지방세기본법", "article_no": "132", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010592-23", "key": "001556:264", "law_name": "관세법", "article_no": "264", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010801-17", "key": "011153:23", "law_name": "전통주 등의 산업진흥에 관한 법률", "article_no": "23", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010801-17", "key": "010801:16", "law_name": "농림축산식품부 소관 식품산업진흥법 시행규칙", "article_no": "16", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010801-17", "key": "010793:30", "law_name": "식품산업진흥법 시행령", "article_no": "30", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010801-17", "key": "011241:7", "law_name": "전통주 등의 산업진흥에 관한 법률 시행령", "article_no": "7", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010801-17", "key": "000419:26", "law_name": "친환경농어업 육성 및 유기식품 등의 관리ㆍ지원에 관한 법률", "article_no": "26", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010801-17", "key": "010793:29", "law_name": "식품산업진흥법 시행령", "article_no": "29", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010801-17", "key": "000419:20", "law_name": "친환경농어업 육성 및 유기식품 등의 관리ㆍ지원에 관한 법률", "article_no": "20", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010801-17", "key": "012439:5", "law_name": "진로교육법 시행규칙", "article_no": "5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010801-17", "key": "010607:32", "law_name": "식품산업진흥법", "article_no": "32", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010801-17", "key": "010801:18의2", "law_name": "농림축산식품부 소관 식품산업진흥법 시행규칙", "article_no": "18의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010801-17", "key": "010801:17", "law_name": "농림축산식품부 소관 식품산업진흥법 시행규칙", "article_no": "17", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-010942-7", "key": "000412:48", "law_name": "동물보호법", "article_no": "48", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010942-7", "key": "010729:8", "law_name": "실험동물에 관한 법률", "article_no": "8", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010942-7", "key": "010729:3", "law_name": "실험동물에 관한 법률", "article_no": "3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010942-7", "key": "011026:5", "law_name": "실험동물에 관한 법률 시행규칙", "article_no": "5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010942-7", "key": "010729:20", "law_name": "실험동물에 관한 법률", "article_no": "20", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010942-7", "key": "010729:25", "law_name": "실험동물에 관한 법률", "article_no": "25", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010942-7", "key": "011026:4", "law_name": "실험동물에 관한 법률 시행규칙", "article_no": "4", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010942-7", "key": "010729:2", "law_name": "실험동물에 관한 법률", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010942-7", "key": "010729:10", "law_name": "실험동물에 관한 법률", "article_no": "10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-010942-7", "key": "010942:7", "law_name": "실험동물에 관한 법률 시행령", "article_no": "7", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-010942-7", "key": "010729:6", "law_name": "실험동물에 관한 법률", "article_no": "6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-011019-54", "key": "011163:7의8", "law_name": "산림보호법 시행령", "article_no": "7의8", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-011019-54", "key": "001607:97", "law_name": "문화유산의 보존 및 활용에 관한 법률", "article_no": "97", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-011019-54", "key": "011143:5", "law_name": "디엔에이신원확인정보의 이용 및 보호에 관한 법률", "article_no": "5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-011019-54", "key": "001607:96", "law_name": "문화유산의 보존 및 활용에 관한 법률", "article_no": "96", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-011019-54", "key": "011632:41", "law_name": "해양수산생명자원의 확보ㆍ관리 및 이용 등에 관한 법률", "article_no": "41", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-011019-54", "key": "001624:85", "law_name": "군형법", "article_no": "85", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-011019-54", "key": "011019:13의3", "law_name": "산림보호법", "article_no": "13의3", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-011019-54", "key": "001837:84", "law_name": "자연공원법", "article_no": "84", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-011019-54", "key": "011019:18의3", "law_name": "산림보호법", "article_no": "18의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-011019-54", "key": "011163:3", "law_name": "산림보호법 시행령", "article_no": "3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-011019-54", "key": "009511:11", "law_name": "선박 및 해상구조물에 대한 위해행위의 처벌 등에 관한 법률", "article_no": "11", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-011019-54", "key": "011019:54", "law_name": "산림보호법", "article_no": "54", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-011019-54", "key": "011019:9", "law_name": "산림보호법", "article_no": "9", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-011019-54", "key": "010005:73", "law_name": "산림자원의 조성 및 관리에 관한 법률", "article_no": "73", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-011019-54", "key": "011152:33", "law_name": "매장유산 보호 및 조사에 관한 법률", "article_no": "33", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-011019-54", "key": "001692:182", "law_name": "형법", "article_no": "182", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-011019-54", "key": "001133:2", "law_name": "특정강력범죄의 처벌에 관한 특례법", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-011019-54", "key": "010317:47", "law_name": "산림자원의 조성 및 관리에 관한 법률 시행규칙", "article_no": "47", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012491-13", "key": "006016:11의3", "law_name": "국회에서의중계방송등에관한규칙", "article_no": "11의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012491-13", "key": "012491:6", "law_name": "한국수화언어법", "article_no": "6", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012491-13", "key": "012491:13", "law_name": "한국수화언어법", "article_no": "13", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-012491-13", "key": "012491:4", "law_name": "한국수화언어법", "article_no": "4", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012491-13", "key": "012491:10", "law_name": "한국수화언어법", "article_no": "10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012491-13", "key": "010420:20", "law_name": "장애인차별금지 및 권리구제 등에 관한 법률", "article_no": "20", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012491-13", "key": "000186:4", "law_name": "장애인ㆍ노인ㆍ임산부 등의 편의증진 보장에 관한 법률", "article_no": "4", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012491-13", "key": "010420:8", "law_name": "장애인차별금지 및 권리구제 등에 관한 법률", "article_no": "8", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012491-13", "key": "010420:23", "law_name": "장애인차별금지 및 권리구제 등에 관한 법률", "article_no": "23", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012491-13", "key": "012491:14", "law_name": "한국수화언어법", "article_no": "14", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012491-13", "key": "000186:16의2", "law_name": "장애인ㆍ노인ㆍ임산부 등의 편의증진 보장에 관한 법률", "article_no": "16의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012491-13", "key": "000187:22", "law_name": "장애인복지법", "article_no": "22", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012491-13", "key": "012491:11", "law_name": "한국수화언어법", "article_no": "11", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012491-13", "key": "012409:19", "law_name": "수산업ㆍ어촌 발전 기본법 시행령", "article_no": "19", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012491-13", "key": "012311:27", "law_name": "수산업ㆍ어촌 발전 기본법", "article_no": "27", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012491-13", "key": "000186:6", "law_name": "장애인ㆍ노인ㆍ임산부 등의 편의증진 보장에 관한 법률", "article_no": "6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012491-13", "key": "010420:11", "law_name": "장애인차별금지 및 권리구제 등에 관한 법률", "article_no": "11", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012971-20", "key": "012804:40", "law_name": "가습기살균제 피해구제 및 지원을 위한 특별법", "article_no": "40", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012971-20", "key": "013976:81", "law_name": "경찰수사규칙", "article_no": "81", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012971-20", "key": "012969:48", "law_name": "가습기살균제 피해구제 및 지원을 위한 특별법 시행령", "article_no": "48", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012971-20", "key": "012969:47", "law_name": "가습기살균제 피해구제 및 지원을 위한 특별법 시행령", "article_no": "47", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012971-20", "key": "012969:51", "law_name": "가습기살균제 피해구제 및 지원을 위한 특별법 시행령", "article_no": "51", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012971-20", "key": "001671:185", "law_name": "형사소송법", "article_no": "185", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012971-20", "key": "012804:20", "law_name": "가습기살균제 피해구제 및 지원을 위한 특별법", "article_no": "20", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012971-20", "key": "001671:294의5", "law_name": "형사소송법", "article_no": "294의5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012971-20", "key": "010109:29의2", "law_name": "범죄피해자 보호법", "article_no": "29의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012971-20", "key": "012804:5", "law_name": "가습기살균제 피해구제 및 지원을 위한 특별법", "article_no": "5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012971-20", "key": "014071:14", "law_name": "인신매매등방지 및 피해자보호 등에 관한 법률", "article_no": "14", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012971-20", "key": "012971:18", "law_name": "가습기살균제 피해구제 및 지원을 위한 특별법 시행규칙", "article_no": "18", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012971-20", "key": "012971:20", "law_name": "가습기살균제 피해구제 및 지원을 위한 특별법 시행규칙", "article_no": "20", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-012971-20", "key": "010109:8의2", "law_name": "범죄피해자 보호법", "article_no": "8의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012971-20", "key": "010201:10", "law_name": "범죄피해자 보호법 시행령", "article_no": "10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012971-20", "key": "012969:23", "law_name": "가습기살균제 피해구제 및 지원을 위한 특별법 시행령", "article_no": "23", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012971-20", "key": "010207:12", "law_name": "범죄피해자 보호법 시행규칙", "article_no": "12", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-012971-20", "key": "012804:22", "law_name": "가습기살균제 피해구제 및 지원을 위한 특별법", "article_no": "22", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-013480-6", "key": "013745:14", "law_name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률 시행령", "article_no": "14", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-013480-6", "key": "013745:18", "law_name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률 시행령", "article_no": "18", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-013480-6", "key": "013480:6", "law_name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률", "article_no": "6", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-013480-6", "key": "007928:26의4", "law_name": "자동차관리법 시행규칙", "article_no": "26의4", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-013480-6", "key": "007079:38의2", "law_name": "도로교통법 시행규칙", "article_no": "38의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-013480-6", "key": "013746:5", "law_name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률 시행규칙", "article_no": "5", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-013480-6", "key": "013480:8", "law_name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률", "article_no": "8", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-013480-6", "key": "015064:255", "law_name": "전남광주통합특별시 설치를 위한 특별법", "article_no": "255", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-013480-6", "key": "013480:17", "law_name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률", "article_no": "17", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-013480-6", "key": "013745:35의10", "law_name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률 시행령", "article_no": "35의10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-013480-6", "key": "013746:24", "law_name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률 시행규칙", "article_no": "24", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-013480-6", "key": "013745:6", "law_name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률 시행령", "article_no": "6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-013480-6", "key": "013746:10", "law_name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률 시행규칙", "article_no": "10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-013480-6", "key": "013745:35의5", "law_name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률 시행령", "article_no": "35의5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-013480-6", "key": "001746:39의17", "law_name": "자동차손해배상 보장법", "article_no": "39의17", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-013480-6", "key": "013480:7", "law_name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률", "article_no": "7", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-013480-6", "key": "013745:16의2", "law_name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률 시행령", "article_no": "16의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014044-10의2", "key": "014044:10의2", "law_name": "금융소비자 보호에 관한 법률 시행령", "article_no": "10의2", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-014044-10의2", "key": "006071:21", "law_name": "공직자윤리법의 시행에 관한 헌법재판소 규칙", "article_no": "21", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014044-10의2", "key": "009256:10의2", "law_name": "특정 금융거래정보의 보고 및 이용 등에 관한 법률 시행령", "article_no": "10의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014044-10의2", "key": "007196:6", "law_name": "방문판매 등에 관한 법률 시행규칙", "article_no": "6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014044-10의2", "key": "007196:9", "law_name": "방문판매 등에 관한 법률 시행규칙", "article_no": "9", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014044-10의2", "key": "009244:5의2", "law_name": "특정 금융거래정보의 보고 및 이용 등에 관한 법률", "article_no": "5의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014044-10의2", "key": "013704:52", "law_name": "금융소비자 보호에 관한 법률", "article_no": "52", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014044-10의2", "key": "003072:23", "law_name": "금융위원회의 설치 등에 관한 법률 시행령", "article_no": "23", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014044-10의2", "key": "001629:62의3", "law_name": "군인사법", "article_no": "62의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014044-10의2", "key": "013704:16의2", "law_name": "금융소비자 보호에 관한 법률", "article_no": "16의2", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014044-10의2", "key": "000354:2", "law_name": "방문판매 등에 관한 법률", "article_no": "2", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014044-10의2", "key": "013704:12", "law_name": "금융소비자 보호에 관한 법률", "article_no": "12", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014044-10의2", "key": "013704:50", "law_name": "금융소비자 보호에 관한 법률", "article_no": "50", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014044-10의2", "key": "014044:42", "law_name": "금융소비자 보호에 관한 법률 시행령", "article_no": "42", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014044-10의2", "key": "001629:5의2", "law_name": "군인사법", "article_no": "5의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014867-13", "key": "014867:8", "law_name": "치유관광산업 육성에 관한 법률", "article_no": "8", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014867-13", "key": "015108:10", "law_name": "치유관광산업 육성에 관한 법률 시행령", "article_no": "10", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014867-13", "key": "014867:2", "law_name": "치유관광산업 육성에 관한 법률", "article_no": "2", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014867-13", "key": "011492:4의3", "law_name": "예술인 복지법", "article_no": "4의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014867-13", "key": "009138:11의3", "law_name": "문화산업진흥 기본법 시행령", "article_no": "11의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014867-13", "key": "000824:5의4", "law_name": "박물관 및 미술관 진흥법", "article_no": "5의4", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014867-13", "key": "015111:6", "law_name": "치유관광산업 육성에 관한 법률 시행규칙", "article_no": "6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014867-13", "key": "014867:15", "law_name": "치유관광산업 육성에 관한 법률", "article_no": "15", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014867-13", "key": "011564:36", "law_name": "방송광고판매대행 등에 관한 법률", "article_no": "36", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014867-13", "key": "014867:14", "law_name": "치유관광산업 육성에 관한 법률", "article_no": "14", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014867-13", "key": "014752:8", "law_name": "한류산업진흥 기본법", "article_no": "8", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014867-13", "key": "014089:15", "law_name": "국가지식정보 연계 및 활용 촉진에 관한 법률", "article_no": "15", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014867-13", "key": "001605:18의16", "law_name": "국민체육진흥법", "article_no": "18의16", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014867-13", "key": "011188:32", "law_name": "대일항쟁기 강제동원 피해조사 및 국외강제동원 희생자 등 지원에 관한 특별법 시행령", "article_no": "32", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014867-13", "key": "001744:48의13", "law_name": "관광진흥법", "article_no": "48의13", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014867-13", "key": "014867:10", "law_name": "치유관광산업 육성에 관한 법률", "article_no": "10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014867-13", "key": "013780:8", "law_name": "장애예술인 문화예술 활동 지원에 관한 법률", "article_no": "8", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014867-13", "key": "014867:18", "law_name": "치유관광산업 육성에 관한 법률", "article_no": "18", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014867-13", "key": "010306:22의3", "law_name": "산업기술의 유출방지 및 보호에 관한 법률", "article_no": "22의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014867-13", "key": "014867:13", "law_name": "치유관광산업 육성에 관한 법률", "article_no": "13", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-014903-18", "key": "001509:33의2", "law_name": "축산법", "article_no": "33의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014903-18", "key": "011614:11", "law_name": "쌀가공산업 육성 및 쌀 이용 촉진에 관한 법률 시행령", "article_no": "11", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014903-18", "key": "014903:23", "law_name": "탄소중립에 따른 한우산업 전환 및 지원에 관한 법률", "article_no": "23", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014903-18", "key": "014903:12", "law_name": "탄소중립에 따른 한우산업 전환 및 지원에 관한 법률", "article_no": "12", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014903-18", "key": "014903:1", "law_name": "탄소중립에 따른 한우산업 전환 및 지원에 관한 법률", "article_no": "1", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014903-18", "key": "014667:8", "law_name": "농업과학기술정보서비스의 제공 및 이용 활성화에 관한 법률 시행령", "article_no": "8", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014903-18", "key": "014903:13", "law_name": "탄소중립에 따른 한우산업 전환 및 지원에 관한 법률", "article_no": "13", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014903-18", "key": "006971:50", "law_name": "농수산물 유통 및 가격안정에 관한 법률 시행규칙", "article_no": "50", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014903-18", "key": "011429:11", "law_name": "김치산업 진흥법", "article_no": "11", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014903-18", "key": "014903:25", "law_name": "탄소중립에 따른 한우산업 전환 및 지원에 관한 법률", "article_no": "25", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014903-18", "key": "014903:18", "law_name": "탄소중립에 따른 한우산업 전환 및 지원에 관한 법률", "article_no": "18", "grade": 2, "seed": 2, "judge": "claude-code:opus"}
+{"case": "synth-014903-18", "key": "014493:8", "law_name": "농촌 지역 공동체 기반 경제ㆍ사회 서비스 활성화에 관한 법률", "article_no": "8", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014903-18", "key": "013842:3", "law_name": "한식진흥법 시행령", "article_no": "3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014903-18", "key": "015191:16", "law_name": "탄소중립에 따른 한우산업 전환 및 지원에 관한 법률 시행령", "article_no": "16", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014903-18", "key": "011518:5", "law_name": "김치산업 진흥법 시행령", "article_no": "5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014903-18", "key": "012291:15", "law_name": "식품ㆍ의약품 등의 안전 및 제품화 지원에 관한 규제과학혁신법", "article_no": "15", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014903-18", "key": "001507:9의5", "law_name": "축산물 위생관리법", "article_no": "9의5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014903-18", "key": "014903:5", "law_name": "탄소중립에 따른 한우산업 전환 및 지원에 관한 법률", "article_no": "5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014903-18", "key": "015195:6", "law_name": "탄소중립에 따른 한우산업 전환 및 지원에 관한 법률 시행규칙", "article_no": "6", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014903-18", "key": "015191:12", "law_name": "탄소중립에 따른 한우산업 전환 및 지원에 관한 법률 시행령", "article_no": "12", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "synth-014903-18", "key": "014903:22", "law_name": "탄소중립에 따른 한우산업 전환 및 지원에 관한 법률", "article_no": "22", "grade": 0, "seed": null, "judge": "claude-code:opus"}

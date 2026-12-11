@@ -136,6 +136,24 @@ def test_cross_encoder_sorts_top_by_score_and_keeps_ties_in_order() -> None:
     assert scorer.calls[0][0] == "「법1」 제1조\n" + "가" * 1000  # 본문 전체를 넘긴다
 
 
+@dataclass
+class ScoredArt(Art):
+    score: float = 0.0
+
+
+def test_cross_encoder_mix_blends_first_stage_score() -> None:
+    # 리랭커는 2 > 1 > 3, 1차는 1 > 3 > 2. 리랭커 비중 0.6 이면 1차 차이가 커서 1 이 앞선다
+    items = [ScoredArt("법1", "제1조", "", 1.0), ScoredArt("법2", "제2조", "", 0.0),
+             ScoredArt("법3", "제3조", "", 0.9)]  # fmt: skip
+    scorer = FakeScorer({"「법1」": 0.5, "「법2」": 0.6, "「법3」": 0.0})
+    assert [a.law_name for a in CrossEncoderReranker(scorer, top=3).rerank("q", items)] == [
+        "법2", "법1", "법3"]  # fmt: skip
+    mixed = CrossEncoderReranker(scorer, top=3, mix=0.6).rerank("q", items)
+    assert [a.law_name for a in mixed] == ["법1", "법2", "법3"]
+    assert [a.law_name for a in CrossEncoderReranker(scorer, top=3, mix=1.0).rerank("q", items)] == [
+        "법2", "법1", "법3"]  # fmt: skip
+
+
 def test_cached_scorer_resumes_from_file_and_reports_saved_time(tmp_path: Path) -> None:
     path = tmp_path / "scores.sqlite"
     passages = ["「법1」 a", "「법2」 b"]

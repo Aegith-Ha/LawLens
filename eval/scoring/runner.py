@@ -127,6 +127,46 @@ def run(
     return out
 
 
+def rescore(
+    rows: Iterable[dict[str, Any]],
+    gains_by_id: dict[str, dict[str, int]],
+    judged_by_id: dict[str, set[str]] | None = None,
+) -> tuple[list[ItemResult], int]:
+    """저장된 보고서 문항(items.jsonl 의 줄)을 새 정답으로 다시 채점한다. 검색은 다시 하지 않는다.
+
+    items.jsonl 에는 상위 10개만 있으므로 recall@20 은 빼고, judged_by_id(문항 → 판정된 조문 키)를
+    주면 상위 10개 중 판정 안 된 비율(unjudged@10)을 더한다. → (결과, 새 정답에 없어 뺀 문항 수)"""
+    out: list[ItemResult] = []
+    dropped = 0
+    for r in rows:
+        gains = gains_by_id.get(r["id"])
+        if not gains:
+            dropped += 1
+            continue
+        top = r["retrieved"][:10]
+        m = score(top, gains)
+        del m["recall@20"]
+        if judged_by_id is not None:
+            judged = judged_by_id.get(r["id"], set())
+            m["unjudged@10"] = sum(k not in judged for k in top) / max(1, len(top))
+        out.append(
+            ItemResult(
+                dataset=r["dataset"],
+                id=r["id"],
+                type=r["type"],
+                mode=r["mode"],
+                query=r["query"],
+                gold=gains,
+                retrieved=top,
+                metrics=m,
+                took_ms=r["took_ms"],
+                exact_count=r.get("exact_count", 0),
+                rewrites=r.get("rewrites", []),
+            )
+        )
+    return out, dropped
+
+
 def summarize(results: list[ItemResult]) -> list[Summary]:
     groups: dict[tuple[str, str, str], list[ItemResult]] = defaultdict(list)
     for r in results:
@@ -160,14 +200,19 @@ COLUMNS = [
 ]
 
 
+def _fmt(metrics: dict[str, float], c: str) -> str:
+    if c not in metrics:
+        return "-"
+    return f"{metrics[c]:.0f}" if c.endswith("_ms") else f"{metrics[c]:.3f}"
+
+
 def to_markdown(summaries: list[Summary]) -> str:
-    head = "| 데이터셋 | 유형 | 방식 | 문항 | " + " | ".join(COLUMNS) + " |"
-    sep = "|" + "---|" * (4 + len(COLUMNS))
+    cols = COLUMNS + [c for c in ("unjudged@10",) if any(c in s.metrics for s in summaries)]
+    head = "| 데이터셋 | 유형 | 방식 | 문항 | " + " | ".join(cols) + " |"
+    sep = "|" + "---|" * (4 + len(cols))
     rows = []
     for s in summaries:
-        vals = [
-            f"{s.metrics[c]:.0f}" if c.endswith("_ms") else f"{s.metrics[c]:.3f}" for c in COLUMNS
-        ]
+        vals = [_fmt(s.metrics, c) for c in cols]
         rows.append(f"| {s.dataset} | {s.type} | {s.mode} | {s.n} | " + " | ".join(vals) + " |")
     return "\n".join([head, sep, *rows])
 
@@ -184,10 +229,15 @@ def _git_commit() -> str:
 
 
 def write_report(
-    results: list[ItemResult], summaries: list[Summary], out_dir: Path, config: dict[str, Any]
+    results: list[ItemResult],
+    summaries: list[Summary],
+    out_dir: Path,
+    config: dict[str, Any],
+    name: str | None = None,
 ) -> Path:
+    """out_dir/<name 또는 실행 시각>/ 에 config.json · items.jsonl · report.md 를 쓴다."""
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    d = out_dir / stamp
+    d = out_dir / (name or stamp)
     d.mkdir(parents=True, exist_ok=True)
     config = {**config, "git": _git_commit(), "created_at": stamp}
     (d / "config.json").write_text(json.dumps(config, ensure_ascii=False, indent=2), "utf-8")

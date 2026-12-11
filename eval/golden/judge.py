@@ -123,8 +123,19 @@ def _parse(p: PoolCase, resp: str | dict[str, Any]) -> Judgments:
 
 
 def from_answers(path: Path) -> JudgeFn:
-    """{상황: {"2": [키...], "1": [키...]}} 파일. 적지 않은 후보는 0."""
-    answers: dict[str, dict[str, list[str]]] = json.loads(path.read_text("utf-8"))
+    """{상황: {"2": [키...], "1": [키...]}} 파일. 적지 않은 후보는 0.
+
+    판정 결과 파일(*.judgments.jsonl)을 주면 그 등급을 그대로 쓴다 (판정기 하나로 정답을 정할 때)."""
+    answers: dict[str, dict[str, list[str]]]
+    if path.name.endswith(".judgments.jsonl"):
+        answers = {}
+        for case, j in load_judgments(path).items():
+            a = answers[case] = {"2": [], "1": []}
+            for k, g in sorted(j.items()):
+                if g > 0:
+                    a[str(g)].append(k)
+    else:
+        answers = json.loads(path.read_text("utf-8"))
 
     def judge(p: PoolCase) -> Judgments | None:
         if p.case not in answers:

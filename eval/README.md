@@ -298,6 +298,43 @@ uv run python -m scripts.eval judge-agree eval/datasets/expc_rewrite.human.jsonl
 - `pool` 은 평가와 같은 기준 날짜(`EVAL_AS_OF`)의 법령으로 후보를 모읍니다.
 - `judge-merge` 규칙: 같으면 그대로 / 1 차이는 seed 면 높은 쪽, 아니면 B / 0 ↔ 2 는 overrides. B 에는 조문 전문을 읽은 판정기를 둡니다.
 
+### 판정 보충 (정답 v2) — `pool-add` · `pool-combine` · `rescore`
+
+pool은 1차 검색 상위 10개로 모았습니다. 그래서 재정렬처럼 순서를 크게 바꾸는 방식이 위로 올린 조문은 판정되지 않아 오답으로 셉니다. 보고서의 상위 10개 중 판정 안 된 조문만 모아 판정하고, 기존 판정과 합쳐 v2 정답을 만듭니다. 기존 후보의 등급은 바꾸지 않습니다. 기록은 [3-4차 평가 문서](eval_result/eval_round3-4%20(judging%20supplement).md)에 있습니다.
+
+```bash
+# 1. 보충 pool: 보고서 상위 10개 중 pool 에 없던 조문 + 기준점(이미 판정된 관련 4 · 무관 4)
+uv run python -m scripts.eval pool-add eval/datasets/scenario.pool.jsonl.gz \
+  --report eval/reports/<보고서1> --report eval/reports/<보고서2> ... \
+  --final eval/datasets/scenario.codex.judgments.jsonl --output eval/datasets/scenario.add.pool.jsonl
+
+# 2. 처음과 같은 판정기로 판정 (구독 사용량. API 키를 쓰지 않음)
+uv run python -m scripts.eval judge eval/datasets/scenario.add.pool.jsonl --dataset eval/datasets/scenario.jsonl \
+  --backend codex --model gpt-6.1-sol --tag codex --workers 3
+uv run python -m scripts.eval judge eval/datasets/scenario.add.pool.jsonl --dataset eval/datasets/scenario.jsonl \
+  --backend claude-code --tag claude --workers 3
+
+# 3. 기존 pool · 판정과 합치기 → scenario.v2.pool.jsonl(.gz), scenario.v2.<tag>.judgments.jsonl
+uv run python -m scripts.eval pool-combine eval/datasets/scenario.pool.jsonl.gz \
+  --add eval/datasets/scenario.add.pool.jsonl --tag codex --tag claude --output eval/datasets/scenario.v2
+
+# 4. 정답 만들기: C · B 는 Codex 판정 그대로, A 는 judge-merge 로 합친 뒤
+uv run python -m scripts.eval judge eval/datasets/scenario.v2.pool.jsonl.gz \
+  --answers eval/datasets/scenario.v2.codex.judgments.jsonl --dataset eval/datasets/scenario.jsonl
+uv run python -m scripts.eval split eval/datasets/scenario.v2.judged.jsonl --test 30
+
+# 5. 저장된 보고서를 새 정답으로 다시 채점 (검색 · LLM 호출 없음) → eval/reports/<보고서>-v2/
+uv run python -m scripts.eval rescore eval/reports/<보고서> ... \
+  --gold eval/datasets/expc_rewrite.v2.judged.jsonl --gold eval/datasets/scenario.v2.judged.jsonl \
+  --gold eval/datasets/synth.v2.judged.jsonl --pool eval/datasets/scenario.v2.pool.jsonl.gz ...
+```
+
+- 기준점(anchor): 판정자에게 비교 기준을 주고, 다시 판정한 등급을 기존 등급과 비교해 판정 기준이 흔들렸는지 확인합니다. 기준점의 기존 등급은 바꾸지 않습니다.
+- `judge --answers` 에 `*.judgments.jsonl` 을 주면 그 판정기 등급을 그대로 정답으로 씁니다.
+- `pool-add` 는 조문 본문을 평가 기준 날짜(`EVAL_AS_OF`)부터 보고서들의 검색 기준 날짜 순으로 찾습니다.
+- `rescore` 는 `items.jsonl` 의 상위 10개만 쓰므로 recall@20 은 빈칸입니다. `--pool` 을 주면 상위 10개 중 판정 안 된 비율(`unjudged@10`)을 함께 냅니다.
+- `codex` 백엔드도 실행 환경에서 `OPENAI_API_KEY` 등을 빼고, `codex login status` 가 ChatGPT 로그인이 아니면 멈춥니다.
+
 ### 조정용 · 최종 확인용 분할 — `split`
 
 ```bash
