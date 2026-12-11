@@ -36,6 +36,9 @@ packages = ["src/lawlens"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+# tests/integration 은 원격 Milvus · PostgreSQL 이 필요하므로 기본 실행에서 제외. 실행: pytest -m integration
+addopts = "-m 'not integration'"
+markers = ["integration: 원격 Milvus · PostgreSQL 이 필요한 테스트"]
 
 [tool.ruff]
 line-length = 100

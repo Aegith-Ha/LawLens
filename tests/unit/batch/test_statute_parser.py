@@ -4,7 +4,7 @@ from pathlib import Path
 
 from lawlens.batch.pipeline.statute_parser import parse_law
 
-FIXTURE = Path(__file__).parent / "fixtures" / "eflaw_188376_20161220.json"
+FIXTURE = Path(__file__).parents[2] / "fixtures" / "eflaw_188376_20161220.json"
 
 
 def test_parse_real_response_refugee_act() -> None:
