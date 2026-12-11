@@ -1,14 +1,17 @@
-"""법령 동기화: 전체 배치 · 일배치. (판례는 prec_sync.py)
+"""법령 동기화: 전체 배치 · 일배치. (판례는 batch/precedent/sync.py)
 
 처리 단위는 법령 버전 (MST, 시행일자). 한 버전은 다음 순서로 처리된다.
 
     본문 조회(eflaw) → raw 해시 비교 → raw 저장 → 파싱 → DB 저장
-    → 영향받은 법령의 유효기간 재계산 → Milvus 반영(reconcile_index)
+    → 영향받은 법령의 유효기간 재계산
+
+여기까지가 모든 기능이 같이 쓰는 "법령 데이터"다. Milvus 색인은 색인마다 따로 반영한다
+(batch/<색인>_index/job.py, index_state 테이블). 그래서 색인을 바꿔도 이 코드와 다른 색인은 그대로다.
 
 법이 바뀌는 경우별 처리
     1. 개정·제정 공포      lsHstInf(regDt) 에 새 버전이 나옴 → 저장, 직전 버전 valid_to 확정
     2. 시행일 도래          이벤트 없음. 유효기간 [valid_from, valid_to) 필터로 자동 반영
-    3. 기존 버전 데이터 정정 lsHstInf 에 옛 버전도 나옴 → 해시가 바뀌었으면 재저장·재색인
+    3. 기존 버전 데이터 정정 lsHstInf 에 옛 버전도 나옴 → 해시가 바뀌었으면 재저장 (색인이 재색인)
     4. 데이터 삭제          delHst(knd=1, delDt) → 해당 MST 의 버전 삭제
     5. 폐지                1 과 같음. 폐지 버전은 빈 유효기간이라 이후 현행 버전이 없음
 
@@ -25,7 +28,6 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
-from lawlens.batch.pipeline.indexer import Indexer
 from lawlens.batch.pipeline.raw_store import RawStore
 from lawlens.batch.pipeline.repositories import LawRepository, SyncStateRepository
 from lawlens.batch.pipeline.statute_parser import parse_law
@@ -54,8 +56,6 @@ class SyncStats:
     saved: int = 0  # 새로 저장 또는 내용 변경
     deleted: int = 0
     failed: int = 0
-    indexed: int = 0  # Milvus 재색인 (재임베딩)
-    validity_updated: int = 0  # Milvus 유효기간만 갱신
 
 
 class LawSync:
@@ -64,18 +64,13 @@ class LawSync:
         client: LawGoClient | None,
         store: RawStore,
         session: Session,
-        indexer: Indexer | None = None,
         today: date | None = None,
     ) -> None:
-        """indexer 가 None 이면 DB 까지만 반영하고 Milvus 는 건드리지 않는다.
-        (나중에 reconcile_index 로 한꺼번에 반영 가능)
-        client 가 None 이면 API 를 쓰지 않는 reconcile_index 만 쓸 수 있다."""
         self.client = client
         self.store = store
         self.session = session
         self.repo = LawRepository(session)
         self.state = SyncStateRepository(session)
-        self.indexer = indexer
         self.today = today or today_kst()
         self.spec = SPECS[Target.EFLAW]
 
@@ -108,7 +103,7 @@ class LawSync:
                 continue
             self._process_item(item, stats, affected, force=refetch)
 
-        self._finalize(affected, stats)
+        self._finalize(affected)
         # 전체 범위를 받았다면 일배치는 오늘부터 이어서 하면 된다
         if query is None and max_pages is None and self.state.get(LAW_DAILY_JOB) is None:
             self.state.set(LAW_DAILY_JOB, self.today)
@@ -146,33 +141,10 @@ class LawSync:
                 if mst:
                     self._delete_mst(mst, stats, affected)
 
-            self._finalize(affected, stats)
+            self._finalize(affected)
             if last is None or d > last:
                 self.state.set(LAW_DAILY_JOB, d)
                 last = d
-            self.session.commit()
-        return stats
-
-    # ── Milvus 반영 ─────────────────────────────────────
-    def reconcile_index(self, stats: SyncStats | None = None) -> SyncStats:
-        """DB 와 Milvus 의 차이를 맞춘다.
-
-        내용이 바뀐 버전은 raw 를 다시 파싱해 재색인하고, 유효기간만 바뀐 버전은
-        재임베딩 없이 valid_from/valid_to 만 갱신한다.
-        """
-        stats = stats or SyncStats()
-        if self.indexer is None:
-            return stats
-        for row in self.repo.pending_index():
-            if row.indexed_hash != row.content_hash:
-                raw = self.store.load(Target.EFLAW, row.version_key)
-                version = parse_law(raw, mst=row.mst, effective_date=row.effective_date)
-                self.indexer.index_version(version, row.valid_from, row.valid_to)
-                stats.indexed += 1
-            else:
-                self.indexer.update_validity(row.version_key, row.valid_from, row.valid_to)
-                stats.validity_updated += 1
-            self.repo.mark_indexed(row)
             self.session.commit()
         return stats
 
@@ -227,15 +199,12 @@ class LawSync:
         stats.saved += 1
 
     def _delete_mst(self, mst: str, stats: SyncStats, affected: set[str]) -> None:
-        for key, law_id in self.repo.delete_by_mst(mst):
-            if self.indexer is not None:
-                self.indexer.delete_version(key)
+        for _key, law_id in self.repo.delete_by_mst(mst):
             affected.add(law_id)
             stats.deleted += 1
         self.session.commit()
 
-    def _finalize(self, affected: set[str], stats: SyncStats) -> None:
+    def _finalize(self, affected: set[str]) -> None:
         for law_id in affected:
             self.repo.recompute_validity(law_id)
         self.session.commit()
-        self.reconcile_index(stats)

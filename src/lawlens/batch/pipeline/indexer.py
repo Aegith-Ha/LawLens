@@ -1,9 +1,25 @@
-"""색인 인터페이스. 동기화 로직은 Milvus 를 직접 알지 않고 이 인터페이스만 쓴다."""
+"""색인 반영의 공통 흐름. 색인마다 Indexer 구현(청킹 · 임베딩 · 컬렉션)만 다르다.
 
+PostgreSQL(law_version)이 기준이고, 색인은 index_state 에 기록된 자기 상태와 비교해 차이만 반영한다.
+    - 새 버전 · 내용 변경   → raw 를 다시 파싱해 index_version (재임베딩)
+    - 유효기간만 변경       → update_validity (재임베딩 없음)
+    - law_version 에서 삭제 → delete_version
+"""
+
+import logging
+from dataclasses import dataclass
 from datetime import date
 from typing import Protocol
 
+from sqlalchemy.orm import Session
+
+from lawlens.batch.pipeline.index_state import IndexStateRepository
+from lawlens.batch.pipeline.raw_store import RawStore
+from lawlens.batch.pipeline.statute_parser import parse_law
+from lawlens.core.lawgo.targets import Target
 from lawlens.domain.statute import LawVersion
+
+log = logging.getLogger(__name__)
 
 
 class Indexer(Protocol):
@@ -16,3 +32,35 @@ class Indexer(Protocol):
         ...
 
     def delete_version(self, version_key: str) -> None: ...
+
+
+@dataclass
+class IndexStats:
+    indexed: int = 0  # 재색인 (재임베딩)
+    validity_updated: int = 0  # 유효기간만 갱신
+    deleted: int = 0  # 색인에서 지움
+
+
+def reconcile(
+    session: Session, store: RawStore, state: IndexStateRepository, indexer: Indexer
+) -> IndexStats:
+    """PostgreSQL 과 이 색인의 차이를 맞춘다. 버전 하나마다 커밋해서 중간에 멈춰도 이어서 한다."""
+    stats = IndexStats()
+    for key in state.orphans():
+        indexer.delete_version(key)
+        state.remove(key)
+        session.commit()
+        stats.deleted += 1
+    for row, current in state.pending():
+        if current is None or current.content_hash != row.content_hash:
+            raw = store.load(Target.EFLAW, row.version_key)
+            version = parse_law(raw, mst=row.mst, effective_date=row.effective_date)
+            indexer.index_version(version, row.valid_from, row.valid_to)
+            stats.indexed += 1
+        else:
+            indexer.update_validity(row.version_key, row.valid_from, row.valid_to)
+            stats.validity_updated += 1
+        state.mark(row)
+        session.commit()
+    log.info("색인 %s: %s", state.name, stats)
+    return stats

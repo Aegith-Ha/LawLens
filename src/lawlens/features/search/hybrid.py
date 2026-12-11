@@ -16,12 +16,7 @@ from pymilvus import MilvusClient
 
 from lawlens.common.timeutil import to_yyyymmdd, today_kst
 from lawlens.core.encoder import Encoder
-from lawlens.core.milvus_schema import (
-    DENSE_FIELD,
-    LAW_COLLECTION,
-    LAW_OUTPUT_FIELDS,
-    SPARSE_FIELD,
-)
+from lawlens.core.indexes.search import DENSE_FIELD, OUTPUT_FIELDS, SPARSE_FIELD, SPEC
 
 
 class SearchMode(StrEnum):
@@ -99,7 +94,7 @@ class HybridSearcher:
         self,
         client: MilvusClient,
         encoder: Encoder,
-        collection: str = LAW_COLLECTION,
+        collection: str = SPEC.collection,
         rrf_k: int = RRF_K,
         dense_weight: float = DENSE_WEIGHT,
         extra_weight: float = EXTRA_WEIGHT,
@@ -176,7 +171,7 @@ class HybridSearcher:
             search_params=req["param"],
             filter=expr,
             limit=limit,
-            output_fields=LAW_OUTPUT_FIELDS,
+            output_fields=OUTPUT_FIELDS,
         )
         # pymilvus 3 의 Hit 은 기본 키를 "id" 가 아니라 필드 이름(chunk_id)으로 돌려준다
         return [

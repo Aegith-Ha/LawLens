@@ -1,4 +1,7 @@
-"""전체 배치 · 일배치 시나리오 테스트 (가짜 API + SQLite + 가짜 Indexer)."""
+"""전체 배치 · 일배치 시나리오와 색인 반영 테스트 (가짜 API + SQLite + 가짜 Indexer).
+
+법령 동기화(LawSync)는 PostgreSQL 까지만, 색인은 색인마다 reconcile 로 따로 반영한다.
+"""
 
 from collections.abc import Iterator
 from dataclasses import dataclass, field
@@ -12,6 +15,8 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
 from lawlens.batch.law.sync import LAW_DAILY_JOB, LawSync
+from lawlens.batch.pipeline.index_state import IndexStateRepository
+from lawlens.batch.pipeline.indexer import IndexStats, reconcile
 from lawlens.batch.pipeline.raw_store import RawStore
 from lawlens.batch.pipeline.repositories import LawRepository, SyncStateRepository
 from lawlens.common.timeutil import MAX_DATE
@@ -110,6 +115,11 @@ class Env:
     indexer: FakeIndexer
     session: Session
     sync: LawSync
+    store: RawStore
+
+    def index(self, name: str = "search", indexer: FakeIndexer | None = None) -> IndexStats:
+        state = IndexStateRepository(self.session, name)
+        return reconcile(self.session, self.store, state, indexer or self.indexer)
 
     def validity(self) -> dict[str, tuple[date, date]]:
         rows = LawRepository(self.session).versions_of_law(LAW_ID)
@@ -127,10 +137,9 @@ def env(tmp_path: Path) -> Iterator[Env]:
         get_sessionmaker(engine)() as session,
         LawGoClient(settings, transport=httpx.MockTransport(api.handler)) as client,
     ):
-        sync = LawSync(
-            client, RawStore(tmp_path / "raw"), session, indexer, today=date(2026, 11, 3)
-        )
-        yield Env(api, indexer, session, sync)
+        store = RawStore(tmp_path / "raw")
+        sync = LawSync(client, store, session, today=date(2026, 11, 3))
+        yield Env(api, indexer, session, sync, store)
 
 
 def test_daily_handles_amendment_correction_and_deletion(env: Env) -> None:
@@ -140,6 +149,7 @@ def test_daily_handles_amendment_correction_and_deletion(env: Env) -> None:
     # 1) 현행 버전 등록
     api.put("1", "20250101", "v1", reg_dt="20261101")
     sync.daily(since=d(2026, 11, 1))
+    env.index()
     assert env.validity() == {"1_20250101": (d(2025, 1, 1), MAX_DATE)}
     assert idx.take() == [("index", "1_20250101", d(2025, 1, 1), MAX_DATE)]
     assert SyncStateRepository(env.session).get(LAW_DAILY_JOB) == d(2026, 11, 3)
@@ -147,7 +157,8 @@ def test_daily_handles_amendment_correction_and_deletion(env: Env) -> None:
     # 2) 시행예정 개정 공포 → 직전 버전 valid_to 확정 (재임베딩 없이 유효기간만 갱신)
     api.put("2", "20270101", "v2", reg_dt="20261104")
     sync.today = d(2026, 11, 4)
-    stats = sync.daily()  # 마지막 성공일 11/3 - 3일 = 10/31 부터 다시 확인
+    stats = sync.daily()
+    env.index()  # 마지막 성공일 11/3 - 3일 = 10/31 부터 다시 확인
     assert stats.unchanged == 1  # 11/1 의 버전 1 은 다시 받았지만 그대로
     assert env.validity() == {
         "1_20250101": (d(2025, 1, 1), d(2027, 1, 1)),
@@ -160,18 +171,21 @@ def test_daily_handles_amendment_correction_and_deletion(env: Env) -> None:
 
     # 3) 같은 날 다시 돌려도 아무 변화 없음 (멱등)
     sync.daily()
+    env.index()
     assert idx.take() == []
 
     # 4) 기존 버전 데이터 정정 → 재색인
     api.put("1", "20250101", "v1-정정", reg_dt="20261105")
     sync.today = d(2026, 11, 5)
     sync.daily()
+    env.index()
     assert idx.take() == [("index", "1_20250101", d(2025, 1, 1), d(2027, 1, 1))]
 
-    # 5) 시행예정 버전 삭제 → Milvus 삭제, 버전 1 은 다시 현행 끝까지 유효
+    # 5) 시행예정 버전 삭제 → 색인에서도 삭제, 버전 1 은 다시 현행 끝까지 유효
     api.delete("2", del_dt="20261106")
     sync.today = d(2026, 11, 6)
     sync.daily()
+    env.index()
     assert env.validity() == {"1_20250101": (d(2025, 1, 1), MAX_DATE)}
     assert idx.take() == [
         ("delete", "2_20270101"),
@@ -194,7 +208,8 @@ def test_full_skips_existing_versions(env: Env) -> None:
     env.api.put("2", "20270101", "v2", reg_dt="20261101")
 
     first = env.sync.full()
-    assert (first.saved, first.indexed) == (2, 2)
+    assert first.saved == 2
+    assert env.index().indexed == 2
     assert SyncStateRepository(env.session).get(LAW_DAILY_JOB) == date(2026, 11, 3)
 
     calls_before = env.api.detail_calls
@@ -203,13 +218,50 @@ def test_full_skips_existing_versions(env: Env) -> None:
     assert env.api.detail_calls == calls_before  # 본문 재조회 없음
 
 
-def test_without_indexer_db_only_then_reindex(env: Env) -> None:
+def test_law_sync_does_not_touch_indexes(env: Env) -> None:
     env.api.put("1", "20250101", "v1", reg_dt="20261101")
-    env.sync.indexer = None
     env.sync.full()
-    assert env.indexer.calls == []
+    assert env.indexer.calls == []  # 동기화는 PostgreSQL 까지만
 
-    env.sync.indexer = env.indexer
-    stats = env.sync.reconcile_index()  # raw 를 다시 파싱해서 색인
+    stats = env.index()  # raw 를 다시 파싱해서 색인
     assert stats.indexed == 1
     assert env.indexer.take() == [("index", "1_20250101", date(2025, 1, 1), MAX_DATE)]
+
+
+def test_indexes_keep_separate_state(env: Env) -> None:
+    """한 색인을 반영 · 재색인해도 다른 색인의 상태는 그대로다."""
+    env.api.put("1", "20250101", "v1", reg_dt="20261101")
+    env.sync.daily(since=date(2026, 11, 1))
+    other = FakeIndexer()
+
+    env.index("search")
+    assert env.indexer.take() == [("index", "1_20250101", date(2025, 1, 1), MAX_DATE)]
+    # 다른 색인은 아직 아무것도 반영하지 않았다
+    assert env.index("other", other).indexed == 1
+    assert env.index("search").indexed == 0
+
+    # search 만 전체 재색인
+    IndexStateRepository(env.session, "search").reset()
+    assert env.index("search").indexed == 1
+    assert env.index("other", other).indexed == 0
+
+
+def test_migrate_legacy_state_avoids_reindex(env: Env) -> None:
+    """이전 방식(law_version.indexed_*)으로 색인된 버전은 옮겨 온 뒤 다시 색인하지 않는다."""
+    env.api.put("1", "20250101", "v1", reg_dt="20261101")
+    env.api.put("2", "20270101", "v2", reg_dt="20261101")
+    env.sync.daily(since=date(2026, 11, 1))
+    repo = LawRepository(env.session)
+    for row in repo.versions_of_law(LAW_ID):
+        row.indexed_hash = row.content_hash
+        row.indexed_valid_from = row.valid_from
+        row.indexed_valid_to = row.valid_to if row.version_key == "1_20250101" else None
+    env.session.commit()
+
+    state = IndexStateRepository(env.session, "search")
+    assert state.migrate_legacy() == 2
+    assert state.migrate_legacy() == 0  # 처음 한 번만
+    stats = env.index()
+    # 유효기간이 비어 있던 버전 2 만 유효기간 갱신, 재임베딩은 없음
+    assert (stats.indexed, stats.validity_updated) == (0, 1)
+    assert env.indexer.take() == [("validity", "2_20270101", date(2027, 1, 1), MAX_DATE)]

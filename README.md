@@ -98,9 +98,10 @@ lawlens/
 │   ├── core/                   # 인프라 연결 (API · 배치 공통)
 │   │   ├── config.py           # pydantic-settings 기반 설정 (.env)
 │   │   ├── database.py         # SQLAlchemy 엔진 · 세션, init_db
-│   │   ├── db_schema.py        # 테이블 정의 (law, law_version, article, sync_state …)
+│   │   ├── db_schema.py        # 테이블 정의 (law, law_version, article, index_state, sync_state …)
 │   │   ├── milvus.py           # Milvus 클라이언트
-│   │   ├── milvus_schema.py    # collection 스키마 · 인덱스 정의
+│   │   ├── indexes/            # Milvus 색인 정의. 색인 하나 = 파일 하나
+│   │   │   └── search.py       # 검색 색인: 컬렉션 law_chunks, 필드, 임베딩 모델(bge-m3)
 │   │   ├── encoder.py          # dense + sparse 벡터 생성 (bge-m3)
 │   │   ├── llm.py              # LLM 클라이언트 추상화 (OpenAI · Anthropic)
 │   │   ├── lawgo/              # 국가법령정보 Open API 클라이언트 (rate limit, retry)
@@ -132,20 +133,23 @@ lawlens/
 │   │   └── agent/              # ── Phase 3: tool-use 루프, Tool 정의, 대화 상태, 안전장치 (예정)
 │   │
 │   └── batch/                  # ── Phase 1: 수집 · 적재 · 색인 (API 쪽과 서로 import 하지 않음)
-│       ├── pipeline/           # 배치 공통 부품
+│       ├── pipeline/           # 배치 공통 부품 (법령 데이터는 모든 기능이 같이 씀)
 │       │   ├── collector.py    # 목록 조회 → 본문 조회 → raw 저장
 │       │   ├── raw_store.py    # data/raw/{target}/{id}.json 저장 · 조회
 │       │   ├── statute_parser.py   # 법령 → 조/항/호/목 트리
 │       │   ├── precedent_parser.py # 판례 → 판시사항/판결요지/참조조문/전문 (예정)
-│       │   ├── repositories.py # 버전 저장 · 삭제, 유효기간 계산, 색인 대기 목록
-│       │   ├── chunker.py      # 조문 단위 청크 + 계층 헤더
-│       │   ├── indexer.py      # Indexer 인터페이스 (버전 색인 / 유효기간 갱신 / 삭제)
-│       │   └── milvus_indexer.py   # MilvusIndexer 구현
-│       ├── law/sync.py         # 법령 전체 배치 · 일배치 (6장)
-│       └── precedent/sync.py   # 판례 전체 배치 · 일배치 (예정)
+│       │   ├── repositories.py # 버전 저장 · 삭제, 유효기간 계산
+│       │   ├── index_state.py  # 색인 상태 (index_state 테이블, 색인 이름별)
+│       │   └── indexer.py      # Indexer 인터페이스 + 색인 반영 흐름 (reconcile)
+│       ├── law/sync.py         # 법령 전체 배치 · 일배치 → PostgreSQL (6장)
+│       ├── precedent/sync.py   # 판례 전체 배치 · 일배치 (예정)
+│       └── search_index/       # 검색 색인 만들기 (색인마다 폴더 하나)
+│           ├── chunker.py      # 조문 단위 청크 + 계층 헤더
+│           ├── indexer.py      # SearchIndexer: 청킹 → bge-m3 → law_chunks
+│           └── job.py          # PostgreSQL ↔ 이 색인 차이 반영
 │
 ├── scripts/                    # CLI 진입점 (typer)
-│   ├── sync.py                 # 동기화: law full|daily|reindex, prec full|daily
+│   ├── sync.py                 # 동기화: law full|daily, index [색인] [--rebuild], prec full|daily
 │   ├── ingest.py               # raw 수집만 (판례 등): --target prec --query 손해배상
 │   ├── init_milvus.py          # collection 생성 · 인덱스 빌드
 │   ├── eval.py                 # 평가셋 만들기 · 판정 · 평가 실행 · 다시 채점
@@ -185,11 +189,12 @@ lawlens/
 ```
 Law              (law_id[법령ID], 법령명, 법령구분[법률/대통령령/부령…], 소관부처)
  └─ LawVersion   (version_key = {법령일련번호}_{시행일자}, law_id, 공포일자, 시행일자, 제·개정구분,
-                  valid_from, valid_to, content_hash, Milvus 반영 상태)
+                  valid_from, valid_to, content_hash)
      └─ Article  (article_id = {version_key}:{조문번호}, 조문제목, 편/장/절 경로, 본문(항·호·목 포함), 삭제 여부)
 
 Precedent        (prec_id, 사건번호, 사건명, 법원명, 선고일자, 사건종류, 판시사항, 판결요지, 전문)
 Reference        (from_type, from_id, to_type, to_id, raw_text)   # 조문↔조문, 판례→참조조문
+IndexState       (index_name, version_key, content_hash, valid_from, valid_to)   # Milvus 색인마다의 반영 상태
 Term             (용어, 정의, 동의어)                                 # 법령용어 사전
 ```
 
@@ -245,12 +250,17 @@ Term             (용어, 정의, 동의어)                                 # �
 ```
 본문 조회(eflaw, MST+efYd) → 원본 해시 비교 ─(같음)→ 건너뜀
                                 └─(다름)→ raw 저장 → 파싱 → PostgreSQL 저장
-→ 영향받은 법령의 유효기간 재계산 → Milvus 반영
+→ 영향받은 법령의 유효기간 재계산
+                    (여기까지가 모든 기능이 같이 쓰는 법령 데이터)
+→ 색인마다 따로 Milvus 반영 (scripts.sync index, 지금은 검색 색인 search 하나)
      · 내용이 바뀐 버전: 청크 삭제 후 다시 넣기 (재임베딩)
      · 유효기간만 바뀐 버전: valid_from/valid_to 만 partial update
+     · PostgreSQL 에서 지워진 버전: 색인에서 삭제
 ```
 
-PostgreSQL의 `law_version`에 Milvus에 반영된 상태(`indexed_hash`, `indexed_valid_*`)를 함께 저장합니다. 그래서 Milvus 반영이 중간에 실패해도 `reindex`로 차이만 다시 맞출 수 있습니다.
+색인마다 반영 상태를 `index_state` 테이블에 색인 이름별로 따로 저장합니다. 그래서 반영이 중간에 실패해도 `index`로 차이만 다시 맞출 수 있고, 한 색인을 다시 만들어도(`--rebuild`) 다른 색인은 그대로입니다. 색인마다 청킹 · 임베딩 모델 · 컬렉션이 다를 수 있습니다(`core/indexes/<색인>.py`, `batch/<색인>_index/`).
+
+예전에는 `law_version`의 `indexed_hash` · `indexed_valid_*` 컬럼에 색인 하나의 상태를 저장했습니다. 검색 색인을 처음 반영할 때 이 값을 `index_state`로 옮기므로 다시 색인하지 않습니다(옛 컬럼은 그 뒤로 쓰지 않음).
 
 ### 배치 종류
 
@@ -258,10 +268,10 @@ PostgreSQL의 `law_version`에 Milvus에 반영된 상태(`indexed_hash`, `index
 |---|---|---|
 | `scripts.sync law full` | 최초 적재, 가끔 점검 | `eflaw` 목록(기본 `nw=2,3`: 시행예정+현행)을 받습니다. DB에 이미 있는 버전은 건너뜁니다(`--refetch`로 강제). 목록에 없는 버전을 지우는 정리는 하지 않습니다(개정 전 버전이 현행 목록에서 빠지는 건 정상이므로). |
 | `scripts.sync law daily` | 매일 (cron) | 마지막 성공일 3일 전부터 오늘까지 하루씩 `lsHstInf` + `delHst`를 반영합니다. 하루가 끝날 때마다 진행 상태(`sync_state`)를 저장하므로 실패해도 그 날짜부터 이어서 합니다. |
-| `scripts.sync law reindex` | Milvus 복구 | API 호출 없이 DB ↔ Milvus 차이만 반영합니다. `--all`이면 전체 재색인(스키마·임베딩 모델 변경 시). |
+| `scripts.sync index [색인]` | Milvus 반영 · 복구 | API 호출 없이 PostgreSQL ↔ 색인 차이만 반영합니다. 색인을 주지 않으면 전부, `--rebuild`면 그 색인만 전체 재색인(청킹 · 임베딩 모델 변경 시). `law full · daily`가 끝나면 자동으로 실행됩니다. 예전 명령 `law reindex [--all]`도 그대로 됩니다. |
 
 - 모든 단계가 **멱등**이라 같은 날짜를 다시 돌려도 결과가 같습니다. 늦게 등록되는 데이터를 놓치지 않도록 일배치는 최근 3일을 겹쳐서 다시 확인합니다(`--overlap-days`).
-- `--no-index`를 주면 PostgreSQL까지만 반영합니다. Milvus는 나중에 `reindex`로 한꺼번에 반영합니다.
+- `--no-index`를 주면 PostgreSQL까지만 반영합니다. Milvus는 나중에 `index`로 한꺼번에 반영합니다.
 - 법령과 판례는 **실행 단위와 진행 상태(`sync_state`의 `law_daily` / `prec_daily`)를 분리**합니다. 한쪽이 실패해도 다른 쪽은 영향이 없고, 주기도 따로 정할 수 있습니다. API 클라이언트·DB·Milvus 연결 같은 인프라만 같이 씁니다.
 - 판례의 참조조문은 "법령명 + 조문번호 + 선고일"로 저장하고 검색 시 그 날짜에 유효한 조문과 연결하므로, 두 배치의 실행 순서에 의존하지 않습니다.
 - 판례 동기화(`scripts.sync prec full|daily`)는 명령만 있고 아직 구현 전입니다(판례 목록의 날짜 필터 파라미터 확인 후 추가 예정).

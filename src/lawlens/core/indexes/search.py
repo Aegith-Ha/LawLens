@@ -1,16 +1,26 @@
-"""Milvus collection 스키마 · 인덱스 정의."""
+"""검색 색인 (features/search 가 읽고 batch/search_index 가 만든다).
+
+조문 청크 + bge-m3 dense · sparse 벡터. 유효기간(valid_from, valid_to)으로 기준일 필터.
+"""
 
 from pymilvus import DataType, MilvusClient
 from pymilvus.milvus_client.index import IndexParams
 from pymilvus.orm.schema import CollectionSchema
 
-LAW_COLLECTION = "law_chunks"
-PRECEDENT_COLLECTION = "precedent_chunks"
+from lawlens.core.indexes import IndexSpec
+
+SPEC = IndexSpec(
+    name="search",
+    collection="law_chunks",
+    embedding_model="BAAI/bge-m3",
+    dense_dim=1024,
+    max_length=1024,
+)
 
 DENSE_FIELD = "dense_vector"
 SPARSE_FIELD = "sparse_vector"
 
-LAW_OUTPUT_FIELDS = [
+OUTPUT_FIELDS = [
     "chunk_id",
     "law_id",
     "mst",
@@ -25,7 +35,7 @@ LAW_OUTPUT_FIELDS = [
 ]
 
 
-def law_schema(dense_dim: int) -> CollectionSchema:
+def schema(dense_dim: int = SPEC.dense_dim) -> CollectionSchema:
     s = MilvusClient.create_schema(auto_id=False, enable_dynamic_field=False)
     s.add_field("chunk_id", DataType.VARCHAR, max_length=128, is_primary=True)
     s.add_field("law_id", DataType.VARCHAR, max_length=32)
@@ -43,7 +53,7 @@ def law_schema(dense_dim: int) -> CollectionSchema:
     return s
 
 
-def law_index_params() -> IndexParams:
+def index_params() -> IndexParams:
     p = MilvusClient.prepare_index_params()
     p.add_index(
         field_name=DENSE_FIELD,
@@ -65,15 +75,15 @@ def law_index_params() -> IndexParams:
     return p
 
 
-def ensure_law_collection(client: MilvusClient, dense_dim: int, drop: bool = False) -> bool:
+def ensure_collection(client: MilvusClient, drop: bool = False) -> bool:
     """collection 이 없으면 만든다. 새로 만들었으면 True."""
-    if client.has_collection(LAW_COLLECTION):
+    if client.has_collection(SPEC.collection):
         if not drop:
             return False
-        client.drop_collection(LAW_COLLECTION)
+        client.drop_collection(SPEC.collection)
     client.create_collection(
-        collection_name=LAW_COLLECTION,
-        schema=law_schema(dense_dim),
-        index_params=law_index_params(),
+        collection_name=SPEC.collection,
+        schema=schema(),
+        index_params=index_params(),
     )
     return True

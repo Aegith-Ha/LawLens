@@ -4,7 +4,7 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from datetime import date
 
-from sqlalchemy import delete, or_, select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from lawlens.common.timeutil import MAX_DATE, now_kst
@@ -135,36 +135,6 @@ class LawRepository:
         for r in rows:
             r.valid_from, r.valid_to = validity[r.version_key]
         self.s.flush()
-
-    # ── Milvus 반영 상태 ────────────────────────────────
-    def pending_index(self) -> Sequence[LawVersionRow]:
-        """Milvus 에 아직 반영되지 않은 버전 (내용 변경 또는 유효기간 변경)."""
-        v = LawVersionRow
-        q = select(v).where(
-            or_(
-                v.indexed_hash.is_(None),
-                v.indexed_hash != v.content_hash,
-                v.indexed_valid_from.is_(None),
-                v.indexed_valid_from != v.valid_from,
-                v.indexed_valid_to.is_(None),
-                v.indexed_valid_to != v.valid_to,
-            )
-        )
-        return self.s.scalars(q.order_by(v.version_key)).all()
-
-    def mark_indexed(self, row: LawVersionRow) -> None:
-        row.indexed_hash = row.content_hash
-        row.indexed_valid_from = row.valid_from
-        row.indexed_valid_to = row.valid_to
-        self.s.flush()
-
-    def reset_indexed(self) -> int:
-        """전체 재색인이 필요할 때 (스키마 · 임베딩 모델 변경 등)."""
-        rows = self.s.scalars(select(LawVersionRow)).all()
-        for r in rows:
-            r.indexed_hash = None
-        self.s.flush()
-        return len(rows)
 
 
 class SyncStateRepository:

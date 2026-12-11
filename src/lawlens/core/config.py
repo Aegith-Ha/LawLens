@@ -25,9 +25,7 @@ class Settings(BaseSettings):
     milvus_token: str = ""
     milvus_db_name: str = "default"
 
-    # 임베딩
-    embedding_model: str = "BAAI/bge-m3"
-    dense_dim: int = 1024
+    # 임베딩 모델 · 차원은 색인마다 core/indexes/<색인>.py 의 SPEC 에 있다
 
     # LLM
     llm_provider: str = "openai"

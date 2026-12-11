@@ -39,6 +39,7 @@ from eval.scoring.runner import summarize, to_markdown, write_report
 from lawlens.common.timeutil import today_kst
 from lawlens.core.config import get_settings
 from lawlens.core.database import get_sessionmaker
+from lawlens.core.indexes.search import SPEC as SEARCH_INDEX
 from lawlens.features.search.hybrid import HybridSearcher, SearchMode
 from lawlens.features.search.rerank import CrossEncoderReranker, CrossEncoderScorer, LLMReranker
 
@@ -60,7 +61,7 @@ def _embedding_cache(service: Any, path: Path | None, refresh: bool) -> Iterator
         yield None
         return
     inner = searcher.encoder
-    namespace = f"{get_settings().embedding_model}|max_length={getattr(inner, 'max_length', '')}"
+    namespace = f"{SEARCH_INDEX.embedding_model}|max_length={getattr(inner, 'max_length', '')}"
     cache = EmbeddingCache(inner, namespace, path, refresh=refresh)
     searcher.encoder = cache
     try:
@@ -246,7 +247,7 @@ def run(
     config: dict[str, Any] = {
         "datasets": {k: len(v) for k, v in loaded.items()},
         "modes": [m.value for m in mode_list],
-        "embedding_model": get_settings().embedding_model,
+        "embedding_model": SEARCH_INDEX.embedding_model,
         "sample": sample,
         "seed": seed,
         "as_of": base_date.isoformat(),

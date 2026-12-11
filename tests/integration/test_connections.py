@@ -8,14 +8,14 @@ import pytest
 from sqlalchemy import text
 
 from lawlens.core.database import get_engine
+from lawlens.core.indexes.search import SPEC
 from lawlens.core.milvus import get_milvus_client
-from lawlens.core.milvus_schema import LAW_COLLECTION
 
 pytestmark = pytest.mark.integration
 
 
 def test_milvus_has_law_collection() -> None:
-    assert get_milvus_client().has_collection(LAW_COLLECTION)
+    assert get_milvus_client().has_collection(SPEC.collection)
 
 
 def test_postgres_has_law_versions() -> None:

@@ -3,6 +3,7 @@
 from functools import lru_cache
 
 from lawlens.core.config import get_settings
+from lawlens.core.indexes.search import SPEC as SEARCH_INDEX
 from lawlens.features.search.hybrid import HybridSearcher
 from lawlens.features.search.service import SearchService
 
@@ -17,7 +18,9 @@ def get_search_service() -> SearchService:
     def make_searcher() -> HybridSearcher:
         from lawlens.core.encoder import BGEM3Encoder
 
-        return HybridSearcher(client, BGEM3Encoder(settings.embedding_model))
+        return HybridSearcher(
+            client, BGEM3Encoder(SEARCH_INDEX.embedding_model, max_length=SEARCH_INDEX.max_length)
+        )
 
     rewriter = reranker = None
     if settings.search_rewrite:

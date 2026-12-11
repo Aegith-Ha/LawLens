@@ -1,14 +1,14 @@
-"""Milvus Indexer 구현."""
+"""검색 색인(law_chunks) Indexer: 조문 청킹(chunker.py) → bge-m3 → Milvus."""
 
 from dataclasses import asdict
 from datetime import date
 
 from pymilvus import MilvusClient
 
-from lawlens.batch.pipeline.chunker import chunk_law_version
+from lawlens.batch.search_index.chunker import chunk_law_version
 from lawlens.common.timeutil import to_yyyymmdd
 from lawlens.core.encoder import Encoder
-from lawlens.core.milvus_schema import DENSE_FIELD, LAW_COLLECTION, SPARSE_FIELD
+from lawlens.core.indexes.search import DENSE_FIELD, SPARSE_FIELD, SPEC
 from lawlens.domain.statute import LawVersion
 
 # Milvus query 한 번에 돌려받을 수 있는 최대 행 수
@@ -19,12 +19,12 @@ def _key_filter(version_key: str) -> str:
     return f'version_key == "{version_key}"'
 
 
-class MilvusIndexer:
+class SearchIndexer:
     def __init__(
         self,
         client: MilvusClient,
         encoder: Encoder,
-        collection: str = LAW_COLLECTION,
+        collection: str = SPEC.collection,
         batch_size: int = 64,
     ) -> None:
         self.client = client

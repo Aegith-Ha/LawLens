@@ -1,6 +1,6 @@
 from datetime import date
 
-from lawlens.batch.pipeline.chunker import chunk_law_version
+from lawlens.batch.search_index.chunker import chunk_law_version
 from lawlens.common.timeutil import MAX_DATE
 from lawlens.domain.statute import Article, Law, LawVersion
 

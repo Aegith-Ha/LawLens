@@ -14,7 +14,7 @@ from typing import Any, Protocol
 from pymilvus import MilvusClient
 
 from lawlens.common.timeutil import MAX_DATE, parse_yyyymmdd, today_kst
-from lawlens.core.milvus_schema import LAW_COLLECTION, LAW_OUTPUT_FIELDS
+from lawlens.core.indexes.search import OUTPUT_FIELDS, SPEC
 from lawlens.features.search.hybrid import SearchHit, SearchMode, build_filter, quote
 from lawlens.features.search.query import parse_query
 from lawlens.features.search.rerank import Reranker
@@ -138,7 +138,7 @@ class SearchService:
         searcher: Searcher | None = None,
         *,
         searcher_factory: Callable[[], Searcher] | None = None,
-        collection: str = LAW_COLLECTION,
+        collection: str = SPEC.collection,
         rewriter: QueryRewriter | None = None,
         reranker: Reranker | None = None,
     ) -> None:
@@ -207,7 +207,7 @@ class SearchService:
                 f"{base} and law_name == {quote(ref.law_name)}"
                 f" and article_no == {quote(ref.article_no)}"
             )
-            rows = self.client.query(self.collection, filter=expr, output_fields=LAW_OUTPUT_FIELDS)
+            rows = self.client.query(self.collection, filter=expr, output_fields=OUTPUT_FIELDS)
             if not rows:
                 missing.append(
                     f"{ref.law_name} 제{ref.article}조" + (f"의{ref.branch}" if ref.branch else "")

@@ -72,14 +72,21 @@ cron 예시 (매일 새벽 3시):
 0 3 * * * cd /home/<사용자>/lawlens && ~/.local/bin/uv run python -m scripts.sync law daily >> logs/sync_law.log 2>&1
 ```
 
-### law reindex — Milvus 재색인
+## sync index — Milvus 색인 반영 (색인마다)
 
-API를 호출하지 않고 PostgreSQL과 Milvus의 차이만 맞춥니다. `--no-index`로 적재했거나 Milvus 반영이 실패했을 때 씁니다.
+API를 호출하지 않고 PostgreSQL과 각 색인의 차이만 맞춥니다. `law full · daily`가 끝나면 자동으로 실행되고, `--no-index`로 적재했거나 반영이 실패했을 때 직접 씁니다. 색인마다 반영 상태를 따로 저장하므로(`index_state`), 한 색인을 다시 만들어도 다른 색인에는 영향이 없습니다.
 
 ```bash
-uv run python -m scripts.sync law reindex         # 차이만
-uv run python -m scripts.sync law reindex --all   # 전체 재색인 (스키마·임베딩 모델 변경 시)
+uv run python -m scripts.sync index                    # 모든 색인, 차이만
+uv run python -m scripts.sync index search             # 검색 색인(law_chunks)만
+uv run python -m scripts.sync index search --rebuild   # 검색 색인만 전체 재색인 (청킹 · 임베딩 모델 변경 시)
 ```
+
+예전 명령 `law reindex`(= `index`), `law reindex --all`(= `index --rebuild`, 모든 색인)도 그대로 됩니다.
+
+재색인은 `data/raw/eflaw/`의 원본을 다시 파싱합니다. 원본이 없는 버전(예: 백업 복원으로 적재한 버전)은 재색인할 수 없으니, 원본이 있는 곳에서 실행합니다.
+
+새 색인 추가: `core/indexes/<색인>.py`(컬렉션 · 필드 · 모델), `batch/<색인>_index/`(청킹 · Indexer · `job.py`의 `build_indexer` · `run`)를 만들고 `scripts/sync.py`의 `INDEXES`에 등록합니다.
 
 ## sync prec — 판례 동기화 (구현 예정)
 
@@ -113,7 +120,7 @@ uv run python -m scripts.ingest --target prec --query 손해배상 --max-pages 1
 
 ```bash
 uv run python -m scripts.init_milvus
-uv run python -m scripts.init_milvus --drop   # 기존 collection 삭제 후 재생성 → 이후 sync law reindex --all
+uv run python -m scripts.init_milvus --drop   # 기존 collection 삭제 후 재생성 → 이후 sync index search --rebuild
 ```
 
 ---

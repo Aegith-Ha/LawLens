@@ -48,7 +48,9 @@ class LawVersionRow(Base):
     content_hash: Mapped[str] = mapped_column(String(64))  # raw 응답 해시
     fetched_at: Mapped[datetime]
 
-    # Milvus 에 반영된 상태. content_hash · valid_* 와 다르면 재색인 대상
+    # 이전 방식의 색인 상태 (색인이 하나뿐일 때). 지금은 index_state 테이블을 쓴다.
+    # 검색 색인(search)을 처음 돌릴 때 이 값을 index_state 로 옮기고(IndexStateRepository.
+    # migrate_legacy), 그 뒤로는 읽지도 쓰지도 않는다. 컬럼 삭제는 마이그레이션 도구를 들일 때 한다.
     indexed_hash: Mapped[str | None] = mapped_column(String(64))
     indexed_valid_from: Mapped[date | None]
     indexed_valid_to: Mapped[date | None]
@@ -68,6 +70,24 @@ class ArticleRow(Base):
     path: Mapped[str | None] = mapped_column(Text)  # "제5편 채권 > 제5장 불법행위"
     text: Mapped[str] = mapped_column(Text)
     is_deleted: Mapped[bool] = mapped_column(default=False)
+
+
+class IndexStateRow(Base):
+    """Milvus 색인마다 어떤 버전을 어떤 내용 · 유효기간으로 반영했는지.
+
+    색인 이름(core/indexes/<색인>.py 의 SPEC.name)별로 따로 기록해서, 한 색인을 다시 만들어도
+    다른 색인의 상태는 그대로다. law_version 과 외래 키로 묶지 않는다: 버전이 지워져도 여기 남은
+    행으로 "색인에서 지울 버전"을 찾는다.
+    """
+
+    __tablename__ = "index_state"
+
+    index_name: Mapped[str] = mapped_column(String(50), primary_key=True)
+    version_key: Mapped[str] = mapped_column(String(48), primary_key=True)
+    content_hash: Mapped[str] = mapped_column(String(64))
+    valid_from: Mapped[date | None]
+    valid_to: Mapped[date | None]
+    indexed_at: Mapped[datetime]
 
 
 class SyncStateRow(Base):
