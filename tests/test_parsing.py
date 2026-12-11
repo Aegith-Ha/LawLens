@@ -1,5 +1,5 @@
-from lawlens.parsing.references import extract_article_refs
-from lawlens.parsing.text import clean_article_text
+from lawlens.common.text import clean_article_text
+from lawlens.domain.references import extract_article_refs
 
 
 def test_clean_article_text_removes_amendment_tags() -> None:

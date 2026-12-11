@@ -3,7 +3,7 @@
 import re
 from dataclasses import dataclass, field
 
-from lawlens.parsing.references import ArticleRef, extract_article_refs
+from lawlens.domain.references import ArticleRef, extract_article_refs
 
 # 사건번호: 2019다12345, 2020도1234, 2018헌바123, 2021두56789 ...
 _CASE_NO = re.compile(r"\b(?:19|20)\d{2}\s?[가-힣]{1,3}\s?\d{1,6}\b")

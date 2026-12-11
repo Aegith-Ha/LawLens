@@ -24,7 +24,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import IO
 
-from lawlens.generation.llm import LLM, LLMError
+from lawlens.core.llm import LLM, LLMError
 
 DEFAULT_PATH = Path("eval/llm_responses.jsonl")
 USER_PREVIEW = 300  # 저장할 입력 앞부분 글자 수

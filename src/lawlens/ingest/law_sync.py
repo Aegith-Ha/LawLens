@@ -25,14 +25,14 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
+from lawlens.common.timeutil import date_range, parse_yyyymmdd, today_kst
+from lawlens.core.lawgo.client import LawGoClient
+from lawlens.core.lawgo.targets import SPECS, Target
 from lawlens.domain.statute import make_version_key
 from lawlens.indexing.indexer import Indexer
 from lawlens.ingest.raw_store import RawStore
 from lawlens.parsing.statute import parse_law
-from lawlens.sources.lawgo.client import LawGoClient
-from lawlens.sources.lawgo.targets import SPECS, Target
 from lawlens.storage.repositories import LawRepository, SyncStateRepository
-from lawlens.timeutil import date_range, parse_yyyymmdd, today_kst
 
 log = logging.getLogger(__name__)
 

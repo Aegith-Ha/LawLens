@@ -7,11 +7,11 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from lawlens.api.deps import get_search_service, get_session
+from lawlens.common.timeutil import MAX_DATE, today_kst
+from lawlens.core.db_schema import ArticleRow, LawRow, LawVersionRow
 from lawlens.retrieval.hybrid import LAW_KINDS, SearchMode
 from lawlens.retrieval.query import parse_query
 from lawlens.retrieval.service import SearchService
-from lawlens.storage.schema import ArticleRow, LawRow, LawVersionRow
-from lawlens.timeutil import MAX_DATE, today_kst
 
 router = APIRouter(tags=["search"])
 

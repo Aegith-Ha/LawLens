@@ -19,7 +19,7 @@ import time
 from array import array
 from pathlib import Path
 
-from lawlens.indexing.encoder import Encoded, Encoder
+from lawlens.core.encoder import Encoded, Encoder
 
 DEFAULT_PATH = Path("eval/cache/embeddings.sqlite")
 

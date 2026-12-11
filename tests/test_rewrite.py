@@ -6,7 +6,7 @@ from typing import Any
 import pytest
 
 from eval.scoring.llm_cache import CachedLLM
-from lawlens.indexing.encoder import Encoded
+from lawlens.core.encoder import Encoded
 from lawlens.retrieval.hybrid import HybridSearcher, SearchHit, SearchMode
 from lawlens.retrieval.rewrite import QueryRewriter, parse_lines
 from lawlens.retrieval.service import SearchService

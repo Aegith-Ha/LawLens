@@ -4,9 +4,9 @@ import logging
 from dataclasses import dataclass
 from typing import Any
 
+from lawlens.core.lawgo.client import LawGoClient
+from lawlens.core.lawgo.targets import SPECS, Target
 from lawlens.ingest.raw_store import RawStore
-from lawlens.sources.lawgo.client import LawGoClient
-from lawlens.sources.lawgo.targets import SPECS, Target
 
 log = logging.getLogger(__name__)
 

@@ -3,8 +3,8 @@
 from dataclasses import dataclass
 from datetime import date
 
+from lawlens.common.timeutil import to_yyyymmdd
 from lawlens.domain.statute import Article, LawVersion, make_article_id
-from lawlens.timeutil import to_yyyymmdd
 
 MAX_CHARS = 2000
 

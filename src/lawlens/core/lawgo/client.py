@@ -11,8 +11,8 @@ from typing import Any, Self
 import httpx
 from tenacity import retry, retry_if_exception, stop_after_attempt, wait_exponential
 
-from lawlens.config import Settings, get_settings
-from lawlens.sources.lawgo.targets import SPECS, Target
+from lawlens.core.config import Settings, get_settings
+from lawlens.core.lawgo.targets import SPECS, Target
 
 
 class LawApiError(RuntimeError):

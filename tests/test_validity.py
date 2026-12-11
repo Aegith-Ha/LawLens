@@ -1,7 +1,7 @@
 from datetime import date
 
+from lawlens.common.timeutil import MAX_DATE
 from lawlens.storage.repositories import VersionOrder, compute_validity
-from lawlens.timeutil import MAX_DATE
 
 
 def v(key: str, eff: date, rev: str = "일부개정", prom: date | None = None) -> VersionOrder:

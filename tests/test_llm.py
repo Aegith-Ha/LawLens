@@ -3,7 +3,7 @@ from typing import Any
 
 import pytest
 
-from lawlens.generation.llm import AnthropicLLM, LLMError, OpenAILLM
+from lawlens.core.llm import AnthropicLLM, LLMError, OpenAILLM
 
 
 class FakeResponses:

@@ -7,14 +7,14 @@ from datetime import date
 from sqlalchemy import delete, or_, select
 from sqlalchemy.orm import Session
 
-from lawlens.domain.statute import LawVersion, is_repeal, make_article_id
-from lawlens.storage.schema import (
+from lawlens.common.timeutil import MAX_DATE, now_kst
+from lawlens.core.db_schema import (
     ArticleRow,
     LawRow,
     LawVersionRow,
     SyncStateRow,
 )
-from lawlens.timeutil import MAX_DATE, now_kst
+from lawlens.domain.statute import LawVersion, is_repeal, make_article_id
 
 
 @dataclass(frozen=True)

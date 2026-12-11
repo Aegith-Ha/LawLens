@@ -148,7 +148,7 @@ def test_runner_summarizes_by_type_and_mode() -> None:
 
 def test_embedding_cache_reuses_across_runs(tmp_path: Path) -> None:
     from eval.scoring.embed_cache import EmbeddingCache
-    from lawlens.indexing.encoder import Encoded
+    from lawlens.core.encoder import Encoded
 
     calls: list[list[str]] = []
 

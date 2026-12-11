@@ -5,8 +5,8 @@ from functools import lru_cache
 from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
-from lawlens.config import get_settings
-from lawlens.storage.schema import Base
+from lawlens.core.config import get_settings
+from lawlens.core.db_schema import Base
 
 
 @lru_cache

@@ -17,7 +17,7 @@ import logging
 import re
 from typing import Any, Protocol, TypeVar
 
-from lawlens.generation.llm import LLM
+from lawlens.core.llm import LLM
 
 log = logging.getLogger(__name__)
 

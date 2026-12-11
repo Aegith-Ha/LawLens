@@ -13,7 +13,7 @@ LLM 호출이 실패하면 원문만으로 검색한다. 검색 자체는 막지
 import logging
 import re
 
-from lawlens.generation.llm import LLM
+from lawlens.core.llm import LLM
 
 log = logging.getLogger(__name__)
 

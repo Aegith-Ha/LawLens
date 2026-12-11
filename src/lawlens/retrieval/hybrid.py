@@ -14,14 +14,14 @@ from typing import Any
 
 from pymilvus import MilvusClient
 
-from lawlens.indexing.encoder import Encoder
-from lawlens.indexing.milvus_schema import (
+from lawlens.common.timeutil import to_yyyymmdd, today_kst
+from lawlens.core.encoder import Encoder
+from lawlens.core.milvus_schema import (
     DENSE_FIELD,
     LAW_COLLECTION,
     LAW_OUTPUT_FIELDS,
     SPARSE_FIELD,
 )
-from lawlens.timeutil import to_yyyymmdd, today_kst
 
 
 class SearchMode(StrEnum):

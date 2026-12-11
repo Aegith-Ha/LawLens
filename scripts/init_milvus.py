@@ -5,9 +5,9 @@
 
 import typer
 
-from lawlens.config import get_settings
-from lawlens.indexing.milvus_schema import LAW_COLLECTION, ensure_law_collection
-from lawlens.indexing.milvus_store import get_milvus_client
+from lawlens.core.config import get_settings
+from lawlens.core.milvus import get_milvus_client
+from lawlens.core.milvus_schema import LAW_COLLECTION, ensure_law_collection
 
 app = typer.Typer(add_completion=False)
 

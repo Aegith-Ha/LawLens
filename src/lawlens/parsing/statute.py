@@ -19,9 +19,9 @@ import re
 from datetime import date
 from typing import Any
 
+from lawlens.common.text import clean_article_text
+from lawlens.common.timeutil import parse_yyyymmdd
 from lawlens.domain.statute import SINGLE_ARTICLE_NO, Article, Law, LawVersion
-from lawlens.parsing.text import clean_article_text
-from lawlens.timeutil import parse_yyyymmdd
 
 log = logging.getLogger(__name__)
 

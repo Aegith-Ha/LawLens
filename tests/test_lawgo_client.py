@@ -1,9 +1,9 @@
 import httpx
 import pytest
 
-from lawlens.config import Settings
-from lawlens.sources.lawgo.client import LawApiError, LawGoClient, extract_items
-from lawlens.sources.lawgo.targets import Target
+from lawlens.core.config import Settings
+from lawlens.core.lawgo.client import LawApiError, LawGoClient, extract_items
+from lawlens.core.lawgo.targets import Target
 
 
 def _settings() -> Settings:

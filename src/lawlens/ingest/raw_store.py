@@ -8,7 +8,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
-from lawlens.sources.lawgo.targets import Target
+from lawlens.core.lawgo.targets import Target
 
 
 class RawStore:

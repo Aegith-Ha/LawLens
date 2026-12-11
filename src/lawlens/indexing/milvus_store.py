@@ -1,24 +1,18 @@
-"""Milvus 연결 및 Indexer 구현."""
+"""Milvus Indexer 구현."""
 
 from dataclasses import asdict
 from datetime import date
 
 from pymilvus import MilvusClient
 
-from lawlens.config import Settings, get_settings
+from lawlens.common.timeutil import to_yyyymmdd
+from lawlens.core.encoder import Encoder
+from lawlens.core.milvus_schema import DENSE_FIELD, LAW_COLLECTION, SPARSE_FIELD
 from lawlens.domain.statute import LawVersion
 from lawlens.indexing.chunker import chunk_law_version
-from lawlens.indexing.encoder import Encoder
-from lawlens.indexing.milvus_schema import DENSE_FIELD, LAW_COLLECTION, SPARSE_FIELD
-from lawlens.timeutil import to_yyyymmdd
 
 # Milvus query 한 번에 돌려받을 수 있는 최대 행 수
 _QUERY_LIMIT = 16384
-
-
-def get_milvus_client(settings: Settings | None = None) -> MilvusClient:
-    s = settings or get_settings()
-    return MilvusClient(uri=s.milvus_uri, token=s.milvus_token, db_name=s.milvus_db_name)
 
 
 def _key_filter(version_key: str) -> str:

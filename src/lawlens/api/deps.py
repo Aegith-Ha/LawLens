@@ -5,32 +5,32 @@ from functools import lru_cache
 
 from sqlalchemy.orm import Session
 
-from lawlens.config import get_settings
+from lawlens.core.config import get_settings
+from lawlens.core.database import get_sessionmaker
 from lawlens.retrieval.hybrid import HybridSearcher
 from lawlens.retrieval.service import SearchService
-from lawlens.storage.db import get_sessionmaker
 
 
 @lru_cache
 def get_search_service() -> SearchService:
-    from lawlens.indexing.milvus_store import get_milvus_client
+    from lawlens.core.milvus import get_milvus_client
 
     settings = get_settings()
     client = get_milvus_client(settings)
 
     def make_searcher() -> HybridSearcher:
-        from lawlens.indexing.encoder import BGEM3Encoder
+        from lawlens.core.encoder import BGEM3Encoder
 
         return HybridSearcher(client, BGEM3Encoder(settings.embedding_model))
 
     rewriter = reranker = None
     if settings.search_rewrite:
-        from lawlens.generation.llm import get_llm
+        from lawlens.core.llm import get_llm
         from lawlens.retrieval.rewrite import QueryRewriter
 
         rewriter = QueryRewriter(get_llm())
     if settings.search_rerank:
-        from lawlens.generation.llm import get_llm
+        from lawlens.core.llm import get_llm
         from lawlens.retrieval.rerank import LLMReranker
 
         reranker = LLMReranker(get_llm())

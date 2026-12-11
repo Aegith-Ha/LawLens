@@ -15,7 +15,7 @@ from datetime import date, datetime
 from sqlalchemy import ForeignKey, Index, String, Text, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
-from lawlens.timeutil import MAX_DATE
+from lawlens.common.timeutil import MAX_DATE
 
 
 class Base(DeclarativeBase):

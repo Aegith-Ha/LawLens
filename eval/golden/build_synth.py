@@ -19,7 +19,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from eval.dataset import EvalItem, Gold
-from lawlens.timeutil import today_kst
+from lawlens.common.timeutil import today_kst
 
 MODEL = "claude-opus-5-5"
 

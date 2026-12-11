@@ -36,11 +36,11 @@ from eval.scoring.embed_cache import EmbeddingCache
 from eval.scoring.llm_cache import DEFAULT_PATH as LLM_CACHE
 from eval.scoring.runner import run as run_eval
 from eval.scoring.runner import summarize, to_markdown, write_report
-from lawlens.config import get_settings
+from lawlens.common.timeutil import today_kst
+from lawlens.core.config import get_settings
+from lawlens.core.database import get_sessionmaker
 from lawlens.retrieval.hybrid import HybridSearcher, SearchMode
 from lawlens.retrieval.rerank import CrossEncoderReranker, CrossEncoderScorer, LLMReranker
-from lawlens.storage.db import get_sessionmaker
-from lawlens.timeutil import today_kst
 
 app = typer.Typer(add_completion=False, no_args_is_help=True)
 DATASETS = Path("eval/datasets")
@@ -178,7 +178,7 @@ def run(
     cached_llm = rerank_llm = None
     if rewrite:
         from eval.scoring.llm_cache import CachedLLM
-        from lawlens.generation.llm import get_llm
+        from lawlens.core.llm import get_llm
         from lawlens.retrieval.rewrite import QueryRewriter
 
         rw_offline = llm_offline or rewrite_offline
@@ -203,7 +203,7 @@ def run(
                 raise typer.Exit(1)
     if rerank:
         from eval.scoring.llm_cache import CachedLLM
-        from lawlens.generation.llm import LLM, OpenAILLM, get_llm, make_llm
+        from lawlens.core.llm import LLM, OpenAILLM, get_llm, make_llm
 
         base = get_llm()
         inner: LLM

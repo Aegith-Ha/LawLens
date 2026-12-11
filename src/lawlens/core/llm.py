@@ -1,6 +1,6 @@
 """LLM 클라이언트 추상화. 제공사를 바꿔도 generation/agent 코드는 그대로 둔다.
 
-    from lawlens.generation.llm import get_llm
+    from lawlens.core.llm import get_llm
     text = get_llm().complete(system="...", user="...")
 
 제공사와 모델은 .env 의 LLM_PROVIDER · LLM_MODEL 로 고른다. 현재 구현: openai, anthropic.
@@ -9,7 +9,7 @@
 from functools import lru_cache
 from typing import Any, Protocol
 
-from lawlens.config import get_settings
+from lawlens.core.config import get_settings
 
 
 class LLM(Protocol):

@@ -7,7 +7,7 @@ from datetime import date
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from lawlens.timeutil import today_kst
+from lawlens.common.timeutil import today_kst
 
 _SPACES = re.compile(r"\s+")
 
