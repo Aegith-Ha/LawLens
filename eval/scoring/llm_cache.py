@@ -7,6 +7,9 @@
 - 한 줄 = 호출 하나. 새 호출은 파일 끝에 덧붙인다. 같은 키가 여러 번 있으면 마지막 줄을 쓴다.
 - 키: 모델명 · reasoning effort · max_tokens · 시스템 프롬프트 · 입력. 프롬프트를 고치면 키가 바뀌어
   자동으로 새로 호출한다 (예전 줄은 파일에 남지만 쓰이지 않는다).
+- 입력(user)은 앞부분 USER_PREVIEW 자만 사람이 알아보기용으로 남긴다 (찾을 때는 키만 쓴다).
+  재정렬 입력은 조문 20~40개를 담아 통째로 저장하면 파일이 커진다. 전체 길이(user_chars)와
+  해시(user_sha)를 함께 남긴다. 같은 입력은 같은 검색(기준 날짜 고정)을 다시 돌리면 다시 만들어진다.
 - 처음 호출에 걸린 시간(call_ms)도 저장한다. 저장된 응답을 쓴 검색은 took_ms 에 LLM 시간이 빠지므로
   평가 쪽에서 saved_ms 를 더해 실제 서비스 지연시간과 같은 기준으로 맞춘다.
 - 모델 이름이 같은데 제공사가 내부 버전을 바꾼 경우는 알 수 없으니 `--refresh-llm-cache` 로 다시 호출한다.
@@ -24,6 +27,14 @@ from typing import IO
 from lawlens.generation.llm import LLM, LLMError
 
 DEFAULT_PATH = Path("eval/llm_responses.jsonl")
+USER_PREVIEW = 300  # 저장할 입력 앞부분 글자 수
+
+
+def preview(user: str) -> dict[str, object]:
+    """저장용 입력: 앞부분 · 전체 길이 · 해시."""
+    short = user if len(user) <= USER_PREVIEW else user[:USER_PREVIEW] + " …(생략)"
+    sha = hashlib.sha256(user.encode()).hexdigest()[:12]
+    return {"user": short, "user_chars": len(user), "user_sha": sha}
 
 
 def make_key(model: str, effort: str | None, max_tokens: int, system: str, user: str) -> str:
@@ -92,7 +103,7 @@ class CachedLLM:
             "reasoning_effort": reasoning_effort,
             "max_tokens": max_tokens,
             "system_sha": hashlib.sha256(system.encode()).hexdigest()[:12],
-            "user": user,
+            **preview(user),
             "response": text,
             "call_ms": ms,
             "created_at": datetime.now().isoformat(timespec="seconds"),

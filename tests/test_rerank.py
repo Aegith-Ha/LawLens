@@ -1,3 +1,4 @@
+import json
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -185,3 +186,18 @@ def test_cached_llm_offline_never_calls_and_has_checks_store(tmp_path: Path) -> 
     with pytest.raises(LLMError):
         off.complete("sys", "다른 질문", max_tokens=10, reasoning_effort="low")
     assert inner.calls == []
+
+
+def test_cached_llm_stores_only_prompt_preview(tmp_path: Path) -> None:
+    from eval.scoring.llm_cache import USER_PREVIEW
+
+    path = tmp_path / "llm.jsonl"
+    long_user = "질문: q\n" + "가" * (USER_PREVIEW * 3)
+    c = CachedLLM(FakeLLM("3,1,2"), path)
+    c.complete("sys", long_user, max_tokens=10)
+    c.close()
+    row = json.loads(path.read_text("utf-8"))
+    assert row["user"].startswith("질문: q") and row["user"].endswith("…(생략)")
+    assert len(row["user"]) < USER_PREVIEW + 10 and row["user_chars"] == len(long_user)
+    again = CachedLLM(FakeLLM("다른 응답"), path, offline=True)  # 키로만 찾으므로 그대로 쓴다
+    assert again.complete("sys", long_user, max_tokens=10) == "3,1,2"
