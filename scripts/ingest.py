@@ -16,6 +16,7 @@ from lawlens.batch.pipeline.raw_store import RawStore
 from lawlens.core.config import get_settings
 from lawlens.core.lawgo.client import LawGoClient
 from lawlens.core.lawgo.targets import Target
+from lawlens.core.logging_setup import setup_logging
 
 app = typer.Typer(add_completion=False)
 
@@ -33,7 +34,8 @@ def main(
     max_pages: int | None = typer.Option(None, help="최대 페이지 수 (테스트용)"),
     overwrite: bool = typer.Option(False, help="이미 받은 문서도 다시 받기"),
 ) -> None:
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    # 콘솔 + logs/batch/ingest-YYYY-MM-DD.log (JSON 한 줄)
+    setup_logging("batch", name="ingest")
     # httpx 는 요청 URL 전체(OC 키 포함)를 INFO 로 남기므로 끈다
     logging.getLogger("httpx").setLevel(logging.WARNING)
 

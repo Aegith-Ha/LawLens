@@ -40,6 +40,10 @@ class Settings(BaseSettings):
     search_rerank: bool = False
     openai_api_key: SecretStr | None = None
 
+    # 로그 (core/logging_setup.py). logs/api/app · access-YYYY-MM-DD.log, logs/batch/<배치>-YYYY-MM-DD.log
+    log_dir: Path = Path("logs")
+    log_level: str = "INFO"
+
     @property
     def raw_dir(self) -> Path:
         return self.data_dir / "raw"

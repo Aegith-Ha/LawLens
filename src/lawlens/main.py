@@ -14,9 +14,12 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from lawlens import __version__
+from lawlens.api.errors import register_exception_handlers
 from lawlens.api.health import model_state
 from lawlens.api.health import router as health_router
+from lawlens.api.middleware import register_middleware
 from lawlens.api.web import router as web_router
+from lawlens.core.logging_setup import setup_logging
 from lawlens.features import ROUTERS
 from lawlens.features.search.deps import get_search_service
 
@@ -35,12 +38,15 @@ def _warm_up() -> None:
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    setup_logging("api")  # 서버 시작 시 한 번
     threading.Thread(target=_warm_up, name="warm-up", daemon=True).start()
     yield
 
 
 def create_app() -> FastAPI:
     app = FastAPI(title="LawLens", version=__version__, lifespan=lifespan)
+    register_exception_handlers(app)
+    register_middleware(app)
     app.include_router(web_router)
     app.include_router(health_router)
     for router in ROUTERS:

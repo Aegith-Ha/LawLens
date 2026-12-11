@@ -28,6 +28,7 @@ from lawlens.common.timeutil import parse_yyyymmdd
 from lawlens.core.config import get_settings
 from lawlens.core.database import get_sessionmaker, init_db
 from lawlens.core.lawgo.client import LawGoClient
+from lawlens.core.logging_setup import setup_logging
 
 app = typer.Typer(add_completion=False, no_args_is_help=True)
 law_app = typer.Typer(no_args_is_help=True, help="법령 (eflaw)")
@@ -37,7 +38,8 @@ app.add_typer(prec_app, name="prec")
 
 
 def _setup_logging() -> None:
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    # 콘솔 + logs/batch/law_sync-YYYY-MM-DD.log (JSON 한 줄)
+    setup_logging("batch", name="law_sync")
     # httpx 는 요청 URL 전체(OC 키 포함)를 INFO 로 남기므로 끈다
     logging.getLogger("httpx").setLevel(logging.WARNING)
 
