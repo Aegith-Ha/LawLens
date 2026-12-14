@@ -34,8 +34,12 @@ class Settings(BaseSettings):
     anthropic_api_key: SecretStr | None = None
     # 검색할 때 질의를 법률 용어로 바꿔 쓴 검색어도 함께 쓴다 (검색마다 LLM 1회 호출)
     search_rewrite: bool = False
-    # 검색 상위 20개를 LLM 으로 다시 줄 세운다 (검색마다 LLM 1회 추가 호출)
+    # 검색 상위 search_rerank_top 개를 LLM 으로 다시 줄 세운다 (검색마다 LLM 1회 추가 호출)
     search_rerank: bool = False
+    # 재정렬 모델. 비우면 LLM_MODEL. claude-code:sonnet = Claude Code CLI (구독, API 키 안 씀),
+    # claude-sonnet-5-5 = Anthropic API (유료)
+    search_rerank_model: str | None = None
+    search_rerank_top: int = 20
     openai_api_key: SecretStr | None = None
 
     # 로그 (core/logging_setup.py). logs/api/app · access-YYYY-MM-DD.log, logs/batch/<배치>-YYYY-MM-DD.log

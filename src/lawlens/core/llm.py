@@ -96,11 +96,18 @@ class OpenAILLM:
         return text
 
 
+# thinking={"type": "disabled"} 를 400 으로 거절하는 모델. 생각하기를 끄는 대신 effort 만 낮춘다.
+_NO_DISABLED_THINKING = ("claude-sonnet-5-5", "claude-opus-5-5", "claude-fable-5")
+
+# Claude Code CLI 호출 제한 시간(초). 평가에서 재정렬 한 번은 중앙값 약 5초였다.
+_CLAUDE_CODE_TIMEOUT = 60
+
+
 class AnthropicLLM:
     """Anthropic Messages API 구현체 (예: claude-haiku-5-5).
 
     reasoning_effort 는 OpenAI 와 같은 이름을 받는다. "none" 이면 생각하기(thinking)를 끄고
-    effort 를 low 로 둔다. low · medium · high 는 output_config.effort 로 그대로 넘긴다.
+    effort 를 low 로 둔다 (끌 수 없는 모델은 effort 만 low). low · medium · high 는 output_config.effort 로 그대로 넘긴다.
     안전 분류기 거절(stop_reason=refusal)과 max_tokens 잘림은 LLMError 로 알린다.
     """
 
@@ -139,7 +146,8 @@ class AnthropicLLM:
         }
         effort = reasoning_effort or self.reasoning_effort
         if effort == "none":
-            kwargs["thinking"] = {"type": "disabled"}
+            if not self.model.startswith(_NO_DISABLED_THINKING):
+                kwargs["thinking"] = {"type": "disabled"}
             kwargs["output_config"] = {"effort": "low"}
         elif effort:
             kwargs["output_config"] = {"effort": effort}
@@ -162,7 +170,14 @@ class AnthropicLLM:
 
 
 def make_llm(model: str, reasoning_effort: str | None = None) -> LLM:
-    """모델 이름으로 제공사를 정해 만든다 (claude-* 는 anthropic, 나머지는 openai)."""
+    """모델 이름으로 제공사를 정해 만든다.
+
+    claude-code:<모델> 은 Claude Code CLI (구독, API 키 안 씀), claude-* 는 anthropic, 나머지는 openai.
+    """
+    if model.startswith("claude-code:"):
+        from lawlens.core.claude_code import ClaudeCodeLLM
+
+        return ClaudeCodeLLM(model.split(":", 1)[1], timeout=_CLAUDE_CODE_TIMEOUT)
     s = get_settings()
     if model.startswith("claude"):
         key = s.anthropic_api_key.get_secret_value() if s.anthropic_api_key else None

@@ -3,7 +3,8 @@ from typing import Any
 
 import pytest
 
-from lawlens.core.llm import AnthropicLLM, LLMError, OpenAILLM
+from lawlens.core.claude_code import ClaudeCodeLLM
+from lawlens.core.llm import AnthropicLLM, LLMError, OpenAILLM, make_llm
 
 
 class FakeResponses:
@@ -98,3 +99,16 @@ def test_anthropic_refusal_and_truncation_raise(stop: str) -> None:
     llm, _ = _claude(stop=stop)
     with pytest.raises(LLMError):
         llm.complete("sys", "질문")
+
+
+def test_sonnet_5_5_none_effort_does_not_send_disabled_thinking() -> None:
+    # Sonnet 5.5 는 thinking disabled 를 400 으로 거절한다
+    _, fake = _claude()
+    llm = AnthropicLLM("claude-sonnet-5-5", client=SimpleNamespace(messages=fake))
+    llm.complete("sys", "질문", reasoning_effort="none")
+    assert "thinking" not in fake.kwargs and fake.kwargs["output_config"] == {"effort": "low"}
+
+
+def test_make_llm_claude_code_prefix_uses_cli() -> None:
+    llm = make_llm("claude-code:sonnet")
+    assert isinstance(llm, ClaudeCodeLLM) and llm.model == "claude-code:sonnet"

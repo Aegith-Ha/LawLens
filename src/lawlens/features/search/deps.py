@@ -29,10 +29,13 @@ def get_search_service() -> SearchService:
 
         rewriter = QueryRewriter(get_llm())
     if settings.search_rerank:
-        from lawlens.core.llm import get_llm
+        from lawlens.core.llm import get_llm, make_llm
         from lawlens.features.search.rerank import LLMReranker
 
-        reranker = LLMReranker(get_llm())
+        model = settings.search_rerank_model
+        reranker = LLMReranker(
+            make_llm(model) if model else get_llm(), top=settings.search_rerank_top
+        )
     return SearchService(
         client, searcher_factory=make_searcher, rewriter=rewriter, reranker=reranker
     )

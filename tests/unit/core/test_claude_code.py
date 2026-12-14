@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from eval.golden import claude_code as C
+from lawlens.core import claude_code as C
 
 
 class FakeRun:
