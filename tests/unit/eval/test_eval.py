@@ -1,13 +1,12 @@
 """평가 도구 테스트 (DB · Milvus · Claude 없이)."""
 
 import json
-from datetime import date
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from eval.dataset import EvalItem, Gold, load_jsonl, pin_as_of, resolve_law_ids, save_jsonl
+from eval.dataset import EvalItem, Gold, load_jsonl, resolve_law_ids, save_jsonl
 from eval.golden.build_expc import build as build_expc
 from eval.golden.build_expc import extract_refs, mask
 from eval.golden.build_synth import Sample, _leaks
@@ -100,11 +99,11 @@ def test_synth_leak_filter() -> None:
 
 
 def test_dataset_roundtrip_and_resolve(tmp_path: Path) -> None:
-    it = EvalItem("q1", "질문", [Gold("750", law_name="민 법", grade=2)], as_of=date(2026, 1, 1))
+    it = EvalItem("q1", "질문", [Gold("750", law_name="민 법", grade=2)])
     p = tmp_path / "d.jsonl"
     assert save_jsonl([it], p) == 1
     [back] = load_jsonl(p)
-    assert back.as_of == date(2026, 1, 1) and back.gold[0].law_id is None
+    assert back.gold[0].law_id is None
     assert resolve_law_ids([back], _catalog().law_id) == []  # 공백 무시하고 "민법" 으로 찾음
     assert back.gains() == {"L2:750": 2}
 
@@ -114,7 +113,6 @@ class FakeService:
         self,
         query: str,
         limit: int = 10,
-        as_of: Any = None,
         kinds: Any = None,
         mode: SearchMode = SearchMode.HYBRID,
     ) -> SearchResponse:
@@ -128,7 +126,7 @@ class FakeService:
             if mode is SearchMode.DENSE
             else [art("L1", "3의2")]
         )
-        return SearchResponse(query, date(2026, 1, 1), mode, results=order, took_ms=12)
+        return SearchResponse(query, mode, results=order, took_ms=12)
 
 
 def test_runner_summarizes_by_type_and_mode() -> None:
@@ -210,10 +208,10 @@ def test_synth_build_keep_and_types() -> None:
     assert "L0" not in {it.gold[0].law_id for it in items}
 
 
-def test_pin_as_of_fills_only_missing_dates() -> None:
-    items = [
-        EvalItem("a", "질문", [Gold("1", law_name="민법")]),
-        EvalItem("b", "질문", [Gold("1", law_name="민법")], as_of=date(2020, 1, 1)),
-    ]
-    assert pin_as_of(items, date(2026, 12, 7)) == 1
-    assert [it.as_of for it in items] == [date(2026, 12, 7), date(2020, 1, 1)]
+def test_load_ignores_legacy_as_of(tmp_path: Path) -> None:
+    """예전 평가셋의 as_of(기준일) 키는 무시한다. 검색은 항상 현행."""
+    p = tmp_path / "d.jsonl"
+    line = '{"id": "a", "query": "질문", "as_of": "2020-01-01", "gold": [{"article_no": "1"}]}'
+    p.write_text(line + "\n", encoding="utf-8")
+    [it] = load_jsonl(p)
+    assert it.id == "a" and not hasattr(it, "as_of")

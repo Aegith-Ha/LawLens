@@ -4,7 +4,7 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from datetime import date
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, exists, select
 from sqlalchemy.orm import Session
 
 from lawlens.common.timeutil import MAX_DATE, now_kst
@@ -12,9 +12,13 @@ from lawlens.core.db_schema import (
     ArticleRow,
     LawRow,
     LawVersionRow,
+    RawDocumentRow,
     SyncStateRow,
 )
+from lawlens.core.lawgo.targets import Target
 from lawlens.domain.statute import LawVersion, is_repeal, make_article_id
+
+RAW_TARGET = Target.EFLAW.value
 
 
 @dataclass(frozen=True)
@@ -122,6 +126,30 @@ class LawRepository:
             self.s.execute(delete(LawVersionRow).where(LawVersionRow.version_key == key))
         self.s.flush()
         return removed
+
+    def delete_expired(self, today: date) -> list[str]:
+        """효력이 끝난 버전(valid_to <= today)을 원본 · 조문까지 지운다. 지운 version_key 반환.
+
+        현행과 시행예정 버전만 남긴다. 버전이 하나도 남지 않은 법령(폐지)도 지운다.
+        """
+        keys = list(
+            self.s.scalars(select(LawVersionRow.version_key).where(LawVersionRow.valid_to <= today))
+        )
+        for i in range(0, len(keys), 1000):
+            part = keys[i : i + 1000]
+            self.s.execute(delete(ArticleRow).where(ArticleRow.version_key.in_(part)))
+            self.s.execute(
+                delete(RawDocumentRow).where(
+                    RawDocumentRow.target == RAW_TARGET, RawDocumentRow.doc_id.in_(part)
+                )
+            )
+            self.s.execute(delete(LawVersionRow).where(LawVersionRow.version_key.in_(part)))
+        if keys:
+            self.s.execute(
+                delete(LawRow).where(~exists().where(LawVersionRow.law_id == LawRow.law_id))
+            )
+        self.s.flush()
+        return keys
 
     # ── 유효기간 ────────────────────────────────────────
     def recompute_validity(self, law_id: str) -> None:

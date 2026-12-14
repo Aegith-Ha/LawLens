@@ -13,7 +13,7 @@
   # 평가 실행 (결과: eval/reports/<시각>/report.md, items.jsonl)
   uv run python -m scripts.eval run eval/datasets/expc.jsonl eval/datasets/synth.jsonl
   uv run python -m scripts.eval run eval/datasets/expc.jsonl --modes hybrid,dense,sparse --sample 100
-  # 검색 기준 날짜는 eval/dataset.py 의 EVAL_AS_OF 로 고정된다 (회차끼리 같은 법령으로 비교). --as-of 로 바꿀 수 있다
+  # 검색은 실행한 날의 현행 법령으로 한다 (과거 시점 검색은 없다)
 
 평가셋 형식은 eval/dataset.py 참고.
 """
@@ -23,13 +23,12 @@ import logging
 import random
 from collections.abc import Iterator
 from contextlib import contextmanager
-from datetime import date
 from pathlib import Path
 from typing import Any
 
 import typer
 
-from eval.dataset import EVAL_AS_OF, EvalItem, load_jsonl, pin_as_of, resolve_law_ids, save_jsonl
+from eval.dataset import EvalItem, load_jsonl, resolve_law_ids, save_jsonl
 from eval.golden.catalog import LawCatalog
 from eval.scoring.embed_cache import DEFAULT_PATH as EMBED_CACHE
 from eval.scoring.embed_cache import EmbeddingCache
@@ -78,12 +77,6 @@ def run(
     modes: str = typer.Option("hybrid,dense,sparse", help="검색 방식 (쉼표로 조합)"),
     sample: int | None = typer.Option(None, help="데이터셋마다 무작위로 이만큼만 (빠른 확인용)"),
     seed: int = typer.Option(0, help="--sample 난수 시드"),
-    as_of: str = typer.Option(
-        EVAL_AS_OF.isoformat(),
-        "--as-of",
-        help="검색 기준 날짜 (YYYY-MM-DD). 문항에 as_of 가 없으면 이 날짜의 현행 법령으로 검색한다."
-        " 회차끼리 비교하려면 바꾸지 않는다. 'today' 면 실행한 날",
-    ),
     out: Path = typer.Option(Path("eval/reports"), help="결과 폴더"),
     cache: Path = typer.Option(EMBED_CACHE, help="질의 임베딩 캐시 파일"),
     no_cache: bool = typer.Option(False, "--no-cache", help="질의 임베딩을 파일에 저장하지 않음"),
@@ -154,10 +147,10 @@ def run(
     from lawlens.features.search.deps import get_search_service
 
     mode_list = [SearchMode(m.strip()) for m in modes.split(",") if m.strip()]
-    base_date = today_kst() if as_of == "today" else date.fromisoformat(as_of)
+    base_date = today_kst()
     loaded: dict[str, list[EvalItem]] = {}
     with get_sessionmaker()() as session:
-        catalog = LawCatalog.load(session, base_date)
+        catalog = LawCatalog.load(session)
     for path in datasets:
         items = load_jsonl(path)
         missing = resolve_law_ids(items, catalog.law_id)
@@ -165,7 +158,6 @@ def run(
             typer.echo(f"{path.name}: 법령명을 찾지 못한 정답 {len(missing)}개 (예: {missing[:3]})")
         if sample and len(items) > sample:
             items = random.Random(seed).sample(items, sample)
-        pin_as_of(items, base_date)
         loaded[path.stem] = items
         typer.echo(f"{path.name}: {len(items)}문항")
 
@@ -250,7 +242,7 @@ def run(
         "embedding_model": SEARCH_INDEX.embedding_model,
         "sample": sample,
         "seed": seed,
-        "as_of": base_date.isoformat(),
+        "searched_on": base_date.isoformat(),  # 이날의 현행 법령으로 검색
         "embedding_cache": None if no_cache else str(cache),
     }
     if isinstance(searcher, HybridSearcher):
@@ -347,9 +339,6 @@ def build_synth(
         None,
         help="표본을 새로 뽑지 않고 이 평가셋의 핵심 정답 조문을 쓴다 (같은 조문으로 생성기만 바꿔 비교)",
     ),
-    articles_as_of: str = typer.Option(
-        None, help="--articles-from 조문 본문의 기준 날짜 (YYYY-MM-DD, 기본: 오늘)"
-    ),
     output: Path = typer.Option(DATASETS / "synth.jsonl", help="저장 경로"),
 ) -> None:
     """평가셋 B: 현행 조문을 뽑아 질문을 만든다. 정답 seed = 원래 조문 (pool · judge 로 다듬는다).
@@ -378,10 +367,9 @@ def build_synth(
             want = {
                 (g.law_id, g.article_no) for it in src for g in it.gold if g.grade == 2 and g.law_id
             }
-            d = date.fromisoformat(articles_as_of) if articles_as_of else today_kst()
-            samples = B.load_articles(session, want, d)
+            samples = B.load_articles(session, want)
             typer.echo(
-                f"{articles_from.name} 핵심 조문 {len(want)}개 중 {len(samples)}개 ({d} 본문)"
+                f"{articles_from.name} 핵심 조문 {len(want)}개 중 {len(samples)}개 (현행 본문)"
             )
         else:
             samples = B.sample_articles(session, n, seed)
@@ -510,7 +498,6 @@ def pool(
 
     _quiet_logs()
     items = load_jsonl(dataset)
-    pin_as_of(items, EVAL_AS_OF)  # 평가와 같은 기준 날짜의 법령으로 후보를 모은다
     mode_list = [SearchMode(m.strip()) for m in modes.split(",") if m.strip()]
     if need == "auto":
         if all(it.source == "expc" for it in items):
@@ -527,7 +514,7 @@ def pool(
     out = output or _sibling(dataset, "pool")
     service = get_search_service()
     with get_sessionmaker()() as session:
-        resolve_law_ids(items, LawCatalog.load(session, EVAL_AS_OF).law_id)
+        resolve_law_ids(items, LawCatalog.load(session).law_id)
         with _embedding_cache(service, cache, False):
             cases, stats = P.build(items, service, session, mode_list, depth, need_fn, typer.echo)
     P.save(cases, out)
@@ -704,27 +691,18 @@ def pool_add(
 
     pool = P.load(pool_path)
     found = S.new_keys(pool, S.report_rows(reports))
-    # 보고서마다 검색 기준 날짜가 다를 수 있다 (12-07 · 12-08). 평가 기준 날짜부터 찾아본다
-    dates = [EVAL_AS_OF]
-    for d in reports:
-        c = json.loads((d / "config.json").read_text("utf-8"))
-        day = date.fromisoformat(c.get("as_of") or f"{d.name[:4]}-{d.name[4:6]}-{d.name[6:8]}")
-        if day not in dates:
-            dates.append(day)
     with get_sessionmaker()() as session:
         names: dict[str, str] = dict(session.execute(sql("select law_id, name from law")).all())
 
         def fetch(law_id: str, article_no: str) -> tuple[str, str] | None:
-            for day in dates:
-                if (t := article_text(session, law_id, article_no, day)) is not None:
-                    return names[law_id], t
-            return None
+            t = article_text(session, law_id, article_no)  # 현행 본문
+            return (names[law_id], t) if t is not None else None
 
         cases, stats = S.build_add(
             pool, J.load_judgments(final), found, fetch, anchors_rel, anchors_irr
         )
     P.save(cases, output)
-    typer.echo(f"보고서 {len(reports)}개, 기준 날짜 {[str(d) for d in dates]}\n{stats}\n→ {output}")
+    typer.echo(f"보고서 {len(reports)}개\n{stats}\n→ {output}")
 
 
 @app.command("pool-combine")
@@ -802,7 +780,7 @@ def rescore(
 
     gains: dict[str, dict[str, int]] = {}
     with get_sessionmaker()() as session:
-        catalog = LawCatalog.load(session, EVAL_AS_OF)
+        catalog = LawCatalog.load(session)
     for path in gold:
         items = load_jsonl(path)
         resolve_law_ids(items, catalog.law_id)

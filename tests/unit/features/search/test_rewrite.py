@@ -1,5 +1,4 @@
 import json
-from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -75,7 +74,7 @@ class FakeMilvus:
 def test_hybrid_fuses_original_and_extra_queries() -> None:
     enc = FakeEncoder()
     s = HybridSearcher(FakeMilvus(), enc, dense_weight=0.5, extra_weight=0.5)
-    hits = s.search("원문", limit=3, extra_queries=["바꿔 쓴 질의"], as_of=date(2026, 1, 1))
+    hits = s.search("원문", limit=3, extra_queries=["바꿔 쓴 질의"])
     assert enc.seen == [["원문"], ["바꿔 쓴 질의"]]  # 질의 하나씩 인코딩 (캐시 단위)
     # b 는 원문 2위 + 바꿔 쓴 질의 1위로 가장 높고, c 는 바꿔 쓴 질의에만 나온다
     assert [h.chunk_id for h in hits] == ["b", "a", "c"]
@@ -103,12 +102,12 @@ def test_service_sends_rewrites_and_reports_them() -> None:
         searcher,  # type: ignore[arg-type]
         rewriter=QueryRewriter(FakeLLM("임차인 보호")),
     )
-    resp = svc.search("세입자가 쫓겨나요", as_of=date(2026, 1, 1))
+    resp = svc.search("세입자가 쫓겨나요")
     assert resp.rewrites == ["임차인 보호"]
     assert searcher.kw["extra_queries"] == ["임차인 보호"]
 
     plain = SearchService(FakeMilvus(), RecordingSearcher())  # type: ignore[arg-type]
-    assert plain.search("질문", as_of=date(2026, 1, 1)).rewrites == []
+    assert plain.search("질문").rewrites == []
 
 
 def test_cached_llm_reuses_responses_across_runs(tmp_path: Path) -> None:

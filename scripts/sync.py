@@ -1,7 +1,6 @@
 """동기화 CLI. 법령 데이터(수집 → PostgreSQL)와 Milvus 색인(색인마다)을 나눠 실행한다.
 
   uv run python -m scripts.sync law full                 # 현행+시행예정 전체 (최초 1회)
-  uv run python -m scripts.sync law full --nw 1,2,3      # 연혁까지 전부
   uv run python -m scripts.sync law daily                # 일배치 (cron 으로 매일)
   uv run python -m scripts.sync law daily --since 20261101 --until 20261110
 
@@ -14,6 +13,7 @@
 
   uv run python -m scripts.sync prec full|daily          # 판례 (아직 구현 전)
 
+DB 에는 현행과 시행예정 버전만 둔다. law full · daily 는 효력이 끝난 버전을 지운다.
 law full · daily 는 끝나면 모든 색인을 이어서 반영한다. --no-index 를 주면 PostgreSQL 까지만
 반영하고, 나중에 index 로 반영한다. law reindex [--all] 은 예전 명령으로 index [--rebuild] 와 같다.
 
@@ -111,18 +111,17 @@ def _parse_date(value: str | None, name: str) -> date | None:
 
 @law_app.command()
 def full(
-    nw: str = typer.Option("2,3", help="1: 연혁, 2: 시행예정, 3: 현행 (쉼표로 조합)"),
     query: str | None = typer.Option(None, help="법령명 검색어 (테스트용, 없으면 전체)"),
     max_pages: int | None = typer.Option(None, help="최대 페이지 수 (테스트용)"),
     refetch: bool = typer.Option(False, help="DB 에 있는 버전도 다시 조회"),
     no_index: bool = typer.Option(False, help="Milvus 색인 반영 생략"),
 ) -> None:
-    """전체 배치. 끝나면 모든 색인을 반영한다."""
+    """전체 배치 (현행 + 시행예정). 끝나면 모든 색인을 반영한다."""
     stats = SyncStats()
-    params = {"nw": nw, "query": query, "max_pages": max_pages, "refetch": refetch}
+    params = {"query": query, "max_pages": max_pages, "refetch": refetch}
     with _law_sync() as sync, record_run(get_sessionmaker(), "law_full", params) as run:
         run.stats = stats
-        sync.full(nw=nw, query=query, max_pages=max_pages, refetch=refetch, stats=stats)
+        sync.full(query=query, max_pages=max_pages, refetch=refetch, stats=stats)
         typer.echo(stats)
     if not no_index:
         _run_indexes()

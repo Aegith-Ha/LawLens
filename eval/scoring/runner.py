@@ -31,7 +31,6 @@ class Service(Protocol):
         self,
         query: str,
         limit: int = ...,
-        as_of: Any = ...,
         kinds: list[str] | None = ...,
         mode: SearchMode = ...,
     ) -> SearchResponse: ...
@@ -98,9 +97,7 @@ def run(
                 savers = [c for c in (encoder, *caches) if c is not None]
                 for c in savers:
                     c.saved_ms = 0
-                resp = service.search(
-                    it.query, limit=TOP, as_of=it.as_of, kinds=it.kinds, mode=mode
-                )
+                resp = service.search(it.query, limit=TOP, kinds=it.kinds, mode=mode)
                 retrieved = ranking(resp)
                 took = resp.took_ms + sum(c.saved_ms for c in savers)
                 out.append(

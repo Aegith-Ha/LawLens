@@ -90,7 +90,7 @@ def test_search_finds_exact_article_and_reports_missing() -> None:
     searcher = FakeSearcher([SearchHit("x", 0.5, _fields("751"))])
     svc = SearchService(client, searcher)  # type: ignore[arg-type]
 
-    r = svc.search("민법 제750조, 민법 제9999조", limit=5, as_of=date(2026, 11, 13))
+    r = svc.search("민법 제750조, 민법 제9999조", limit=5)
 
     assert [a.label for a in r.exact] == ["제750조"]
     assert r.exact[0].text == "①항\n②항"  # 청크 순서대로 합침
@@ -113,13 +113,12 @@ def test_search_api(monkeypatch: pytest.MonkeyPatch) -> None:
                     "query": "불법행위",
                     "kinds": ["법률"],
                     "mode": "sparse",
-                    "as_of": "2020-01-01",
                 },
             )
             assert r.status_code == 200, r.text
             body = r.json()
             assert body["results"][0]["law_name"] == "민법"
-            assert body["as_of"] == "2020-01-01"
+            assert "as_of" not in body  # 검색은 항상 현행
             assert searcher.calls[0]["mode"] is SearchMode.SPARSE
             assert searcher.calls[0]["kinds"] == ["법률"]
 

@@ -93,11 +93,6 @@ dl.meta dt { font-weight: 600; color: var(--text); } dl.meta dd { margin: 0; }
       <button class="btn" id="go" type="submit">검색</button>
     </form>
     <div class="opts">
-      <div class="opt">
-        <span>기준일</span>
-        <input type="date" id="asof" aria-label="기준일">
-        <button type="button" class="linkbtn" id="today">현행</button>
-      </div>
       <div class="opt" id="kinds" role="group" aria-label="법령 종류"><span>종류</span></div>
       <div class="opt">
         <span>방식</span>
@@ -127,11 +122,11 @@ dl.meta dt { font-weight: 600; color: var(--text); } dl.meta dd { margin: 0; }
 
 <script src="/static/common.js"></script>
 <script>
-const state = { kinds: new Set(), mode: "hybrid", today: "" };
+const state = { kinds: new Set(), mode: "hybrid" };
 let inflight = null;
 
 const fmtDate = (d) => (d ? d.replaceAll("-", ".") : "");
-const validity = (a) => `시행 ${fmtDate(a.valid_from) || "?"} ~ ${a.valid_to ? fmtDate(a.valid_to) : "현행"}`;
+const validity = (a) => `시행 ${fmtDate(a.valid_from) || "?"} ~ ${a.valid_to ? fmtDate(a.valid_to) + " (개정 시행 예정)" : "현행"}`;
 
 // 검색어 강조: 2글자 이상 단어, 끝의 흔한 조사는 떼고 찾는다
 const JOSA = /(은|는|이|가|을|를|에|에서|의|로|으로|과|와|도|만|요|어요|아요|해요|줘요)$/;
@@ -152,10 +147,10 @@ function highlight(text, ts) {
 }
 
 function lawLink(a) {
-  // 현행 조문만 법제처 조문 주소로 연결한다 (과거 시점은 법령 이름 페이지)
+  // 법제처 현행 법령의 조문 주소
   const art = a.article_no && a.article_no !== "0" ? "/" + encodeURIComponent("제" + a.article_no.replace("의", "조의").replace(/^(\d+)$/, "$1조")) : "";
   const base = "https://www.law.go.kr/" + encodeURIComponent("법령") + "/" + encodeURIComponent(a.law_name);
-  return a.valid_to ? base : base + art;
+  return base + art;
 }
 
 // 조문 본문은 "제750조(불법행위의 내용) 고의 또는…" 처럼 제목으로 시작해서 카드 제목과 겹친다
@@ -188,18 +183,17 @@ function card(a, i, ts, exact) {
 
 function render(r) {
   const ts = terms(r.query);
-  const asof = r.as_of === state.today ? "현행" : fmtDate(r.as_of) + " 기준";
   const modeName = { hybrid: "하이브리드", dense: "의미", sparse: "키워드" }[r.mode];
-  $("status").innerHTML = `<span><b>${r.results.length}</b>개 조문</span><span>${asof}</span><span>${modeName}</span><span>${(r.took_ms / 1000).toFixed(2)}초</span>`;
+  $("status").innerHTML = `<span><b>${r.results.length}</b>개 조문</span><span>현행</span><span>${modeName}</span><span>${(r.took_ms / 1000).toFixed(2)}초</span>`;
   let html = "";
   if (r.missing.length) {
-    html += `<div class="notice">${r.missing.map(esc).join(", ")}: ${asof === "현행" ? "현행 법령에서" : "이 기준일에"} 찾지 못했습니다. 법령 이름이 정확한지, 기준일이 수집된 기간 안인지 확인해 주세요.</div>`;
+    html += `<div class="notice">${r.missing.map(esc).join(", ")}: 현행 법령에서 찾지 못했습니다. 법령 이름과 조문 번호가 정확한지 확인해 주세요.</div>`;
   }
   if (r.exact.length) {
     html += `<section class="block"><h2>조문 바로가기</h2>${r.exact.map((a, i) => card(a, i, ts, true)).join("")}</section>`;
   }
   html += `<section class="block">${r.exact.length ? "<h2>관련 조문</h2>" : ""}${
-    r.results.length ? r.results.map((a, i) => card(a, i, ts, false)).join("") : '<div class="notice">결과가 없습니다. 기준일이나 종류 필터를 바꿔 보세요.</div>'
+    r.results.length ? r.results.map((a, i) => card(a, i, ts, false)).join("") : '<div class="notice">결과가 없습니다. 종류 필터를 바꿔 보세요.</div>'
   }</section>`;
   $("out").innerHTML = html;
 }
@@ -216,7 +210,6 @@ function params() {
   return {
     query: $("q").value.trim(),
     limit: Number($("limit").value),
-    as_of: $("asof").value || null,
     kinds: state.kinds.size ? [...state.kinds] : null,
     mode: state.mode,
   };
@@ -225,7 +218,6 @@ function params() {
 function syncUrl(p) {
   const u = new URLSearchParams();
   if (p.query) u.set("q", p.query);
-  if (p.as_of && p.as_of !== state.today) u.set("as_of", p.as_of);
   if (p.kinds) u.set("kinds", p.kinds.join(","));
   if (p.mode !== "hybrid") u.set("mode", p.mode);
   if (p.limit !== 10) u.set("limit", p.limit);
@@ -273,7 +265,7 @@ async function openArticle(id) {
     $("dlg-crumb").textContent = a.path || "";
     const rows = [
       ["종류", [a.law_type, a.ministry].filter(Boolean).join(" · ")],
-      ["시행", `${fmtDate(a.valid_from)} ~ ${a.valid_to ? fmtDate(a.valid_to) : "현행"}`],
+      ["시행", validity(a).replace(/^시행 /, "")],
       ["공포", [fmtDate(a.promulgation_date), a.promulgation_no && `제${a.promulgation_no}호`, a.revision_type].filter(Boolean).join(" · ")],
     ].filter((r) => r[1]);
     $("dlg-body").innerHTML = `<dl class="meta">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
@@ -293,7 +285,6 @@ function setPressed(container, pred) {
 function loadUrl() {
   const u = new URLSearchParams(location.search);
   $("q").value = u.get("q") || "";
-  $("asof").value = u.get("as_of") || state.today;
   state.kinds = new Set((u.get("kinds") || "").split(",").filter(Boolean));
   state.mode = u.get("mode") || "hybrid";
   $("limit").value = u.get("limit") || "10";
@@ -304,15 +295,12 @@ function loadUrl() {
 async function init() {
   watchModel();
   const meta = await (await fetch("/api/meta")).json();
-  state.today = meta.today;
   $("kinds").insertAdjacentHTML("beforeend", meta.kinds.map((k) => `<button type="button" class="chip" data-v="${esc(k)}" aria-pressed="false">${esc(k)}</button>`).join(""));
   loadUrl();
   run(false);
 }
 
 $("form").addEventListener("submit", (e) => { e.preventDefault(); run(); });
-$("today").addEventListener("click", () => { $("asof").value = state.today; if ($("q").value.trim()) run(); });
-$("asof").addEventListener("change", () => { if ($("q").value.trim()) run(); });
 $("limit").addEventListener("change", () => { if ($("q").value.trim()) run(); });
 $("kinds").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-v]"); if (!b) return;

@@ -23,7 +23,7 @@ from lawlens.batch.search_index import job as search_job
 from lawlens.common.timeutil import MAX_DATE
 from lawlens.core.config import Settings
 from lawlens.core.database import get_sessionmaker, init_db
-from lawlens.core.db_schema import RawDocumentRow
+from lawlens.core.db_schema import LawRow, RawDocumentRow
 from lawlens.core.lawgo.client import LawGoClient
 from lawlens.core.lawgo.targets import Target
 from lawlens.domain.statute import LawVersion
@@ -58,10 +58,21 @@ class FakeLawApi:
     versions: dict[tuple[str, str], dict[str, Any]] = field(default_factory=dict)
     changes: dict[str, list[tuple[str, str]]] = field(default_factory=dict)  # regDt → 버전
     deletions: dict[str, list[str]] = field(default_factory=dict)  # delDt → MST
+    codes: dict[tuple[str, str], str] = field(default_factory=dict)  # 버전 → 현행연혁코드
     detail_calls: int = 0
 
-    def put(self, mst: str, efyd: str, body: str, reg_dt: str, rev: str = "일부개정") -> None:
+    def put(
+        self,
+        mst: str,
+        efyd: str,
+        body: str,
+        reg_dt: str,
+        rev: str = "일부개정",
+        code: str | None = None,
+    ) -> None:
         self.versions[(mst, efyd)] = law_raw(efyd, body, rev)
+        if code:
+            self.codes[(mst, efyd)] = code
         self.changes.setdefault(reg_dt, []).append((mst, efyd))
 
     def delete(self, mst: str, del_dt: str) -> None:
@@ -85,7 +96,11 @@ class FakeLawApi:
             return _list(target, items)
         else:
             raise AssertionError(target)
-        return _list(target, [{"법령일련번호": m, "시행일자": e} for m, e in keys])
+        items = [{"법령일련번호": m, "시행일자": e} for m, e in keys]
+        for it, k in zip(items, keys, strict=True):
+            if k in self.codes:
+                it["현행연혁코드"] = self.codes[k]
+        return _list(target, items)
 
 
 def _list(target: str, items: list[dict[str, str]]) -> httpx.Response:
@@ -206,6 +221,43 @@ def test_daily_repeal(env: Env) -> None:
         "1_20200101": (date(2020, 1, 1), date(2026, 12, 1)),
         "2_20261201": (date(2026, 12, 1), date(2026, 12, 1)),  # 폐지 이후 현행 없음
     }
+
+    # 폐지 시행일이 지나면 법령째 지운다
+    env.sync.today = date(2026, 12, 1)
+    stats = env.sync.daily()
+    assert stats.expired == 2
+    assert env.validity() == {}
+    assert env.session.get(LawRow, LAW_ID) is None
+
+
+def test_daily_deletes_versions_whose_validity_ended(env: Env) -> None:
+    api, sync, idx = env.api, env.sync, env.indexer
+    api.put("1", "20250101", "v1", reg_dt="20261101")
+    api.put("2", "20261201", "v2", reg_dt="20261102")  # 시행예정 개정
+    sync.daily(since=date(2026, 11, 1))
+    env.index()
+    idx.take()
+    assert set(env.validity()) == {"1_20250101", "2_20261201"}  # 시행예정 버전은 남긴다
+
+    # 개정이 시행되면 직전 버전은 효력이 끝나 원본 · 조문 · 색인까지 지운다
+    sync.today = date(2026, 12, 1)
+    stats = sync.daily()
+    assert stats.expired == 1
+    assert env.validity() == {"2_20261201": (date(2026, 12, 1), MAX_DATE)}
+    assert not env.store.exists(Target.EFLAW, "1_20250101")
+    assert LawRepository(env.session).articles_of_version("1_20250101") == []
+    env.index()
+    assert idx.take() == [("delete", "1_20250101")]
+
+
+def test_daily_skips_past_versions(env: Env) -> None:
+    """변경이력에 섞여 나오는 연혁(이미 효력이 끝난 버전)은 본문을 받지 않는다."""
+    env.api.put("1", "20100101", "옛 버전", reg_dt="20261101", code="연혁")
+    env.api.put("2", "20250101", "v2", reg_dt="20261101", code="현행")
+    stats = env.sync.daily(since=date(2026, 11, 1))
+    assert (stats.past, stats.added) == (1, 1)
+    assert env.api.detail_calls == 1
+    assert set(env.validity()) == {"2_20250101"}
 
 
 def test_full_skips_existing_versions(env: Env) -> None:

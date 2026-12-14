@@ -197,7 +197,7 @@ function renderErrors(r) {
 
 const JOBS = { law_daily: "법령 일배치", law_full: "법령 전체 배치", law_fill_raw: "법령 원본 채우기", raw_import: "원본 파일 옮기기", index_search: "검색 색인", prec_daily: "판례 일배치" };
 const STATUS = { running: "실행 중", success: "성공", partial: "일부 실패", failed: "실패", interrupted: "중단됨" };
-const STATS = { listed: "대상", skipped: "건너뜀", fetched: "조회", unchanged: "변경 없음", added: "새 버전", corrected: "정정", saved: "저장", deleted: "삭제", failed: "실패",
+const STATS = { listed: "대상", skipped: "건너뜀", fetched: "조회", unchanged: "변경 없음", added: "새 버전", corrected: "정정", saved: "저장", deleted: "삭제", past: "과거 버전 건너뜀", expired: "효력 끝나 삭제", failed: "실패",
   indexed: "색인", validity_updated: "유효기간 갱신", mismatched: "내용 다름" };
 const jobName = (j) => JOBS[j] || j;
 

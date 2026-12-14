@@ -8,12 +8,18 @@
 여기까지가 모든 기능이 같이 쓰는 "법령 데이터"다. Milvus 색인은 색인마다 따로 반영한다
 (batch/<색인>_index/job.py, index_state 테이블). 그래서 색인을 바꿔도 이 코드와 다른 색인은 그대로다.
 
+DB 에는 현행과 시행예정 버전만 둔다. 효력이 끝난 버전(valid_to <= 오늘)은 배치가 끝날 때
+원본 · 조문까지 지운다 (과거 시점 검색은 하지 않는다). 시행예정 버전은 시행일이 오면
+이벤트 없이 현행이 되어야 하므로 남긴다.
+
 법이 바뀌는 경우별 처리
     1. 개정·제정 공포      lsHstInf(regDt) 에 새 버전이 나옴 → 저장, 직전 버전 valid_to 확정
-    2. 시행일 도래          이벤트 없음. 유효기간 [valid_from, valid_to) 필터로 자동 반영
-    3. 기존 버전 데이터 정정 lsHstInf 에 옛 버전도 나옴 → 해시가 바뀌었으면 재저장 (색인이 재색인)
+    2. 시행일 도래          이벤트 없음. 유효기간 [valid_from, valid_to) 필터로 자동 반영하고,
+                           효력이 끝난 직전 버전은 다음 배치에서 지운다
+    3. 기존 버전 데이터 정정 lsHstInf 에 버전이 다시 나옴 → 해시가 바뀌었으면 재저장 (색인이 재색인)
     4. 데이터 삭제          delHst(knd=1, delDt) → 해당 MST 의 버전 삭제
-    5. 폐지                1 과 같음. 폐지 버전은 빈 유효기간이라 이후 현행 버전이 없음
+    5. 폐지                1 과 같음. 폐지 버전은 빈 유효기간이라 시행일이 지나면 법령째 지워진다
+    lsHstInf 에는 연혁(이미 효력이 끝난 버전)도 섞여 나온다. 이런 버전은 본문을 받지 않는다.
 
 모든 단계가 멱등이라 같은 날짜를 다시 돌려도 결과가 같다. 일배치는 늦게 등록되는 데이터를
 놓치지 않도록 마지막 성공일 이전 며칠(overlap_days)을 겹쳐서 다시 확인한다.
@@ -38,6 +44,8 @@ log = logging.getLogger(__name__)
 
 LAW_DAILY_JOB = "law_daily"
 LAW_KIND = 1  # delHst knd: 법령
+FULL_NW = "2,3"  # eflaw 목록 nw: 2 시행예정, 3 현행 (1 연혁은 받지 않는다)
+PAST_CODE = "연혁"  # lsHstInf 항목의 현행연혁코드: 현행 · 연혁 · 시행예정
 
 
 @dataclass
@@ -48,7 +56,9 @@ class SyncStats:
     unchanged: int = 0  # 조회했지만 내용이 같음
     added: int = 0  # DB 에 없던 버전 (제정 · 개정 등)
     corrected: int = 0  # 이미 있던 버전의 내용이 바뀜 (새 내용으로 덮어씀)
-    deleted: int = 0
+    deleted: int = 0  # API 에서 삭제된 버전 (delHst)
+    past: int = 0  # 이미 효력이 끝난 버전(연혁)이라 받지 않음
+    expired: int = 0  # 효력이 끝나 DB 에서 지운 버전
     failed: int = 0
 
     @property
@@ -75,15 +85,13 @@ class LawSync:
     # ── 전체 배치 ───────────────────────────────────────
     def full(
         self,
-        nw: str = "2,3",
         query: str | None = None,
         max_pages: int | None = None,
         refetch: bool = False,
         stats: SyncStats | None = None,
     ) -> SyncStats:
-        """eflaw 목록 전체를 받아 저장한다.
+        """eflaw 목록(현행 + 시행예정) 전체를 받아 저장한다.
 
-        nw: 1 연혁, 2 시행예정, 3 현행. 기본은 시행예정+현행.
         refetch=False 면 DB 에 이미 있는 버전은 본문 조회를 건너뛴다 (변경은 일배치가 잡음).
         refetch=True 면 모두 다시 받아, 변경이력에 나오지 않아 일배치가 놓친 정정까지 잡는다
         (corrected 건수). 내용이 같은 버전도 다시 파싱해 저장하지만 unchanged 로 센다.
@@ -95,7 +103,9 @@ class LawSync:
         affected: set[str] = set()
         existing = set() if refetch else self.repo.all_version_keys()
 
-        for item in self._api.iter_search(Target.EFLAW, query=query, max_pages=max_pages, nw=nw):
+        for item in self._api.iter_search(
+            Target.EFLAW, query=query, max_pages=max_pages, nw=FULL_NW
+        ):
             params = self.spec.service_params(item)
             eff = parse_yyyymmdd(params.get("efYd"))
             if params and eff and make_version_key(params["MST"], eff) in existing:
@@ -105,6 +115,7 @@ class LawSync:
             self._process_item(item, stats, affected, force=refetch)
 
         self._finalize(affected)
+        self._delete_expired(stats)
         # 전체 범위를 받았다면 일배치는 오늘부터 이어서 하면 된다
         if query is None and max_pages is None and self.state.get(LAW_DAILY_JOB) is None:
             self.state.set(LAW_DAILY_JOB, self.today)
@@ -160,6 +171,10 @@ class LawSync:
             log.info("일배치 %s", ds)
 
             for item in self._api.iter_search(Target.LS_HST_INF, regDt=ds):
+                if item.get("현행연혁코드") == PAST_CODE:
+                    stats.listed += 1
+                    stats.past += 1
+                    continue
                 self._process_item(item, stats, affected)
 
             for item in self._api.iter_search(Target.DEL_HST, knd=LAW_KIND, delDt=ds):
@@ -172,6 +187,7 @@ class LawSync:
                 self.state.set(LAW_DAILY_JOB, d)
                 last = d
             self.session.commit()
+        self._delete_expired(stats)
         return stats
 
     # ── 내부 ────────────────────────────────────────────
@@ -244,6 +260,14 @@ class LawSync:
             affected.add(law_id)
             stats.deleted += 1
         self.session.commit()
+
+    def _delete_expired(self, stats: SyncStats) -> None:
+        """효력이 끝난 버전을 지운다 (색인에서는 index 가 이어서 지운다)."""
+        keys = self.repo.delete_expired(self.today)
+        self.session.commit()
+        stats.expired += len(keys)
+        if keys:
+            log.info("효력이 끝난 버전 %d개 삭제", len(keys))
 
     def _finalize(self, affected: set[str]) -> None:
         for law_id in affected:

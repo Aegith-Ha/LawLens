@@ -25,7 +25,7 @@ def test_build_filter_uses_validity_window() -> None:
     assert build_filter(today=date(2026, 11, 11)) == (
         "valid_from <= 20261111 and valid_to > 20261111"
     )
-    assert build_filter(date(2020, 3, 1), ["법률"]) == (
+    assert build_filter(["법률"], today=date(2020, 3, 1)) == (
         'valid_from <= 20200301 and valid_to > 20200301 and law_type in ["법률"]'
     )
 

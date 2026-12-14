@@ -1,6 +1,6 @@
 """검색 색인 (features/search 가 읽고 batch/search_index 가 만든다).
 
-조문 청크 + bge-m3 dense · sparse 벡터. 유효기간(valid_from, valid_to)으로 기준일 필터.
+조문 청크 + bge-m3 dense · sparse 벡터. 유효기간(valid_from, valid_to)으로 현행만 거른다.
 """
 
 from pymilvus import DataType, MilvusClient

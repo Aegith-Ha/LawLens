@@ -115,7 +115,7 @@ uv run pytest -m integration    # 원격 Milvus · PostgreSQL 연결 (읽기만)
 uv run python -m scripts.eval run eval/datasets/expc_rewrite.v4.judged.dev.jsonl \
   eval/datasets/scenario.v4.judged.dev.jsonl eval/datasets/synth.v4.judged.dev.jsonl \
   --modes hybrid --rewrite --rerank --rerank-model claude-code:sonnet --rerank-top 40 \
-  --as-of 2026-12-08 --llm-offline
+  --llm-offline
 ```
 
 ## 실행

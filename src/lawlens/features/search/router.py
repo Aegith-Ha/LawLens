@@ -6,7 +6,6 @@ from typing import Annotated, Any
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from lawlens.common.timeutil import today_kst
 from lawlens.core.database import get_session
 from lawlens.features.search import repository
 from lawlens.features.search.deps import get_search_service
@@ -20,8 +19,8 @@ router = APIRouter(prefix="/api", tags=["search"])
 
 @router.get("/meta")
 def meta() -> dict[str, object]:
-    """화면 초기값: 법령 종류 목록, 오늘 날짜."""
-    return {"kinds": list(LAW_KINDS), "today": today_kst(), "modes": list(SearchMode)}
+    """화면 초기값: 법령 종류 목록, 검색 방식."""
+    return {"kinds": list(LAW_KINDS), "modes": list(SearchMode)}
 
 
 @router.post("/parse")
@@ -42,9 +41,7 @@ def search(
 ) -> dict[str, Any]:
     if req.kinds and (unknown := set(req.kinds) - LAW_KINDS.keys()):
         raise HTTPException(422, f"알 수 없는 법령 종류: {sorted(unknown)}")
-    resp = service.search(
-        req.query.strip(), limit=req.limit, as_of=req.as_of, kinds=req.kinds, mode=req.mode
-    )
+    resp = service.search(req.query.strip(), limit=req.limit, kinds=req.kinds, mode=req.mode)
     return asdict(resp)
 
 

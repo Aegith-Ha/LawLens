@@ -13,7 +13,7 @@ from typing import Any, Protocol
 
 from pymilvus import MilvusClient
 
-from lawlens.common.timeutil import MAX_DATE, parse_yyyymmdd, today_kst
+from lawlens.common.timeutil import MAX_DATE, parse_yyyymmdd
 from lawlens.core.indexes.search import OUTPUT_FIELDS, SPEC
 from lawlens.features.search.hybrid import SearchHit, SearchMode, build_filter, quote
 from lawlens.features.search.query import parse_query
@@ -37,7 +37,7 @@ class ArticleResult:
     path: list[str]  # ["제3편 채권", "제5장 불법행위"]
     text: str  # 헤더를 뺀 본문 (가장 점수가 높은 청크)
     valid_from: date | None
-    valid_to: date | None  # None = 현행 (다음 버전 없음)
+    valid_to: date | None  # None = 다음 버전 없음. 날짜 = 그날 시행예정 개정으로 바뀜
     score: float = 0.0
     matched_chunks: int = 1
 
@@ -45,10 +45,9 @@ class ArticleResult:
 @dataclass
 class SearchResponse:
     query: str
-    as_of: date
     mode: SearchMode
     exact: list[ArticleResult] = field(default_factory=list)
-    missing: list[str] = field(default_factory=list)  # 질의에 있지만 그 시점에 없는 조문
+    missing: list[str] = field(default_factory=list)  # 질의에 있지만 현행 법령에 없는 조문
     results: list[ArticleResult] = field(default_factory=list)
     rewrites: list[str] = field(default_factory=list)  # 검색에 함께 쓴 바꿔 쓴 질의
     took_ms: int = 0
@@ -116,7 +115,6 @@ class Searcher(Protocol):
         query: str,
         limit: int = ...,
         candidates: int = ...,
-        as_of: date | None = ...,
         law_types: list[str] | None = ...,
         kinds: list[str] | None = ...,
         mode: SearchMode = ...,
@@ -166,14 +164,12 @@ class SearchService:
         self,
         query: str,
         limit: int = 10,
-        as_of: date | None = None,
         kinds: list[str] | None = None,
         mode: SearchMode = SearchMode.HYBRID,
     ) -> SearchResponse:
         started = time.perf_counter()
-        d = as_of or today_kst()
-        resp = SearchResponse(query=query, as_of=d, mode=mode)
-        resp.exact, resp.missing = self.find_articles(query, d, kinds)
+        resp = SearchResponse(query=query, mode=mode)
+        resp.exact, resp.missing = self.find_articles(query, kinds)
         if self.rewriter is not None:
             resp.rewrites = self.rewriter.rewrite(query)
         fetch = max(limit, self.reranker.top) if self.reranker is not None else limit
@@ -181,7 +177,6 @@ class SearchService:
             query,
             limit=fetch * _OVERFETCH,
             candidates=max(50, fetch * _OVERFETCH),
-            as_of=d,
             kinds=kinds,
             mode=mode,
             extra_queries=resp.rewrites or None,
@@ -194,13 +189,13 @@ class SearchService:
         return resp
 
     def find_articles(
-        self, query: str, as_of: date, kinds: list[str] | None = None
+        self, query: str, kinds: list[str] | None = None
     ) -> tuple[list[ArticleResult], list[str]]:
-        """질의에 "법령명 제N조" 가 있으면 그 시점의 조문을 바로 찾는다. (찾은 것, 못 찾은 것)"""
+        """질의에 "법령명 제N조" 가 있으면 현행 조문을 바로 찾는다. (찾은 것, 못 찾은 것)"""
         refs = [r for r in parse_query(query).article_refs if r.law_name][:_MAX_EXACT]
         out: list[ArticleResult] = []
         missing: list[str] = []
-        base = build_filter(as_of, kinds=kinds)
+        base = build_filter(kinds=kinds)
         for ref in refs:
             assert ref.law_name is not None
             expr = (

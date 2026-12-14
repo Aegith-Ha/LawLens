@@ -49,16 +49,16 @@ def quote(value: str) -> str:
 
 
 def build_filter(
-    as_of: date | None = None,
     law_types: list[str] | None = None,
-    today: date | None = None,
     kinds: list[str] | None = None,
+    today: date | None = None,
 ) -> str:
-    """as_of 시점에 유효했던 버전만 남긴다. as_of 가 없으면 오늘(KST) = 현행.
+    """오늘(KST) 시행 중인 버전만 남긴다 (현행). today 는 테스트용.
 
-    유효기간 [valid_from, valid_to) 덕분에 과거 시점 검색도 같은 조건 하나로 처리된다.
+    색인에는 현행과 시행예정 버전만 있다. 시행예정 버전은 시행일이 올 때까지,
+    효력이 끝난 버전은 배치가 지울 때까지 이 유효기간 조건으로 거른다.
     """
-    d = to_yyyymmdd(as_of or today or today_kst())
+    d = to_yyyymmdd(today or today_kst())
     conds = [f"valid_from <= {d}", f"valid_to > {d}"]
     if law_types:
         conds.append(f"law_type in [{', '.join(quote(t) for t in law_types)}]")
@@ -111,7 +111,6 @@ class HybridSearcher:
         query: str,
         limit: int = 10,
         candidates: int = 50,
-        as_of: date | None = None,
         law_types: list[str] | None = None,
         kinds: list[str] | None = None,
         mode: SearchMode = SearchMode.HYBRID,
@@ -122,7 +121,7 @@ class HybridSearcher:
         원문은 1 - extra_weight, 추가 질의들은 extra_weight 를 나눠 가진다. 질의마다의
         dense · sparse 비중은 dense_weight 를 따른다.
         """
-        expr = build_filter(as_of, law_types, kinds=kinds)
+        expr = build_filter(law_types, kinds=kinds)
         extras = extra_queries or []
         if not extras:
             q_weights = [1.0]

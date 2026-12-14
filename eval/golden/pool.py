@@ -38,7 +38,6 @@ class Service(Protocol):
         self,
         query: str,
         limit: int = ...,
-        as_of: Any = ...,
         kinds: list[str] | None = ...,
         mode: SearchMode = ...,
     ) -> SearchResponse: ...
@@ -150,7 +149,7 @@ def build_case(
     for it in items:
         short = it.type.rsplit("_", 1)[-1]
         for mode in modes:
-            resp = service.search(it.query, limit=depth, as_of=it.as_of, kinds=it.kinds, mode=mode)
+            resp = service.search(it.query, limit=depth, kinds=it.kinds, mode=mode)
             for rank, a in enumerate([*resp.exact, *resp.results][:depth], start=1):
                 key = f"{a.law_id}:{a.article_no}"
                 c = cands.get(key)
@@ -162,9 +161,7 @@ def build_case(
     extra = dict.fromkeys(q for it in items for q in it.meta.get("pool_queries") or [])
     for q in extra:
         for mode in modes:
-            resp = service.search(
-                q, limit=depth, as_of=items[0].as_of, kinds=items[0].kinds, mode=mode
-            )
+            resp = service.search(q, limit=depth, kinds=items[0].kinds, mode=mode)
             for rank, a in enumerate([*resp.exact, *resp.results][:depth], start=1):
                 key = f"{a.law_id}:{a.article_no}"
                 c = cands.get(key)

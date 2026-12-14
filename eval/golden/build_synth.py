@@ -12,7 +12,6 @@ import re
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
-from datetime import date
 from typing import Any
 
 from sqlalchemy import text
@@ -99,8 +98,8 @@ def sample_articles(
     return out
 
 
-def load_articles(session: Session, keys: set[tuple[str, str]], as_of: date) -> list[Sample]:
-    """정해진 조문들을 as_of 시점 본문으로 불러온다 (같은 조문으로 생성기만 바꿔 비교할 때)."""
+def load_articles(session: Session, keys: set[tuple[str, str]]) -> list[Sample]:
+    """정해진 조문들을 현행 본문으로 불러온다 (같은 조문으로 생성기만 바꿔 비교할 때)."""
     rows = session.execute(
         text(
             "select l.law_id, l.name, l.law_type, a.article_no, coalesce(a.title, ''), a.text"
@@ -108,7 +107,7 @@ def load_articles(session: Session, keys: set[tuple[str, str]], as_of: date) -> 
             " where v.valid_from <= :d and v.valid_to > :d and not a.is_deleted"
             " and l.law_id = any(:ids)"
         ),
-        {"d": as_of, "ids": sorted({k[0] for k in keys})},
+        {"d": today_kst(), "ids": sorted({k[0] for k in keys})},
     )
     out = [Sample(r[0], r[1], r[2], r[3], _label(r[3], r[4]), r[5]) for r in rows]
     return [s for s in out if (s.law_id, s.article_no) in keys]

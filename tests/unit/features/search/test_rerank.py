@@ -1,6 +1,5 @@
 import json
 from dataclasses import dataclass
-from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -111,7 +110,7 @@ def test_service_reranks_top_then_cuts_to_limit() -> None:
         searcher,  # type: ignore[arg-type]
         reranker=LLMReranker(FakeLLM("20,19"), top=20),
     )
-    resp = svc.search("질문", limit=3, as_of=date(2026, 1, 1))
+    resp = svc.search("질문", limit=3)
     # limit 3 이어도 상위 20개를 받아 재정렬한 뒤 3개만 돌려준다
     assert [a.article_no for a in resp.results] == ["20", "19", "1"]
     assert searcher.kw["limit"] == 20 * 3

@@ -207,7 +207,7 @@ uv run python -m scripts.eval build-synth --n 300
 uv run python -m scripts.eval build-synth --n 50 --keep 30 --backend codex
 # 같은 조문으로 생성기만 바꿔 (Claude Code CLI, 구독 사용량 · API 키 안 씀)
 uv run python -m scripts.eval build-synth --backend claude-code --articles-from eval/datasets/synth.jsonl \
-  --articles-as-of 2026-11-18 --prefix synthc --output eval/datasets/synth_claude.jsonl
+  --prefix synthc --output eval/datasets/synth_claude.jsonl
 ```
 
 | 옵션 | 기본값 | 설명 |
@@ -217,7 +217,7 @@ uv run python -m scripts.eval build-synth --backend claude-code --articles-from 
 | `--backend` | `claude` | `claude`(Anthropic API) / `codex`(Codex CLI) / `claude-code`(Claude Code CLI, 구독) |
 | `--model` | 없음 | `codex` · `claude-code` 의 모델. 없으면 codex 설정값 / `opus` |
 | `--prefix` | `synth` | 문항 id 앞부분. 생성기가 다른 셋과 id 가 겹치지 않게 바꿉니다 |
-| `--articles-from` | 없음 | 새로 뽑지 않고 이 평가셋의 핵심 정답 조문으로 만듭니다. `--articles-as-of`(기본 오늘)의 본문을 씁니다 |
+| `--articles-from` | 없음 | 새로 뽑지 않고 이 평가셋의 핵심 정답 조문으로 만듭니다. 현행 본문을 씁니다 |
 | `--seed` | `lawlens-eval-v1` | 같으면 같은 조문이 뽑힘 |
 | `--workers` | `4` | 동시 요청 수 |
 | `--output` | `eval/datasets/synth.jsonl` | 저장 경로 |
@@ -295,7 +295,7 @@ uv run python -m scripts.eval judge-agree eval/datasets/expc_rewrite.human.jsonl
 - API 판정 시 상황 설명과 조문 본문(공개 자료)이 Anthropic API(`claude`) 또는 OpenAI(`codex`)로 전송됩니다.
 - `judge` 는 결과 파일에 이미 판정된 상황을 다시 판정하지 않습니다. 사용량 한도 등으로 중간에 실패하면 같은 명령을 다시 실행하면 됩니다. Codex 상황별 로그는 `.cache/codex_judge/`에 남습니다.
 - `claude-code` 백엔드(`eval/golden/claude_code.py`)는 Anthropic API 키로 과금되지 않게 막습니다. 실행 환경에서 `ANTHROPIC_API_KEY` · `ANTHROPIC_AUTH_TOKEN` · 다른 제공사 설정을 빼고, 처음 부를 때 `claude auth status` 가 claude.ai 구독 로그인이 아니면 멈춥니다. 도구 · MCP 를 끄고 빈 임시 폴더에서 실행합니다. 로그는 `.cache/claude_code_*/`에 남습니다.
-- `pool` 은 평가와 같은 기준 날짜(`EVAL_AS_OF`)의 법령으로 후보를 모읍니다.
+- `pool` · `run` 은 실행한 날의 현행 법령으로 검색합니다. 과거 시점 검색은 없으므로, 그사이 시행된 개정이 있으면 이전 회차와 후보가 조금 달라질 수 있습니다.
 - `judge-merge` 규칙: 같으면 그대로 / 1 차이는 seed 면 높은 쪽, 아니면 B / 0 ↔ 2 는 overrides. B 에는 조문 전문을 읽은 판정기를 둡니다.
 
 ### 판정 보충 (정답 v2) — `pool-add` · `pool-combine` · `rescore`
@@ -331,7 +331,7 @@ uv run python -m scripts.eval rescore eval/reports/<보고서> ... \
 
 - 기준점(anchor): 판정자에게 비교 기준을 주고, 다시 판정한 등급을 기존 등급과 비교해 판정 기준이 흔들렸는지 확인합니다. 기준점의 기존 등급은 바꾸지 않습니다.
 - `judge --answers` 에 `*.judgments.jsonl` 을 주면 그 판정기 등급을 그대로 정답으로 씁니다.
-- `pool-add` 는 조문 본문을 평가 기준 날짜(`EVAL_AS_OF`)부터 보고서들의 검색 기준 날짜 순으로 찾습니다.
+- `pool-add` 는 조문 본문을 현행 법령에서 찾습니다. 그사이 효력이 끝난 조문은 빠집니다.
 - `rescore` 는 `items.jsonl` 의 상위 10개만 쓰므로 recall@20 은 빈칸입니다. `--pool` 을 주면 상위 10개 중 판정 안 된 비율(`unjudged@10`)을 함께 냅니다.
 - `codex` 백엔드도 실행 환경에서 `OPENAI_API_KEY` 등을 빼고, `codex login status` 가 ChatGPT 로그인이 아니면 멈춥니다.
 - 정답 버전: v1(1차 검색 pool) → v2(3-4차) → v3(3-5차) → **v4**(3-6차, 지금 기준). 새 방식을 비교할 때는 `*.v4.judged.{dev,test}.jsonl` 을 씁니다. 버전이 다른 점수끼리는 비교하지 않습니다.
@@ -363,7 +363,6 @@ uv run python -m scripts.eval split eval/datasets/expc_rewrite.judged.jsonl --te
 | `query` | ✓ | 질문 |
 | `gold` | ✓ | 정답 조문 목록. `law_name` 또는 `law_id`, `article_no`(예: `3의2`), `grade`(2 = 핵심, 1 = 관련, 기본 1) |
 | `type` | | 질의 유형. 결과 표에서 유형별로 나눠 집계 (기본 `general`) |
-| `as_of` | | 기준일 `YYYY-MM-DD`. 없으면 오늘 시행 중인 법령 |
 | `kinds` | | 법령 종류 필터 (`헌법`, `법률`, `대통령령`, `총리령·부령`, `규칙`) |
 | `source`, `meta` | | 출처 · 부가 정보 (집계에는 안 씀) |
 

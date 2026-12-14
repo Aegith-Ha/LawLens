@@ -34,17 +34,15 @@ API에서 법령(`eflaw`)을 받아 **파싱 → PostgreSQL(원본 · 조문) �
 
 ### law full — 전체 배치
 
-최초 적재할 때 씁니다. DB에 이미 있는 버전은 건너뜁니다.
+최초 적재할 때 씁니다. 현행과 시행예정 버전만 받고(연혁은 받지 않음), DB에 이미 있는 버전은 건너뜁니다. 끝나면 효력이 끝난 버전을 지웁니다.
 
 ```bash
 uv run python -m scripts.sync law full --query 난민법   # 일부만 (동작 확인용)
 uv run python -m scripts.sync law full                 # 현행 + 시행예정 전체 (약 6,700건)
-uv run python -m scripts.sync law full --nw 1,2,3      # 연혁까지 전부 (약 17만 건)
 ```
 
 | 옵션 | 기본값 | 설명 |
 |---|---|---|
-| `--nw` | `2,3` | 1: 연혁, 2: 시행예정, 3: 현행 (쉼표로 조합) |
 | `--query` | 없음 (전체) | 법령명 검색어 |
 | `--max-pages` | 없음 | 최대 페이지 수 (1페이지 = 100건) |
 | `--refetch` | 끔 | DB에 있는 버전도 다시 조회 |
@@ -52,7 +50,7 @@ uv run python -m scripts.sync law full --nw 1,2,3      # 연혁까지 전부 (�
 
 ### law daily — 일배치
 
-매일 cron으로 실행합니다. 마지막 성공일 3일 전부터 오늘까지 하루씩 **법령 변경이력**과 **삭제 데이터**를 반영합니다. 중간에 실패해도 다음 실행 때 이어서 합니다.
+매일 cron으로 실행합니다. 마지막 성공일 3일 전부터 오늘까지 하루씩 **법령 변경이력**과 **삭제 데이터**를 반영합니다. 변경이력에 섞여 나오는 연혁 버전은 받지 않고, 끝나면 효력이 끝난 버전(개정이 시행된 직전 버전, 폐지된 법령)을 원본 · 조문까지 지웁니다. 중간에 실패해도 다음 실행 때 이어서 합니다.
 
 ```bash
 uv run python -m scripts.sync law daily
@@ -125,7 +123,6 @@ uv run python -m scripts.ingest --target prec --query 손해배상 --max-pages 1
 |---|---|---|
 | `--target` | `eflaw` | `prec`(판례), `eflaw`(법령) 등 |
 | `--query` | 없음 (전체) | 검색어 |
-| `--nw` | `3` | `eflaw` 전용. 1: 연혁, 2: 시행예정, 3: 현행 |
 | `--max-pages` | 없음 | 최대 페이지 수 |
 | `--overwrite` | 끔 | 이미 받은 문서도 다시 받기 |
 
