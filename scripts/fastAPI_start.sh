@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # 검색 서버를 백그라운드로 띄운다. 터미널을 닫아도 계속 동작한다.
 # 이미 실행 중이면 끄고 다시 띄운다 (재시작).
+# 검색 모델 예열까지 끝난 뒤에 돌아오므로, 끝나면 첫 검색부터 바로 빠르다.
 # Milvus · PostgreSQL 은 미리 켜 둬야 한다 (docker compose up -d).
 #
 #   scripts/fastAPI_start.sh                     # http://localhost:8000/
@@ -31,21 +32,30 @@ setsid nohup uv run uvicorn lawlens.main:app "$@" >>"$LOG" 2>&1 </dev/null &
 pid=$!
 echo "$pid" >"$PIDFILE"
 
-# 바로 죽지 않았는지 잠깐 확인
-for _ in $(seq 1 30); do
-    if health=$(curl -s --max-time 2 localhost:8000/health); then
-        echo "▶ 검색 서버 실행 중 (PID: $pid)  http://localhost:8000/"
-        echo "  /health: $health"
-        echo "  모델 로딩 약 15초 뒤 model: ready — 로그: scripts/fastAPI_show.sh"
-        echo "  종료: scripts/fastAPI_stop.sh"
-        exit 0
-    fi
+# 검색 모델(bge-m3) 예열이 끝날 때까지 기다린다. 예열 중에 검색하면 그 검색이 로딩 시간만큼 느려진다.
+TIMEOUT=${TIMEOUT:-120}   # 예열을 기다리는 최대 시간(초). 모델을 처음 내려받을 때는 더 걸린다
+echo "▶ 검색 서버 시작 (PID: $pid). 검색 모델 예열 중…"
+SECONDS=0
+while ((SECONDS < TIMEOUT)); do
     if ! kill -0 "$pid" 2>/dev/null; then
         rm -f "$PIDFILE"
         echo "서버가 시작 직후 종료됐다. 로그 확인: tail -n 50 $LOG" >&2
         exit 1
     fi
-    sleep 1
+    health=$(curl -s --max-time 2 localhost:8000/health || true)
+    case $health in
+        *'"model":"ready"'*)
+            echo "▶ 검색 준비 완료 (${SECONDS}초)  http://localhost:8000/"
+            echo "  로그: scripts/fastAPI_show.sh  종료: scripts/fastAPI_stop.sh"
+            exit 0
+            ;;
+        *'"model":"error"'*)
+            echo "서버는 떴지만 검색 모델을 불러오지 못했다 (Milvus 연결 실패 등). 로그 확인: tail -n 50 $LOG" >&2
+            exit 1
+            ;;
+    esac
+    sleep 0.5
 done
 
-echo "30초 안에 응답이 없다 (프로세스는 실행 중, PID: $pid). 로그 확인: tail -f $LOG" >&2
+echo "${TIMEOUT}초 안에 예열이 끝나지 않았다 (프로세스는 실행 중, PID: $pid). 로그 확인: tail -f $LOG" >&2
+exit 1
