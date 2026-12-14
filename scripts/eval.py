@@ -551,12 +551,16 @@ def judge(
         None, help="결과 파일 이름에 붙일 표시 (예: codex → <평가셋>.codex.judgments.jsonl)"
     ),
     workers: int = typer.Option(4, help="동시 요청 수"),
+    stop_after: int = typer.Option(
+        5, help="연속으로 이만큼 실패하면 멈춘다 (사용량 한도 등). 0 이면 끝까지"
+    ),
 ) -> None:
     """등급 판정 → <평가셋>.judgments.jsonl, .judged.jsonl(새 정답 평가셋), .judge.md(검토 문서).
 
     answers 가 없으면 backend 로 판정한다. claude 는 Anthropic API (유료), codex 는 로그인한
     Codex CLI 계정의 사용량을 쓴다. 둘 다 상황 설명 · 조문 본문이 외부로 전송된다.
-    결과 파일에 이미 판정된 상황은 다시 판정하지 않는다 (중간에 끊겨도 이어서 돌릴 수 있다)."""
+    상황 하나를 판정할 때마다 결과 파일에 저장하고, 이미 판정된 상황은 다시 판정하지 않는다.
+    중간에 끊기거나 사용량 한도로 멈추면 같은 명령을 다시 실행해 이어서 한다."""
     from functools import partial
 
     from eval.golden import judge as J
@@ -585,7 +589,15 @@ def judge(
     todo = [p for p in cases if p.case not in done]
     n = sum(len(p.candidates) for p in todo)
     typer.echo(f"상황 {len(todo)}개 (이미 판정 {len(done)}개) · 후보 {n}개 → {label} 로 판정")
-    judged, jstats = J.judge_all(todo, fn, workers=workers, progress=typer.echo)
+    saved = dict(done)
+
+    def save(case: str, j: J.Judgments) -> None:
+        saved[case] = j
+        J.save_judgments(cases, saved, jpath, label)
+
+    judged, jstats = J.judge_all(
+        todo, fn, workers=workers, progress=typer.echo, on_judged=save, stop_after=stop_after
+    )
     judged = {**done, **judged}
     jstats["cases"], jstats["judged"] = len(cases), len(judged)
     J.save_judgments(cases, judged, jpath, label)
@@ -597,6 +609,11 @@ def judge(
     md = _sibling(out, "judge").with_suffix(".md")
     md.write_text(J.report_markdown(cases, judged, jstats, astats, label), "utf-8")
     typer.echo(f"{jstats}\n{astats}\n→ {_sibling(out, 'judged')}, 검토: {md}")
+    if jstats["errors"]:
+        left = len(cases) - len(judged)
+        why = "연속 실패로 멈춤" if jstats.get("stopped") else "일부 실패"
+        typer.echo(f"{why}: 남은 상황 {left}개. 같은 명령을 다시 실행하면 이어서 판정합니다.")
+        raise typer.Exit(1)
 
 
 @app.command("judge-sample")

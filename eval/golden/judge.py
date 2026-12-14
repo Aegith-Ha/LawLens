@@ -16,6 +16,7 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import replace
 from pathlib import Path
+from threading import Event, Lock
 from typing import Any
 
 from eval.dataset import EvalItem, Gold
@@ -152,21 +153,52 @@ def from_answers(path: Path) -> JudgeFn:
     return judge
 
 
+class _StoppedError(Exception):
+    """연속 실패로 멈춘 뒤라 부르지 않은 상황."""
+
+
 def judge_all(
     pool: list[PoolCase],
     fn: JudgeFn,
     workers: int = 4,
     progress: Callable[[str], None] | None = None,
+    on_judged: Callable[[str, Judgments], None] | None = None,
+    stop_after: int | None = None,
 ) -> tuple[dict[str, Judgments], dict[str, int]]:
-    """→ ({상황: 판정}, 통계). 판정하지 못한 상황은 결과에 없다."""
+    """→ ({상황: 판정}, 통계). 판정하지 못한 상황은 결과에 없다.
+
+    on_judged 는 상황 하나를 판정할 때마다 부른다 (바로 저장해서 중간에 꺼져도 이어서 하려고).
+    stop_after 를 주면 연속으로 그만큼 실패했을 때 남은 상황을 시작하지 않고 멈춘다
+    (사용량 한도에 걸린 뒤 남은 상황을 모두 헛되이 부르지 않게). 멈추면 stats["stopped"] = 1."""
     out: dict[str, Judgments] = {}
     stats = {"cases": len(pool), "judged": 0, "skipped": 0, "errors": 0}
+    stop, lock = Event(), Lock()
+    failed_in_row = 0
+
+    def call(p: PoolCase) -> Judgments | None:
+        nonlocal failed_in_row
+        if stop.is_set():
+            raise _StoppedError
+        try:
+            j = fn(p)
+        except Exception:
+            with lock:
+                failed_in_row += 1
+                if stop_after and failed_in_row >= stop_after:
+                    stop.set()
+            raise
+        with lock:
+            failed_in_row = 0
+        return j
+
     with ThreadPoolExecutor(max_workers=workers) as ex:
-        futures = {ex.submit(fn, p): p for p in pool}
+        futures = {ex.submit(call, p): p for p in pool}
         for i, fut in enumerate(as_completed(futures), start=1):
             p = futures[fut]
             try:
                 j = fut.result()
+            except _StoppedError:
+                continue
             except Exception as e:  # 한 건 실패로 전체를 멈추지 않는다
                 stats["errors"] += 1
                 if progress:
@@ -177,16 +209,23 @@ def judge_all(
                 continue
             out[p.case] = j
             stats["judged"] += 1
+            if on_judged:
+                on_judged(p.case, j)
             if progress and i % 10 == 0:
                 progress(f"{i}/{len(pool)}")
+    if stop.is_set():
+        stats["stopped"] = 1
     return out, stats
 
 
 def save_judgments(
     pool: list[PoolCase], judged: dict[str, Judgments], path: Path, judge: str
 ) -> None:
-    """한 줄 = 후보 하나: {case, key, law_name, article_no, grade, seed, judge}."""
-    with path.open("w", encoding="utf-8") as f:
+    """한 줄 = 후보 하나: {case, key, law_name, article_no, grade, seed, judge}.
+
+    임시 파일에 다 쓴 뒤 바꿔치기한다 (쓰는 도중 꺼져도 이전 저장본이 깨지지 않게)."""
+    tmp = path.with_name(path.name + ".tmp")
+    with tmp.open("w", encoding="utf-8") as f:
         for p in pool:
             if p.case not in judged:
                 continue
@@ -195,6 +234,7 @@ def save_judgments(
                        "article_no": c.article_no, "grade": judged[p.case][c.key],
                        "seed": c.seed, "judge": judge}  # fmt: skip
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    tmp.replace(path)
 
 
 def load_judgments(path: Path) -> dict[str, Judgments]:

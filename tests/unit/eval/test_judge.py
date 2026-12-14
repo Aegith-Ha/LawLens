@@ -156,3 +156,39 @@ def test_codex_refuses_without_chatgpt_login(monkeypatch: pytest.MonkeyPatch) ->
     with pytest.raises(RuntimeError, match="ChatGPT"):
         X.run_json("질문", {"type": "object"})
     assert calls == [["codex", "login", "status"]]  # 판정 요청은 보내지 않는다
+
+
+def _cases(n: int) -> list[PoolCase]:
+    c = Candidate(key="L1:1", law_id="L1", article_no="1", law_name="가법", text="본문")
+    return [
+        PoolCase(case=f"c-{i}", need="", queries=[], seeds={}, candidates=[c]) for i in range(n)
+    ]
+
+
+def test_judge_all_saves_each_case_and_stops_on_repeated_failures(tmp_path: Path) -> None:
+    """사용량 한도에 걸리면 멈추고, 그때까지 판정한 것은 저장돼 있어 이어서 할 수 있다."""
+    pool = _cases(10)
+    path = tmp_path / "x.judgments.jsonl"
+    calls: list[str] = []
+    saved: dict[str, J.Judgments] = {}
+
+    def limited(p: PoolCase) -> J.Judgments | None:
+        calls.append(p.case)
+        if int(p.case[2:]) >= 3:
+            raise RuntimeError("usage limit")
+        return {"L1:1": 2}
+
+    def save(case: str, j: J.Judgments) -> None:
+        saved[case] = j
+        J.save_judgments(pool, saved, path, "codex")
+
+    _, stats = J.judge_all(pool, limited, workers=1, on_judged=save, stop_after=2)
+    assert stats["judged"] == 3 and stats["stopped"] == 1
+    assert len(calls) == 5  # 2번 연속 실패한 뒤로는 부르지 않는다
+    assert set(J.load_judgments(path)) == {"c-0", "c-1", "c-2"}
+
+    # 이어서: 저장된 상황을 빼고 나머지만
+    todo = [p for p in pool if p.case not in J.load_judgments(path)]
+    _, stats = J.judge_all(todo, lambda p: {"L1:1": 0}, workers=2, on_judged=save, stop_after=2)
+    assert (stats["judged"], "stopped" in stats) == (7, False)
+    assert len(J.load_judgments(path)) == 10
