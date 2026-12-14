@@ -112,7 +112,7 @@ lawlens/
 │   │
 │   ├── api/                    # HTTP 공통
 │   │   ├── health.py           # /health (검색 모델 준비 상태 포함)
-│   │   ├── web.py              # / → static/index.html (빌드 없는 단일 HTML 검색 화면)
+│   │   ├── web.py              # 화면: / → static/index.html (사용자), /admin → static/admin.html (관리자). 빌드 없음
 │   │   ├── errors.py           # 공통 오류 응답 {"detail", "request_id"}
 │   │   └── middleware.py       # request_id, access 로그
 │   │
@@ -129,6 +129,7 @@ lawlens/
 │   │   │   ├── expand.py       # 인용 조문 · 하위법령 · 판례로 컨텍스트 확장 (예정)
 │   │   │   ├── deps.py         # Milvus · bge-m3 · LLM 을 묶은 검색 서비스 (프로세스당 1개)
 │   │   │   └── prompts/        # rewrite.md, rerank.md
+│   │   ├── admin/              # 관리자: 접속량 · 에러 로그 (/api/admin/*, 로그 파일을 읽음)
 │   │   ├── answer/             # ── Phase 2: 인용 포함 답변 (예정). prompts/answer.md
 │   │   └── agent/              # ── Phase 3: tool-use 루프, Tool 정의, 대화 상태, 안전장치 (예정)
 │   │
@@ -426,12 +427,13 @@ uv run uvicorn lawlens.main:app    # 검색 서버
 
 | 주소 | 내용 |
 |---|---|
-| http://localhost:8000/ | 검색 화면 |
+| http://localhost:8000/ | 검색 화면 (사용자) |
+| http://localhost:8000/admin | 관리자 화면: 접속량 · 에러 로그 (배치 내역은 준비 중) |
 | http://localhost:8000/docs | API 문서 |
 | http://localhost:8000/health | 서버 상태. `"model": "ready"` 가 나오면 검색 가능 |
 
 - 서버가 뜬 직후에는 bge-m3 모델을 불러오느라 검색이 바로 되지 않습니다. `/health` 에서 `ready` 를 확인하고 검색합니다.
-- WSL2 에서 띄우면 Windows 브라우저에서 `localhost:8000` 으로 바로 열립니다. 안 열리면 `--host 0.0.0.0` 을 붙여 실행합니다.
+- WSL2 에서 띄우면 Windows 브라우저에서 `localhost:8000` 으로 바로 열립니다. 안 열리면 `--host 0.0.0.0` 을 붙여 실행합니다. 이때는 같은 네트워크의 누구나 관리자 화면(접속 IP · 에러 내용)까지 볼 수 있습니다. 아직 로그인이 없으므로 외부에 공개하기 전에 `/admin` 과 `/api/admin` 에 인증을 붙여야 합니다.
 - `milvus-standalone` 이 계속 꺼지거나 unhealthy 면 `docker logs milvus-standalone` 으로 원인을 확인합니다.
 - 끌 때는 서버를 `Ctrl+C` 로 멈추고 `docker compose stop` 을 실행합니다. `docker compose down -v` 는 DB 데이터까지 지우므로 쓰지 않습니다.
 

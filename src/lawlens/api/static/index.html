@@ -5,48 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LawLens 법령 검색</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f4e8c'/><path d='M9 22l7-12 7 12M11.5 18h9' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="/static/common.css">
 <style>
-:root {
-  --bg: #f6f7f9; --surface: #fff; --surface-2: #f0f2f5; --border: #dfe3e8;
-  --text: #1b1f24; --muted: #5f6b7a; --faint: #8a95a3;
-  --accent: #1f4e8c; --accent-soft: #e6eef8; --accent-text: #fff;
-  --exact: #8a5a00; --exact-soft: #fff6e0; --exact-border: #f0d79a;
-  --mark: #fff1a8; --danger: #b42318; --danger-soft: #fdecea;
-  --shadow: 0 1px 2px rgba(16,24,40,.05), 0 1px 3px rgba(16,24,40,.06);
-  --radius: 10px;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111418; --surface: #181c21; --surface-2: #20252c; --border: #2c333c;
-    --text: #e6e9ed; --muted: #9aa5b1; --faint: #6f7a87;
-    --accent: #7fb0ec; --accent-soft: #1d2b3d; --accent-text: #0e1726;
-    --exact: #f2c45a; --exact-soft: #2a2414; --exact-border: #5a4920;
-    --mark: #5a4a10; --danger: #ff8b80; --danger-soft: #3a1d1b;
-    --shadow: none;
-    color-scheme: dark;
-  }
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--bg); color: var(--text);
-  font: 15px/1.6 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
-}
-a { color: var(--accent); }
-button, input, select { font: inherit; color: inherit; }
-.wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
-
-header.top { background: var(--surface); border-bottom: 1px solid var(--border); }
-header.top .wrap { display: flex; align-items: center; gap: 12px; height: 56px; }
-.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; text-decoration: none; color: var(--text); }
-.brand svg { flex: none; }
-.brand small { font-weight: 400; color: var(--muted); font-size: 13px; }
-.model { margin-left: auto; font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); }
-.dot.ready { background: #2e9e5b; } .dot.loading { background: #d9a400; animation: pulse 1.2s infinite; } .dot.error { background: var(--danger); }
-@keyframes pulse { 50% { opacity: .35; } }
-
 .search { padding: 20px 0 8px; }
 form.q { display: flex; gap: 8px; }
 form.q input[type=search] {
@@ -54,43 +14,21 @@ form.q input[type=search] {
   border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow);
 }
 form.q input[type=search]:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
-.btn {
-  height: 48px; padding: 0 20px; border-radius: var(--radius); border: 0; cursor: pointer;
-  background: var(--accent); color: var(--accent-text); font-weight: 600; white-space: nowrap;
-}
-.btn:disabled { opacity: .6; cursor: progress; }
-
 .opts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 12px; font-size: 13px; color: var(--muted); }
 .opt { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .opt > span:first-child { font-weight: 600; color: var(--text); }
 .opt input[type=date], .opt select {
   height: 32px; padding: 0 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
 }
-.chip, .seg button {
-  height: 30px; padding: 0 11px; border: 1px solid var(--border); background: var(--surface);
-  border-radius: 999px; cursor: pointer; font-size: 13px; color: var(--muted);
-}
-.chip[aria-pressed=true] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 600; }
-.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-.seg button { border: 0; border-radius: 0; height: 30px; }
-.seg button + button { border-left: 1px solid var(--border); }
-.seg button[aria-pressed=true] { background: var(--accent); color: var(--accent-text); font-weight: 600; }
-.linkbtn { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font-size: 13px; text-decoration: underline; }
-
 .status { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin: 18px 0 10px; font-size: 13px; color: var(--muted); min-height: 20px; }
 .status b { color: var(--text); }
 
 section.block { margin-bottom: 22px; }
 section.block > h2 { font-size: 13px; font-weight: 700; color: var(--muted); margin: 0 0 8px; letter-spacing: .02em; }
 
-.card {
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 14px 16px; margin-bottom: 10px; box-shadow: var(--shadow);
-}
 .card.exact { background: var(--exact-soft); border-color: var(--exact-border); }
 .card .head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .rank { font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; min-width: 18px; }
-.badge { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); white-space: nowrap; }
 .card.exact .badge.kind { background: transparent; color: var(--exact); border-color: var(--exact-border); font-weight: 700; }
 .law { font-weight: 700; font-size: 16px; }
 .label { font-weight: 600; }
@@ -102,9 +40,6 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
 .foot .sp { flex: 1; }
 .foot .score { font-variant-numeric: tabular-nums; color: var(--faint); }
 .foot a, .foot button.linkbtn { font-size: 12.5px; }
-
-.notice { padding: 10px 14px; border-radius: var(--radius); background: var(--surface-2); color: var(--muted); font-size: 13.5px; margin-bottom: 12px; }
-.notice.err { background: var(--danger-soft); color: var(--danger); }
 
 .empty { text-align: center; padding: 48px 0 24px; color: var(--muted); }
 .empty h1 { font-size: 22px; color: var(--text); margin: 0 0 6px; }
@@ -126,11 +61,7 @@ dialog .db { padding: 14px 20px 20px; }
 dl.meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 13px; margin: 0 0 14px; color: var(--muted); }
 dl.meta dt { font-weight: 600; color: var(--text); } dl.meta dd { margin: 0; }
 
-footer { color: var(--faint); font-size: 12px; padding: 24px 0 40px; text-align: center; }
-
 @media (max-width: 600px) {
-  .brand small { display: none; }
-  .btn { padding: 0 14px; }
   .opts { gap: 10px 12px; }
   .card { padding: 12px 13px; }
   .body.clamp { -webkit-line-clamp: 9; }
@@ -144,7 +75,14 @@ footer { color: var(--faint); font-size: 12px; padding: 24px 0 40px; text-align:
       <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor" style="color:var(--accent)"/><path d="M9 22l7-12 7 12M11.5 18h9" stroke="var(--surface)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       LawLens <small>법령 하이브리드 검색</small>
     </a>
-    <div class="model" id="model" title="검색 모델(bge-m3) 상태"><span class="dot"></span><span>모델 확인 중</span></div>
+    <!-- 사용자 메뉴: 새 화면이 생기면 여기에 추가 -->
+    <nav class="menu" aria-label="메뉴">
+      <a href="/" aria-current="page">검색</a>
+    </nav>
+    <div class="side">
+      <div class="model" id="model" title="검색 모델(bge-m3) 상태"><span class="dot"></span><span>모델 확인 중</span></div>
+      <a href="/admin">관리자</a>
+    </div>
   </div>
 </header>
 
@@ -187,12 +125,11 @@ footer { color: var(--faint); font-size: 12px; padding: 24px 0 40px; text-align:
   <div class="db" id="dlg-body"></div>
 </dialog>
 
+<script src="/static/common.js"></script>
 <script>
-const $ = (id) => document.getElementById(id);
 const state = { kinds: new Set(), mode: "hybrid", today: "" };
 let inflight = null;
 
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmtDate = (d) => (d ? d.replaceAll("-", ".") : "");
 const validity = (a) => `시행 ${fmtDate(a.valid_from) || "?"} ~ ${a.valid_to ? fmtDate(a.valid_to) : "현행"}`;
 
@@ -312,7 +249,7 @@ async function run(push = true) {
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : `검색 실패 (${res.status})`);
     render(data);
-    pollModel();
+    watchModel();
   } catch (e) {
     if (e.name === "AbortError") return;
     $("status").textContent = "";
@@ -347,17 +284,7 @@ async function openArticle(id) {
   }
 }
 
-async function pollModel() {
-  try {
-    const h = await (await fetch("/health")).json();
-    state.model = h.model;
-    const label = { ready: "검색 모델 준비됨", loading: "검색 모델 불러오는 중", error: "검색 모델 오류" }[h.model] || h.model;
-    $("model").innerHTML = `<span class="dot ${esc(h.model)}"></span><span>${label}</span>`;
-    if (h.model === "loading") setTimeout(pollModel, 3000);
-  } catch {
-    $("model").innerHTML = '<span class="dot error"></span><span>서버 연결 안 됨</span>';
-  }
-}
+const watchModel = () => pollModel((m) => { state.model = m; });
 
 function setPressed(container, pred) {
   for (const b of container.querySelectorAll("button")) b.setAttribute("aria-pressed", String(pred(b)));
@@ -375,7 +302,7 @@ function loadUrl() {
 }
 
 async function init() {
-  pollModel();
+  watchModel();
   const meta = await (await fetch("/api/meta")).json();
   state.today = meta.today;
   $("kinds").insertAdjacentHTML("beforeend", meta.kinds.map((k) => `<button type="button" class="chip" data-v="${esc(k)}" aria-pressed="false">${esc(k)}</button>`).join(""));

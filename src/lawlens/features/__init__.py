@@ -3,8 +3,10 @@
 answer · agent 는 아직 라우터가 없다 (구현 전).
 """
 
+from lawlens.features.admin.router import router as admin_router
 from lawlens.features.search.router import router as search_router
 
 ROUTERS = [
     search_router,
+    admin_router,
 ]
