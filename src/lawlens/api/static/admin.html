@@ -43,16 +43,21 @@ table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
 th { font-size: 12px; color: var(--muted); font-weight: 600; }
 tr:last-child td { border-bottom: 0; }
+td { vertical-align: top; }
+td.wide { white-space: normal; min-width: 220px; }
+td pre { max-width: 480px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 code { font: 12.5px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 
 .err .head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; color: var(--muted); }
 .lv { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--danger-soft); color: var(--danger); }
-.lv.WARNING { background: var(--exact-soft); color: var(--exact); }
+.lv.st-success { background: var(--surface-2); color: var(--text); }
+.lv.st-running { background: var(--accent-soft); color: var(--accent); }
+.lv.WARNING, .lv.st-partial, .lv.st-interrupted { background: var(--exact-soft); color: var(--exact); }
 .err .msg { margin-top: 4px; font-weight: 600; overflow-wrap: anywhere; white-space: pre-wrap; }
-.err details { margin-top: 6px; font-size: 13px; }
-.err summary { cursor: pointer; color: var(--accent); }
-.err pre { margin: 8px 0 0; padding: 10px 12px; max-height: 360px; overflow: auto; background: var(--surface-2); border-radius: 8px; }
+.err details, td details { margin-top: 6px; font-size: 13px; }
+.err summary, td summary { cursor: pointer; color: var(--accent); }
+.err pre, td pre { margin: 8px 0 0; padding: 10px 12px; max-height: 360px; overflow: auto; background: var(--surface-2); border-radius: 8px; }
 </style>
 </head>
 <body>
@@ -96,13 +101,14 @@ code { font: 12.5px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 <script>
 const num = (n) => Number(n).toLocaleString("ko-KR");
 const ms = (v) => (v == null ? "-" : v >= 1000 ? (v / 1000).toFixed(1) + "초" : Math.round(v) + "ms");
+const day = (d) => d.replaceAll("-", ".");
 const when = (ts) => ts.slice(0, 19).replace("T", " ").replaceAll("-", ".");
 const PATH_NAMES = { "/": "검색 화면 열기", "/api/search": "검색", "/api/articles/{id}": "조문 전체 보기", "/api/parse": "질의 분석" };
 
 const PAGES = {
   access: { title: "접속량", days: 1, load: (d) => `/api/admin/access?days=${d}`, render: renderAccess },
   errors: { title: "에러 로그", days: 7, load: (d) => `/api/admin/errors?days=${d}&warnings=${$("warnings").checked}`, render: renderErrors },
-  batch: { title: "배치 내역", render: renderBatch },
+  batch: { title: "배치 내역", load: () => "/api/admin/batches", render: renderBatch },
 };
 let page = "access";
 let inflight = null;
@@ -189,15 +195,51 @@ function renderErrors(r) {
   </article>`).join("");
 }
 
-function renderBatch() {
-  return '<div class="notice">준비 중입니다. 배치 실행 기록을 저장하는 기능을 만든 뒤 여기에 표시합니다.</div>';
+const JOBS = { law_daily: "법령 일배치", law_full: "법령 전체 배치", law_fill_raw: "법령 원본 채우기", raw_import: "원본 파일 옮기기", index_search: "검색 색인", prec_daily: "판례 일배치" };
+const STATUS = { running: "실행 중", success: "성공", partial: "일부 실패", failed: "실패", interrupted: "중단됨" };
+const STATS = { listed: "대상", skipped: "건너뜀", fetched: "조회", unchanged: "변경 없음", saved: "저장", deleted: "삭제", failed: "실패",
+  indexed: "색인", validity_updated: "유효기간 갱신", mismatched: "내용 다름" };
+const jobName = (j) => JOBS[j] || j;
+
+function elapsed(s) {
+  if (s == null) return "-";
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
+  return h ? `${h}시간 ${m}분` : m ? `${m}분 ${s % 60}초` : `${s}초`;
+}
+function target(p) {
+  const out = [];
+  if (p.since) out.push(p.since === p.until ? day(p.since) : `${day(p.since)} ~ ${day(p.until)}`);
+  if (p.rebuild) out.push("전체 다시 만들기");
+  if (p.refetch) out.push("모두 다시 받기");
+  if (p.query) out.push(`검색어 "${p.query}"`);
+  if (p.limit) out.push(`${num(p.limit)}건까지`);
+  if (p.max_pages) out.push(`${num(p.max_pages)}페이지까지`);
+  return out.join(" · ") || "-";
+}
+
+function renderBatch(r) {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const tiles = r.states.length ? `<div class="tiles">${r.states.map((s) => {
+    const ago = Math.round((today - new Date(s.last_success_date + "T00:00:00")) / 86400000);
+    return tile(`${esc(jobName(s.job))} 마지막 반영일`, day(s.last_success_date), ago > 0 ? `${num(ago)}일 전` : "오늘까지 반영됨");
+  }).join("")}</div>` : "";
+  if (!r.items.length) return tiles + '<div class="notice">아직 실행 기록이 없습니다. 다음에 배치를 실행하면 여기에 표시됩니다.</div>';
+  const rows = r.items.map((b) => `<tr>
+    <td>${esc(when(b.started_at))}</td><td>${esc(jobName(b.job))}</td>
+    <td><span class="lv st-${esc(b.status)}">${esc(STATUS[b.status] || b.status)}</span></td>
+    <td class="num">${elapsed(b.duration_s)}</td><td>${esc(target(b.params))}</td>
+    <td class="wide">${Object.entries(b.stats).filter(([, n]) => n).map(([k, n]) => `${esc(STATS[k] || k)} ${num(n)}`).join(" · ") || (b.status === "running" ? "-" : "변경 없음")}
+      ${b.error ? `<details><summary>오류 내용</summary><pre><code>${esc(b.error)}</code></pre></details>` : ""}</td>
+    <td>${esc(b.host)}</td></tr>`).join("");
+  return `${tiles}<section class="card"><h2>실행 기록</h2><div class="scroll"><table>
+    <thead><tr><th>시작</th><th>배치</th><th>상태</th><th class="num">걸린 시간</th><th>대상</th><th>처리 결과</th><th>실행한 컴퓨터</th></tr></thead>
+    <tbody>${rows}</tbody></table></div></section>`;
 }
 
 async function load() {
   const p = PAGES[page];
   inflight?.abort();
   const ctl = (inflight = new AbortController());
-  if (!p.load) { $("note").textContent = ""; $("out").classList.remove("busy"); $("out").innerHTML = p.render(); return; }
   $("out").classList.add("busy");
   try {
     const res = await fetch(p.load(p.days), { signal: ctl.signal });
@@ -223,8 +265,7 @@ function show() {
   for (const a of $("menu").children) {
     if (a.hash === "#" + page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   }
-  $("ctl").hidden = !p.load;
-  $("ctl").style.display = p.load ? "" : "none";
+  $("days").style.display = p.days ? "" : "none";
   $("warn-box").style.display = page === "errors" ? "" : "none";
   for (const b of $("days").children) b.setAttribute("aria-pressed", String(Number(b.dataset.v) === p.days));
   $("out").innerHTML = "";

@@ -11,18 +11,21 @@ from typing import Any
 
 import httpx
 import pytest
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, delete
 from sqlalchemy.orm import Session
 
 from lawlens.batch.law.sync import LAW_DAILY_JOB, LawSync
 from lawlens.batch.pipeline.index_state import IndexStateRepository
 from lawlens.batch.pipeline.indexer import IndexStats, reconcile
-from lawlens.batch.pipeline.raw_store import RawStore
+from lawlens.batch.pipeline.raw_store import DbRawStore, FileRawStore, RawStore, import_files
 from lawlens.batch.pipeline.repositories import LawRepository, SyncStateRepository
+from lawlens.batch.search_index import job as search_job
 from lawlens.common.timeutil import MAX_DATE
 from lawlens.core.config import Settings
 from lawlens.core.database import get_sessionmaker, init_db
+from lawlens.core.db_schema import RawDocumentRow
 from lawlens.core.lawgo.client import LawGoClient
+from lawlens.core.lawgo.targets import Target
 from lawlens.domain.statute import LawVersion
 
 LAW_ID = "000001"
@@ -137,7 +140,7 @@ def env(tmp_path: Path) -> Iterator[Env]:
         get_sessionmaker(engine)() as session,
         LawGoClient(settings, transport=httpx.MockTransport(api.handler)) as client,
     ):
-        store = RawStore(tmp_path / "raw")
+        store = DbRawStore(session)
         sync = LawSync(client, store, session, today=date(2026, 11, 3))
         yield Env(api, indexer, session, sync, store)
 
@@ -265,3 +268,93 @@ def test_migrate_legacy_state_avoids_reindex(env: Env) -> None:
     # 유효기간이 비어 있던 버전 2 만 유효기간 갱신, 재임베딩은 없음
     assert (stats.indexed, stats.validity_updated) == (0, 1)
     assert env.indexer.take() == [("validity", "2_20270101", date(2027, 1, 1), MAX_DATE)]
+
+
+# ── 원본 (raw_document) ─────────────────────────────────
+
+
+def drop_raw(env: Env) -> None:
+    """원본을 파일로 두던 때처럼, 버전은 있고 DB 에 원본은 없는 상태로 만든다."""
+    env.session.execute(delete(RawDocumentRow))
+    env.session.commit()
+
+
+def two_versions(env: Env) -> None:
+    env.api.put("1", "20250101", "v1", reg_dt="20261101")
+    env.api.put("2", "20270101", "v2", reg_dt="20261101")
+    env.sync.full()
+
+
+def test_raw_is_saved_with_version_and_kept_after_deletion(env: Env) -> None:
+    env.api.put("1", "20250101", "v1", reg_dt="20261101")
+    env.sync.daily(since=date(2026, 11, 1))
+    assert env.store.load(Target.EFLAW, "1_20250101") == law_raw("20250101", "v1")
+
+    env.api.delete("1", del_dt="20261103")
+    env.sync.daily()
+    assert env.validity() == {}
+    assert env.store.exists(Target.EFLAW, "1_20250101")  # 원본은 남긴다
+
+
+def test_parse_failure_does_not_replace_good_raw(env: Env) -> None:
+    two_versions(env)
+    env.api.versions[("1", "20250101")] = {"법령": {"이상한": "응답"}}
+    env.api.versions[("3", "20280101")] = {"법령": {"이상한": "응답"}}
+    stats = env.sync.full(refetch=True)
+    assert stats.failed == 2
+    assert env.store.load(Target.EFLAW, "1_20250101") == law_raw("20250101", "v1")
+    assert env.store.load(Target.EFLAW, "3_20280101") == {
+        "법령": {"이상한": "응답"}
+    }  # 새 문서는 남겨 둠
+
+
+def test_fill_raw_fetches_only_missing_and_applies_corrections(env: Env) -> None:
+    two_versions(env)
+    env.index()
+    env.indexer.take()
+    drop_raw(env)
+    env.api.versions[("2", "20270101")] = law_raw("20270101", "v2-정정")
+
+    assert env.sync.fill_raw(limit=1).unchanged == 1  # 내용이 같으면 원본만 저장
+    calls = env.api.detail_calls
+    assert env.sync.fill_raw().saved == 1
+    assert env.api.detail_calls == calls + 1  # 이미 채운 버전은 다시 받지 않는다
+    assert env.sync.versions_without_raw() == []
+    env.index()
+    assert [c[:2] for c in env.indexer.take()] == [("index", "2_20270101")]
+
+
+def test_daily_fills_missing_raw_of_unchanged_version(env: Env) -> None:
+    two_versions(env)
+    drop_raw(env)
+    assert env.sync.daily(since=date(2026, 11, 1)).unchanged == 2
+    assert env.sync.versions_without_raw() == []
+
+
+def test_rebuild_refuses_to_start_without_all_raw(env: Env) -> None:
+    two_versions(env)
+    search_job.run(env.session, env.store, env.indexer)
+    env.indexer.take()
+    drop_raw(env)
+    with pytest.raises(RuntimeError, match="2개"):
+        search_job.run(env.session, env.store, env.indexer, rebuild=True)
+    assert IndexStateRepository(env.session, "search").count() == 2  # 색인 상태는 그대로
+    assert env.indexer.take() == []
+
+    env.sync.fill_raw()
+    assert search_job.run(env.session, env.store, env.indexer, rebuild=True).indexed == 2
+
+
+def test_import_files_skips_existing_and_mismatched(env: Env, tmp_path: Path) -> None:
+    two_versions(env)
+    drop_raw(env)
+    files = FileRawStore(tmp_path / "raw")
+    files.save(Target.EFLAW, "1_20250101", law_raw("20250101", "v1"))
+    files.save(Target.EFLAW, "2_20270101", law_raw("20270101", "예전에 받은 내용"))
+    files.save(Target.EFLAW, "9_20200101", law_raw("20200101", "DB 에 없는 버전"))
+
+    stats = import_files(files, env.session, Target.EFLAW)
+    assert (stats.listed, stats.saved, stats.mismatched) == (3, 2, 1)
+    assert env.sync.versions_without_raw() == ["2_20270101"]
+    assert import_files(files, env.session, Target.EFLAW).skipped == 2
+    assert files.exists(Target.EFLAW, "1_20250101")  # 파일은 지우지 않는다

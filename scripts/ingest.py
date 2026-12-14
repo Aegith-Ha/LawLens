@@ -1,4 +1,4 @@
-"""원본 수집.
+"""원본 수집. 법령 · 판례는 PostgreSQL(raw_document)에, 평가셋용 법령해석례(expc)는 data/raw/expc/ 에 저장한다.
 
 예)
   uv run python -m scripts.ingest --query 민법 --max-pages 1          # 현행 법령 (eflaw, nw=3)
@@ -11,9 +11,10 @@ import logging
 
 import typer
 
-from lawlens.batch.pipeline.collector import collect
-from lawlens.batch.pipeline.raw_store import RawStore
+from lawlens.batch.pipeline.collector import CollectStats, collect
+from lawlens.batch.pipeline.raw_store import DbRawStore, FileRawStore, RawStore
 from lawlens.core.config import get_settings
+from lawlens.core.database import get_sessionmaker, init_db
 from lawlens.core.lawgo.client import LawGoClient
 from lawlens.core.lawgo.targets import Target
 from lawlens.core.logging_setup import setup_logging
@@ -43,17 +44,25 @@ def main(
     if sort:
         search_params["sort"] = sort
     settings = get_settings()
-    store = RawStore(settings.raw_dir)
-    with LawGoClient(settings) as client:
-        stats = collect(
-            client,
-            store,
-            target,
-            query=query,
-            max_pages=max_pages,
-            overwrite=overwrite,
-            **search_params,
-        )
+
+    def run(store: RawStore) -> CollectStats:
+        with LawGoClient(settings) as client:
+            return collect(
+                client,
+                store,
+                target,
+                query=query,
+                max_pages=max_pages,
+                overwrite=overwrite,
+                **search_params,
+            )
+
+    if target is Target.EXPC:  # 평가 코드(eval/golden)가 파일을 직접 읽는다
+        stats = run(FileRawStore(settings.raw_dir))
+    else:
+        init_db()
+        with get_sessionmaker()() as session:
+            stats = run(DbRawStore(session, autocommit=True))
     typer.echo(f"{target}: {stats}")
 
 

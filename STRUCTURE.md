@@ -24,7 +24,7 @@ LawLens는 기능 단위 구조를 씁니다. API 기능(검색, 답변, Agent)�
 | `api/` | HTTP 공통: 헬스체크, 웹 화면, 공통 오류 응답, 요청 로깅 미들웨어 |
 | `features/<기능>/` | API 기능 하나. `router.py`(엔드포인트) · `schemas.py`(요청 · 응답) · `service.py`(로직) · `repository.py`(DB 조회) · `prompts/`(LLM 프롬프트) |
 | `core/indexes/<색인>.py` | Milvus 색인 하나의 약속: 컬렉션 이름, 필드, 임베딩 모델. 만드는 쪽(batch)과 읽는 쪽(features)이 같이 봄 |
-| `batch/pipeline/` | 배치 공통 부품: 수집, raw 저장, 파싱, 법령 저장소, 색인 상태 · 반영 흐름 |
+| `batch/pipeline/` | 배치 공통 부품: 수집, 원본 저장, 파싱, 법령 저장소, 색인 상태 · 반영 흐름, 실행 기록 |
 | `batch/<이름>/` | 배치 하나 (`law/sync.py`, `precedent/sync.py`). 실행은 `scripts/sync.py` |
 | `batch/<색인>_index/` | 색인 하나 만들기: 청킹, Indexer, `job.py` (`search_index/` = 검색 색인 law_chunks) |
 
@@ -34,7 +34,7 @@ LawLens는 기능 단위 구조를 씁니다. API 기능(검색, 답변, Agent)�
 
 | 단계 | 같이 쓰나 | 위치 |
 |---|---|---|
-| 수집 · raw 저장 · 파싱 · PostgreSQL 저장 · 유효기간 | **모든 기능이 같이** (같은 날짜에 기능마다 다른 조문이 보이면 안 되므로) | `batch/pipeline/`, `batch/law/` |
+| 수집 · 원본 저장(`raw_document`) · 파싱 · PostgreSQL 저장 · 유효기간 | **모든 기능이 같이** (같은 날짜에 기능마다 다른 조문이 보이면 안 되므로) | `batch/pipeline/`, `batch/law/` |
 | 청킹 · 전처리 · 임베딩 모델 · Milvus 컬렉션 | **색인마다 따로** | `core/indexes/<색인>.py`, `batch/<색인>_index/` |
 | 색인 상태 (무엇을 반영했나) | **색인마다 따로** (`index_state` 테이블, 색인 이름별) | `batch/pipeline/index_state.py` |
 | 차이 반영 흐름 (새 버전 · 변경 · 삭제) | 같이 (흐름만. 무엇을 넣을지는 색인의 Indexer) | `batch/pipeline/indexer.py` |
@@ -50,6 +50,7 @@ LawLens는 기능 단위 구조를 씁니다. API 기능(검색, 답변, Agent)�
 | 새 기능 | `features/<기능>/` 폴더를 만들고 `features/__init__.py`의 `ROUTERS`에 등록 |
 | 라우터 | `router.py`는 요청을 검증하고 `service` · `repository`를 부르기만 함. 로직을 넣지 않음 |
 | 새 배치 | `batch/<이름>/`을 만들고 `scripts/`에 typer 명령을 추가. 공통 부품은 `batch/pipeline/`에 |
+| 배치 실행 기록 | `scripts/`에서 배치를 `run_log.record_run()`으로 감싸 `batch_run`에 남김. 관리자 화면의 배치 이름은 `admin.html`의 `JOBS`에 추가 |
 | 프롬프트 | 기능의 `prompts/*.md`. 글자 하나만 바뀌어도 평가의 LLM 응답 저장본(`eval/llm_responses.jsonl`)을 못 쓰고 새로 호출(유료)하므로, 검색 프롬프트는 `tests/unit/features/search/test_prompts.py`가 해시로 확인 |
 | 비밀값 | `.env`에만 둠. `.env.example`만 커밋 |
 | 로그 | `logging.getLogger(__name__)`만 사용. 설정은 `core/logging_setup.py` 한 곳. 요청 · 응답 본문은 남기지 않음 |

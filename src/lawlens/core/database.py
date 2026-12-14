@@ -1,7 +1,8 @@
 """SQLAlchemy 엔진 · 세션."""
 
+import json
 from collections.abc import Iterator
-from functools import lru_cache
+from functools import lru_cache, partial
 
 from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import Session, sessionmaker
@@ -12,7 +13,12 @@ from lawlens.core.db_schema import Base
 
 @lru_cache
 def get_engine() -> Engine:
-    return create_engine(get_settings().database_url, pool_pre_ping=True)
+    return create_engine(
+        get_settings().database_url,
+        pool_pre_ping=True,
+        # 한글을 \uXXXX 로 바꾸지 않고 저장한다 (JSON 원본의 크기가 두 배가 되지 않게)
+        json_serializer=partial(json.dumps, ensure_ascii=False, separators=(",", ":")),
+    )
 
 
 def get_sessionmaker(engine: Engine | None = None) -> sessionmaker[Session]:

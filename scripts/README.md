@@ -11,7 +11,7 @@ uv run python -m scripts.sync --help
 | 파일 | 용도 | 필요한 것 |
 |---|---|---|
 | [sync.py](sync.py) | 동기화. `law`: 법령 수집·적재·색인 (전체 배치 / 일배치 / 재색인), `prec`: 판례 (구현 예정) | `.env`의 `LAW_API_OC`, PostgreSQL, Milvus |
-| [ingest.py](ingest.py) | 원본(raw) 수집만. 현재는 판례 수집용 | `LAW_API_OC` |
+| [ingest.py](ingest.py) | 원본(raw) 수집만. 판례, 평가셋용 법령해석례 | `LAW_API_OC`, PostgreSQL(`expc` 제외) |
 | [init_milvus.py](init_milvus.py) | Milvus collection 생성 | Milvus |
 | [eval.py](eval.py) | 평가셋 만들기 · 검색 평가 | PostgreSQL, Milvus (B 만들기는 `ANTHROPIC_API_KEY`) |
 
@@ -30,7 +30,7 @@ uv run python -m scripts.sync prec --help
 
 ## sync law — 법령 동기화
 
-API에서 법령(`eflaw`)을 받아 **원본 저장 → 파싱 → PostgreSQL → Milvus** 순서로 반영합니다. 테이블은 처음 실행할 때 자동으로 만들어집니다. 처리 방식은 [README 6장](../README.md#6-데이터-동기화-전체-배치--일배치)에 있습니다.
+API에서 법령(`eflaw`)을 받아 **파싱 → PostgreSQL(원본 · 조문) → Milvus** 순서로 반영합니다. 테이블은 처음 실행할 때 자동으로 만들어집니다. 처리 방식은 [README 6장](../README.md#6-데이터-동기화-전체-배치--일배치)에 있습니다.
 
 ### law full — 전체 배치
 
@@ -72,6 +72,25 @@ cron 예시 (매일 새벽 3시):
 0 3 * * * cd /home/<사용자>/lawlens && ~/.local/bin/uv run python -m scripts.sync law daily >> logs/sync_law.log 2>&1
 ```
 
+### law import-raw · fill-raw — 원본 채우기
+
+API 응답 원본은 PostgreSQL의 `raw_document`에 저장합니다. 원본을 파일(`data/raw/`)로 두던 때 적재한 버전은 DB에 원본이 없으므로 한 번 채워야 합니다. 원본이 모두 있어야 전체 재색인(`index --rebuild`)을 할 수 있습니다.
+
+```bash
+uv run python -m scripts.sync law import-raw                       # data/raw 의 법령 · 판례 파일을 DB 로 (API 호출 없음)
+uv run python -m scripts.sync law import-raw --raw-dir /백업/raw    # 다른 폴더에서
+uv run python -m scripts.sync law fill-raw --limit 10              # 남은 것만 API 로, 10건 시험
+uv run python -m scripts.sync law fill-raw                         # 남은 것 전부
+```
+
+- `import-raw`는 DB에 있는 버전과 내용(해시)이 다른 파일은 옮기지 않습니다. 파일은 지우지 않습니다.
+- `fill-raw`는 그사이 정정된 버전의 **조문도 새 내용으로 바꾸고** 색인에 반영합니다. 평가 도중에는 실행하지 않습니다.
+- 중간에 멈춰도 다시 실행하면 남은 것만 이어서 합니다.
+
+### 실행 기록
+
+`sync` 명령을 실행할 때마다 `batch_run`에 기록이 남습니다(수집과 색인은 따로). 관리자 화면 http://localhost:8000/admin#batch 에서 봅니다.
+
 ## sync index — Milvus 색인 반영 (색인마다)
 
 API를 호출하지 않고 PostgreSQL과 각 색인의 차이만 맞춥니다. `law full · daily`가 끝나면 자동으로 실행되고, `--no-index`로 적재했거나 반영이 실패했을 때 직접 씁니다. 색인마다 반영 상태를 따로 저장하므로(`index_state`), 한 색인을 다시 만들어도 다른 색인에는 영향이 없습니다.
@@ -84,7 +103,7 @@ uv run python -m scripts.sync index search --rebuild   # 검색 색인만 전체
 
 예전 명령 `law reindex`(= `index`), `law reindex --all`(= `index --rebuild`, 모든 색인)도 그대로 됩니다.
 
-재색인은 `data/raw/eflaw/`의 원본을 다시 파싱합니다. 원본이 없는 버전(예: 백업 복원으로 적재한 버전)은 재색인할 수 없으니, 원본이 있는 곳에서 실행합니다.
+재색인은 PostgreSQL의 원본(`raw_document`)을 다시 파싱합니다. 원본이 없는 버전이 하나라도 있으면 `--rebuild`는 시작하지 않고 멈춥니다. 먼저 `law import-raw` · `fill-raw`로 채웁니다.
 
 새 색인 추가: `core/indexes/<색인>.py`(컬렉션 · 필드 · 모델), `batch/<색인>_index/`(청킹 · Indexer · `job.py`의 `build_indexer` · `run`)를 만들고 `scripts/sync.py`의 `INDEXES`에 등록합니다.
 
@@ -96,7 +115,7 @@ uv run python -m scripts.sync index search --rebuild   # 검색 색인만 전체
 
 ## ingest.py — 원본 수집
 
-API 응답을 `data/raw/{target}/` 에 JSON으로 저장만 합니다(DB·Milvus 반영 없음). 이미 받은 문서는 건너뜁니다. 법령은 `sync law`를 쓰고, 이 파일은 판례처럼 아직 파서가 없는 데이터를 미리 받아 둘 때 씁니다.
+API 응답 원본을 저장만 합니다(파싱 · 색인 없음). 법령 · 판례는 PostgreSQL `raw_document`에, 평가셋용 법령해석례(`expc`)는 `data/raw/expc/`에 JSON 파일로 저장합니다. 이미 받은 문서는 건너뜁니다. 법령은 `sync law`를 쓰고, 이 파일은 판례처럼 아직 파서가 없는 데이터를 미리 받아 둘 때 씁니다.
 
 ```bash
 uv run python -m scripts.ingest --target prec --query 손해배상 --max-pages 1
@@ -120,7 +139,7 @@ uv run python -m scripts.ingest --target prec --query 손해배상 --max-pages 1
 
 ```bash
 uv run python -m scripts.init_milvus
-uv run python -m scripts.init_milvus --drop   # 기존 collection 삭제 후 재생성 → 이후 sync index search --rebuild
+uv run python -m scripts.init_milvus --drop   # 기존 collection 삭제 후 재생성 → 이후 sync index search --rebuild (원본이 모두 있어야 함)
 ```
 
 ---

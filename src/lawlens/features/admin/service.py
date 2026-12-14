@@ -1,14 +1,18 @@
-"""접속량 집계와 에러 목록. 로그 파일만 읽고 DB 는 쓰지 않는다."""
+"""접속량 집계 · 에러 목록(로그 파일)과 배치 내역(PostgreSQL). 모두 읽기만 한다."""
 
 import math
 import re
 from collections import Counter
 from collections.abc import Sequence
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from lawlens.features.admin import log_reader
+from sqlalchemy.orm import Session
+
+from lawlens.common.text import mask_secrets
+from lawlens.common.timeutil import KST, now_kst
+from lawlens.features.admin import log_reader, repository
 
 # 화면이 자동으로 부르거나 관리자가 보는 요청. 접속량에서 뺀다
 _IGNORED = re.compile(
@@ -18,6 +22,9 @@ _ARTICLE = re.compile(r"^/api/articles/.+")
 SEARCH_PATH = "/api/search"
 
 ERROR_LEVELS = {"ERROR", "CRITICAL"}
+
+# 이보다 오래 running 이면 강제 종료돼 끝을 기록하지 못한 것으로 본다
+STALE_AFTER = timedelta(hours=24)
 
 
 def _days(until: date, days: int) -> list[date]:
@@ -89,8 +96,8 @@ def _entry(source: str, row: dict[str, Any], request: dict[str, Any] | None) -> 
         "level": row.get("level"),
         "source": source,
         "logger": row.get("logger"),
-        "message": log_reader.mask(str(row.get("msg") or "")),
-        "exception": log_reader.mask(str(exc)) if exc else None,
+        "message": mask_secrets(str(row.get("msg") or "")),
+        "exception": mask_secrets(str(exc)) if exc else None,
         "request_id": None if rid == "-" else rid,
         "request": f"{request['method']} {request['path']}" if request else None,
         "status": request.get("status") if request else None,
@@ -123,3 +130,37 @@ def error_list(
         ]
     items.sort(key=lambda x: str(x["ts"]), reverse=True)
     return {"total": len(items), "items": items[:limit]}
+
+
+def _kst(dt: datetime) -> datetime:
+    return dt.replace(tzinfo=KST) if dt.tzinfo is None else dt.astimezone(KST)
+
+
+def batch_history(session: Session, limit: int, now: datetime | None = None) -> dict[str, Any]:
+    """배치 실행 기록(최신순)과 배치별 마지막 반영일."""
+    now = now or now_kst()
+    rows = repository.batch_runs(session, limit) if repository.has_batch_runs(session) else []
+    items = []
+    for r in rows:
+        started = _kst(r.started_at)
+        finished = _kst(r.finished_at) if r.finished_at else None
+        stale = r.status == "running" and now - started > STALE_AFTER
+        items.append(
+            {
+                "id": r.id,
+                "job": r.job,
+                "status": "interrupted" if stale else r.status,
+                "started_at": started.isoformat(timespec="seconds"),
+                "finished_at": finished.isoformat(timespec="seconds") if finished else None,
+                "duration_s": round((finished - started).total_seconds()) if finished else None,
+                "host": r.host,
+                "params": r.params,
+                "stats": r.stats,
+                "error": r.error,
+            }
+        )
+    states = [
+        {"job": s.job, "last_success_date": s.last_success_date}
+        for s in repository.sync_states(session)
+    ]
+    return {"states": states, "items": items}

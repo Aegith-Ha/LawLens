@@ -1,7 +1,7 @@
 """색인 반영의 공통 흐름. 색인마다 Indexer 구현(청킹 · 임베딩 · 컬렉션)만 다르다.
 
 PostgreSQL(law_version)이 기준이고, 색인은 index_state 에 기록된 자기 상태와 비교해 차이만 반영한다.
-    - 새 버전 · 내용 변경   → raw 를 다시 파싱해 index_version (재임베딩)
+    - 새 버전 · 내용 변경   → 원본(raw_document)을 다시 파싱해 index_version (재임베딩)
     - 유효기간만 변경       → update_validity (재임베딩 없음)
     - law_version 에서 삭제 → delete_version
 """
@@ -42,10 +42,14 @@ class IndexStats:
 
 
 def reconcile(
-    session: Session, store: RawStore, state: IndexStateRepository, indexer: Indexer
+    session: Session,
+    store: RawStore,
+    state: IndexStateRepository,
+    indexer: Indexer,
+    stats: IndexStats | None = None,
 ) -> IndexStats:
     """PostgreSQL 과 이 색인의 차이를 맞춘다. 버전 하나마다 커밋해서 중간에 멈춰도 이어서 한다."""
-    stats = IndexStats()
+    stats = stats or IndexStats()
     for key in state.orphans():
         indexer.delete_version(key)
         state.remove(key)

@@ -129,14 +129,15 @@ lawlens/
 │   │   │   ├── expand.py       # 인용 조문 · 하위법령 · 판례로 컨텍스트 확장 (예정)
 │   │   │   ├── deps.py         # Milvus · bge-m3 · LLM 을 묶은 검색 서비스 (프로세스당 1개)
 │   │   │   └── prompts/        # rewrite.md, rerank.md
-│   │   ├── admin/              # 관리자: 접속량 · 에러 로그 (/api/admin/*, 로그 파일을 읽음)
+│   │   ├── admin/              # 관리자: 접속량 · 에러 로그(로그 파일) · 배치 내역(batch_run) (/api/admin/*)
 │   │   ├── answer/             # ── Phase 2: 인용 포함 답변 (예정). prompts/answer.md
 │   │   └── agent/              # ── Phase 3: tool-use 루프, Tool 정의, 대화 상태, 안전장치 (예정)
 │   │
 │   └── batch/                  # ── Phase 1: 수집 · 적재 · 색인 (API 쪽과 서로 import 하지 않음)
 │       ├── pipeline/           # 배치 공통 부품 (법령 데이터는 모든 기능이 같이 씀)
-│       │   ├── collector.py    # 목록 조회 → 본문 조회 → raw 저장
-│       │   ├── raw_store.py    # data/raw/{target}/{id}.json 저장 · 조회
+│       │   ├── collector.py    # 목록 조회 → 본문 조회 → 원본 저장
+│       │   ├── raw_store.py    # 원본 저장 · 조회: PostgreSQL raw_document (평가용 해석례만 data/raw/expc/ 파일)
+│       │   ├── run_log.py      # 배치 실행 기록 (batch_run 테이블)
 │       │   ├── statute_parser.py   # 법령 → 조/항/호/목 트리
 │       │   ├── precedent_parser.py # 판례 → 판시사항/판결요지/참조조문/전문 (예정)
 │       │   ├── repositories.py # 버전 저장 · 삭제, 유효기간 계산
@@ -168,7 +169,7 @@ lawlens/
 │   └── cache/                  # (git ignore) 질의 임베딩 캐시
 │
 ├── docs/                       # eval_datasets.xlsx (평가셋을 엑셀로)
-├── data/                       # (git ignore) raw/
+├── data/                       # (git ignore) raw/expc (평가셋용 해석례 원본)
 ├── logs/                       # (git ignore) api/app · access-YYYY-MM-DD.log, batch/<배치>-YYYY-MM-DD.log
 ├── notebooks/                  # 탐색용
 ├── web/                        # (Phase 3) 프론트엔드
@@ -194,6 +195,8 @@ Law              (law_id[법령ID], 법령명, 법령구분[법률/대통령령/
      └─ Article  (article_id = {version_key}:{조문번호}, 조문제목, 편/장/절 경로, 본문(항·호·목 포함), 삭제 여부)
 
 Precedent        (prec_id, 사건번호, 사건명, 법원명, 선고일자, 사건종류, 판시사항, 판결요지, 전문)
+RawDocument      (target, doc_id, body, fetched_at)       # API 응답 원본 JSON (eflaw 의 doc_id = version_key)
+BatchRun         (job, status, started_at, finished_at, host, params, stats, error)   # 배치 실행 기록
 Reference        (from_type, from_id, to_type, to_id, raw_text)   # 조문↔조문, 판례→참조조문
 IndexState       (index_name, version_key, content_hash, valid_from, valid_to)   # Milvus 색인마다의 반영 상태
 Term             (용어, 정의, 동의어)                                 # 법령용어 사전
@@ -206,7 +209,7 @@ Term             (용어, 정의, 동의어)                                 # �
   - 과거 시점 검색("2020년 당시"): `valid_from <= 그날 < valid_to`
   - 시행예정 버전이 들어오는 순간 직전 버전의 `valid_to`가 정해지므로, **시행일이 지나면 아무 작업 없이 검색 결과가 바뀝니다.**
 
-**역할 분담:** PostgreSQL은 원문·관계·버전 정보의 기준 저장소(source of truth)이고, Milvus는 검색용 인덱스입니다. Milvus 데이터는 언제든 PostgreSQL에서 다시 만들 수 있게 합니다.
+**역할 분담:** PostgreSQL은 원문·관계·버전 정보의 기준 저장소(source of truth)이고, Milvus는 검색용 인덱스입니다. Milvus 데이터는 언제든 PostgreSQL에서 다시 만들 수 있게 합니다. API 응답 원본도 PostgreSQL(`raw_document`)에 두므로 **PostgreSQL만 백업하면 전부 복구할 수 있습니다** (Milvus 백업은 다시 임베딩하는 시간을 줄이는 용도).
 
 ### Milvus collection 스키마 (초안)
 
@@ -250,7 +253,7 @@ Term             (용어, 정의, 동의어)                                 # �
 
 ```
 본문 조회(eflaw, MST+efYd) → 원본 해시 비교 ─(같음)→ 건너뜀
-                                └─(다름)→ raw 저장 → 파싱 → PostgreSQL 저장
+                                └─(다름)→ 파싱 → 원본 · 조문을 함께 PostgreSQL 저장
 → 영향받은 법령의 유효기간 재계산
                     (여기까지가 모든 기능이 같이 쓰는 법령 데이터)
 → 색인마다 따로 Milvus 반영 (scripts.sync index, 지금은 검색 색인 search 하나)
@@ -263,12 +266,16 @@ Term             (용어, 정의, 동의어)                                 # �
 
 예전에는 `law_version`의 `indexed_hash` · `indexed_valid_*` 컬럼에 색인 하나의 상태를 저장했습니다. 검색 색인을 처음 반영할 때 이 값을 `index_state`로 옮기므로 다시 색인하지 않습니다(옛 컬럼은 그 뒤로 쓰지 않음).
 
+원본(`raw_document`)은 조문과 한 트랜잭션으로 저장하고, API에서 삭제된 법령의 원본도 지우지 않습니다. 배치를 실행할 때마다 `batch_run`에 시작 · 종료 시각, 상태, 처리 건수, 오류가 남고 관리자 화면(`/admin`)의 배치 내역에서 볼 수 있습니다.
+
 ### 배치 종류
 
 | 명령 | 용도 | 동작 |
 |---|---|---|
 | `scripts.sync law full` | 최초 적재, 가끔 점검 | `eflaw` 목록(기본 `nw=2,3`: 시행예정+현행)을 받습니다. DB에 이미 있는 버전은 건너뜁니다(`--refetch`로 강제). 목록에 없는 버전을 지우는 정리는 하지 않습니다(개정 전 버전이 현행 목록에서 빠지는 건 정상이므로). |
 | `scripts.sync law daily` | 매일 (cron) | 마지막 성공일 3일 전부터 오늘까지 하루씩 `lsHstInf` + `delHst`를 반영합니다. 하루가 끝날 때마다 진행 상태(`sync_state`)를 저장하므로 실패해도 그 날짜부터 이어서 합니다. |
+| `scripts.sync law import-raw` | 파일로 받아 둔 원본을 DB로 (한 번) | `data/raw`의 법령 · 판례 JSON을 `raw_document`로 옮깁니다. API를 부르지 않습니다. DB의 버전과 내용이 다른 파일은 옮기지 않습니다. |
+| `scripts.sync law fill-raw` | 원본이 없는 버전 채우기 (한 번) | 원본이 없는 법령 버전만 API로 다시 받습니다. 그사이 정정된 버전은 조문도 새 내용으로 바뀌고 색인에 반영됩니다. |
 | `scripts.sync index [색인]` | Milvus 반영 · 복구 | API 호출 없이 PostgreSQL ↔ 색인 차이만 반영합니다. 색인을 주지 않으면 전부, `--rebuild`면 그 색인만 전체 재색인(청킹 · 임베딩 모델 변경 시). `law full · daily`가 끝나면 자동으로 실행됩니다. 예전 명령 `law reindex [--all]`도 그대로 됩니다. |
 
 - 모든 단계가 **멱등**이라 같은 날짜를 다시 돌려도 결과가 같습니다. 늦게 등록되는 데이터를 놓치지 않도록 일배치는 최근 3일을 겹쳐서 다시 확인합니다(`--overlap-days`).
@@ -428,7 +435,7 @@ uv run uvicorn lawlens.main:app    # 검색 서버
 | 주소 | 내용 |
 |---|---|
 | http://localhost:8000/ | 검색 화면 (사용자) |
-| http://localhost:8000/admin | 관리자 화면: 접속량 · 에러 로그 (배치 내역은 준비 중) |
+| http://localhost:8000/admin | 관리자 화면: 접속량 · 에러 로그 · 배치 내역 |
 | http://localhost:8000/docs | API 문서 |
 | http://localhost:8000/health | 서버 상태. `"model": "ready"` 가 나오면 검색 가능 |
 

@@ -2,7 +2,7 @@
 
 처리 단위는 법령 버전 (MST, 시행일자). 한 버전은 다음 순서로 처리된다.
 
-    본문 조회(eflaw) → raw 해시 비교 → raw 저장 → 파싱 → DB 저장
+    본문 조회(eflaw) → 원본 해시 비교 → 파싱 → 원본 · 조문을 한 트랜잭션으로 DB 저장
     → 영향받은 법령의 유효기간 재계산
 
 여기까지가 모든 기능이 같이 쓰는 "법령 데이터"다. Milvus 색인은 색인마다 따로 반영한다
@@ -19,8 +19,6 @@
 놓치지 않도록 마지막 성공일 이전 며칠(overlap_days)을 겹쳐서 다시 확인한다.
 """
 
-import hashlib
-import json
 import logging
 from dataclasses import dataclass
 from datetime import date, timedelta
@@ -28,7 +26,7 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
-from lawlens.batch.pipeline.raw_store import RawStore
+from lawlens.batch.pipeline.raw_store import RawStore, content_hash
 from lawlens.batch.pipeline.repositories import LawRepository, SyncStateRepository
 from lawlens.batch.pipeline.statute_parser import parse_law
 from lawlens.common.timeutil import date_range, parse_yyyymmdd, today_kst
@@ -40,11 +38,6 @@ log = logging.getLogger(__name__)
 
 LAW_DAILY_JOB = "law_daily"
 LAW_KIND = 1  # delHst knd: 법령
-
-
-def content_hash(raw: dict[str, Any]) -> str:
-    data = json.dumps(raw, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-    return hashlib.sha256(data.encode("utf-8")).hexdigest()
 
 
 @dataclass
@@ -81,6 +74,7 @@ class LawSync:
         query: str | None = None,
         max_pages: int | None = None,
         refetch: bool = False,
+        stats: SyncStats | None = None,
     ) -> SyncStats:
         """eflaw 목록 전체를 받아 저장한다.
 
@@ -90,7 +84,7 @@ class LawSync:
         목록에 없는 버전을 지우는 정리 작업은 하지 않는다. 현행만 받는 경우 개정 전 버전이
         목록에서 빠지는 것이 정상이기 때문이다. 삭제는 delHst(일배치)로만 반영한다.
         """
-        stats = SyncStats()
+        stats = stats or SyncStats()
         affected: set[str] = set()
         existing = set() if refetch else self.repo.all_version_keys()
 
@@ -110,24 +104,49 @@ class LawSync:
             self.session.commit()
         return stats
 
+    # ── 원본 채우기 ─────────────────────────────────────
+    def versions_without_raw(self) -> list[str]:
+        """DB 에 법령 버전은 있는데 원본이 없는 version_key."""
+        return sorted(self.repo.all_version_keys() - set(self.store.iter_ids(Target.EFLAW)))
+
+    def fill_raw(self, limit: int | None = None, stats: SyncStats | None = None) -> SyncStats:
+        """원본이 없는 버전만 API 로 다시 받아 채운다. 중간에 멈춰도 다시 돌리면 이어서 한다.
+
+        받은 내용이 DB 와 같으면 원본만 저장하고, 그사이 정정됐으면 조문도 새 내용으로 바꾼다.
+        """
+        stats = stats or SyncStats()
+        affected: set[str] = set()
+        for key in self.versions_without_raw()[:limit]:
+            mst, efyd = key.split("_")
+            self._process_item({"법령일련번호": mst, "시행일자": efyd}, stats, affected)
+        self._finalize(affected)
+        return stats
+
     # ── 일배치 ──────────────────────────────────────────
+    def daily_period(
+        self, since: date | None = None, until: date | None = None, overlap_days: int = 3
+    ) -> tuple[date, date]:
+        """일배치가 확인할 기간. since 가 없으면 (마지막 성공일 - overlap_days) 부터,
+        성공 기록도 없으면 (until - overlap_days) 부터."""
+        end = until or self.today
+        last = self.state.get(LAW_DAILY_JOB)
+        return since or ((last or end) - timedelta(days=overlap_days)), end
+
     def daily(
         self,
         since: date | None = None,
         until: date | None = None,
         overlap_days: int = 3,
+        stats: SyncStats | None = None,
     ) -> SyncStats:
-        """since ~ until 의 변경을 하루씩 반영한다.
+        """daily_period() 의 변경을 하루씩 반영한다.
 
-        since 를 주지 않으면 (마지막 성공일 - overlap_days) 부터, 기록이 없으면
-        (until - overlap_days) 부터 시작한다. 하루가 끝날 때마다 진행 상태를 저장하므로
+        하루가 끝날 때마다 진행 상태를 저장하므로
         중간에 실패해도 다음 실행 때 그 날짜부터 다시 한다.
         """
-        end = until or self.today
+        start, end = self.daily_period(since, until, overlap_days)
         last = self.state.get(LAW_DAILY_JOB)
-        start = since or ((last or end) - timedelta(days=overlap_days))
-
-        stats = SyncStats()
+        stats = stats or SyncStats()
         for d in date_range(start, end):
             ds = f"{d:%Y%m%d}"
             affected: set[str] = set()
@@ -183,16 +202,24 @@ class LawSync:
         h = content_hash(raw)
         if not force and self.repo.get_content_hash(key) == h:
             stats.unchanged += 1
+            if not self.store.exists(Target.EFLAW, key):  # 원본을 파일로 두던 때 저장한 버전
+                self.store.save(Target.EFLAW, key, raw)
+                self.session.commit()
             return
 
-        self.store.save(Target.EFLAW, key, raw)
         try:
             version = parse_law(raw, mst=mst, effective_date=eff)
         except Exception:
-            log.exception("파싱 실패: %s (raw 는 저장됨)", key)
             stats.failed += 1
+            if self.repo.get_version(key) is None:
+                log.exception("파싱 실패: %s (원본은 저장됨)", key)
+                self.store.save(Target.EFLAW, key, raw)
+                self.session.commit()
+            else:  # 이미 저장된 조문과 짝이 맞는 원본을 덮어쓰지 않는다
+                log.exception("파싱 실패: %s (기존 원본 · 조문을 그대로 둠)", key)
             return
 
+        self.store.save(Target.EFLAW, key, raw)
         self.repo.save_version(version, h)
         self.session.commit()
         affected.add(version.law.law_id)

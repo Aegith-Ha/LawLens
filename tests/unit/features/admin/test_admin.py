@@ -1,17 +1,20 @@
 """관리자 기능: 로그 파일 집계와 API."""
 
 import json
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
 
-from lawlens.common.timeutil import today_kst
+from lawlens.common.text import mask_secrets
+from lawlens.common.timeutil import KST, today_kst
 from lawlens.core.config import get_settings
+from lawlens.core.database import get_sessionmaker, init_db
+from lawlens.core.db_schema import BatchRunRow, SyncStateRow
 from lawlens.features.admin import service
-from lawlens.features.admin.log_reader import mask
 from lawlens.main import app
 
 DAY = date(2026, 12, 14)
@@ -92,7 +95,7 @@ def test_errors_join_request_and_include_batch(tmp_path: Path) -> None:
 
 
 def test_mask_hides_db_password() -> None:
-    assert mask("postgresql+psycopg://u:pw@host/db") == "postgresql+psycopg://u:***@host/db"
+    assert mask_secrets("postgresql+psycopg://u:pw@host/db") == "postgresql+psycopg://u:***@host/db"
 
 
 def test_api_reads_configured_log_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -102,3 +105,43 @@ def test_api_reads_configured_log_dir(tmp_path: Path, monkeypatch: pytest.Monkey
     assert client.get("/api/admin/access").json()["searches"] == 1
     assert client.get("/api/admin/errors").json() == {"total": 0, "items": []}
     assert client.get("/api/admin/access", params={"days": 0}).status_code == 422
+
+
+def test_batch_history_orders_and_marks_interrupted(tmp_path: Path) -> None:
+    engine = create_engine(f"sqlite:///{tmp_path / 'test.db'}")
+    init_db(engine)
+    now = datetime(2026, 12, 14, 12, tzinfo=KST)
+
+    def run(status: str, started: datetime, finished: datetime | None) -> BatchRunRow:
+        return BatchRunRow(
+            job="law_daily", status=status, started_at=started, finished_at=finished,
+            host="pc", params={}, stats={"saved": 1},
+        )  # fmt: skip
+
+    with get_sessionmaker(engine)() as s:
+        s.add(run("running", datetime(2026, 12, 12, 3, tzinfo=KST), None))
+        s.add(
+            run(
+                "success",
+                datetime(2026, 12, 13, 3, tzinfo=KST),
+                datetime(2026, 12, 13, 3, 2, 5, tzinfo=KST),
+            )
+        )
+        s.add(run("running", datetime(2026, 12, 14, 11, tzinfo=KST), None))
+        s.add(SyncStateRow(job="law_daily", last_success_date=DAY, updated_at=now))
+        s.commit()
+        r = service.batch_history(s, 10, now)
+        assert [x["status"] for x in r["items"]] == ["running", "success", "interrupted"]
+        assert r["items"][1]["duration_s"] == 125
+        assert r["items"][1]["started_at"] == "2026-12-13T03:00:00+09:00"
+        assert r["states"] == [{"job": "law_daily", "last_success_date": DAY}]
+        assert len(service.batch_history(s, 1, now)["items"]) == 1
+
+
+def test_batch_history_before_first_run(tmp_path: Path) -> None:
+    """batch_run 테이블은 배치가 처음 돌 때 만들어진다. 그 전에도 화면은 열려야 한다."""
+    engine = create_engine(f"sqlite:///{tmp_path / 'test.db'}")
+    init_db(engine)
+    BatchRunRow.__table__.drop(engine)  # type: ignore[attr-defined]
+    with get_sessionmaker(engine)() as s:
+        assert service.batch_history(s, 10) == {"states": [], "items": []}

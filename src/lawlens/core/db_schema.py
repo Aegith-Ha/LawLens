@@ -1,6 +1,7 @@
 """PostgreSQL 테이블 정의 (원문 · 버전 · 관계의 기준 저장소).
 
-Milvus 색인은 이 테이블과 raw 저장소에서 언제든 다시 만들 수 있어야 한다.
+Milvus 색인은 이 테이블(원본 raw_document 포함)에서 언제든 다시 만들 수 있어야 한다.
+그래서 PostgreSQL 만 백업하면 전부 복구할 수 있다.
 
 유효기간: 법령 버전마다 [valid_from, valid_to) 구간을 저장한다.
     valid_from = 시행일자
@@ -11,8 +12,9 @@ Milvus 색인은 이 테이블과 raw 저장소에서 언제든 다시 만들 �
 """
 
 from datetime import date, datetime
+from typing import Any
 
-from sqlalchemy import ForeignKey, Index, String, Text, UniqueConstraint
+from sqlalchemy import JSON, DateTime, ForeignKey, Index, String, Text, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 from lawlens.common.timeutil import MAX_DATE
@@ -72,6 +74,21 @@ class ArticleRow(Base):
     is_deleted: Mapped[bool] = mapped_column(default=False)
 
 
+class RawDocumentRow(Base):
+    """API 본문 조회 응답 원본. 파싱이 바뀌어도 API 를 다시 부르지 않고 재처리 · 재색인한다.
+
+    law_version 과 외래 키로 묶지 않는다: 파싱에 실패했거나 API 에서 삭제된 문서의 원본도 남긴다.
+    JSONB 가 아니라 JSON 인 이유: 받은 그대로(키 순서 포함) 보존하고, 안쪽을 조건으로 찾을 일이 없다.
+    """
+
+    __tablename__ = "raw_document"
+
+    target: Mapped[str] = mapped_column(String(20), primary_key=True)  # eflaw, prec
+    doc_id: Mapped[str] = mapped_column(String(96), primary_key=True)  # eflaw: version_key
+    body: Mapped[dict[str, Any]] = mapped_column(JSON)
+    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 class IndexStateRow(Base):
     """Milvus 색인마다 어떤 버전을 어떤 내용 · 유효기간으로 반영했는지.
 
@@ -98,6 +115,22 @@ class SyncStateRow(Base):
     job: Mapped[str] = mapped_column(String(50), primary_key=True)
     last_success_date: Mapped[date]
     updated_at: Mapped[datetime]
+
+
+class BatchRunRow(Base):
+    """배치 실행 기록. 한 번 실행할 때마다 한 줄 (batch/pipeline/run_log.py 가 쓰고 관리자 화면이 읽는다)."""
+
+    __tablename__ = "batch_run"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    job: Mapped[str] = mapped_column(String(50), index=True)  # law_daily, index_search ...
+    status: Mapped[str] = mapped_column(String(20))  # running | success | partial | failed
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    host: Mapped[str] = mapped_column(String(100))  # 실행한 컴퓨터
+    params: Mapped[dict[str, Any]] = mapped_column(JSON)  # 대상 기간 등
+    stats: Mapped[dict[str, Any]] = mapped_column(JSON)  # 처리 건수
+    error: Mapped[str | None] = mapped_column(Text)
 
 
 class PrecedentRow(Base):

@@ -2,10 +2,12 @@
 
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Depends, Query
+from sqlalchemy.orm import Session
 
 from lawlens.common.timeutil import today_kst
 from lawlens.core.config import get_settings
+from lawlens.core.database import get_session
 from lawlens.features.admin import service
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
@@ -23,3 +25,12 @@ def access(days: Days = 1) -> dict[str, Any]:
 def errors(days: Days = 7, warnings: bool = False) -> dict[str, Any]:
     """에러 로그 (API · 배치). warnings 를 켜면 경고도 함께."""
     return service.error_list(get_settings().log_dir, today_kst(), days, warnings=warnings)
+
+
+@router.get("/batches")
+def batches(
+    session: Annotated[Session, Depends(get_session)],
+    limit: Annotated[int, Query(ge=1, le=500)] = 100,
+) -> dict[str, Any]:
+    """배치 실행 기록(최신순)과 배치별 마지막 반영일."""
+    return service.batch_history(session, limit)
