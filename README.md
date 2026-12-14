@@ -162,7 +162,7 @@ lawlens/
 │   ├── dataset.py              # 평가셋 형식 · 불러오기 (golden · scoring 공통)
 │   ├── golden/                 # 평가셋(질의 + 정답) 만들기 · LLM 판정 · 판정 보충
 │   ├── scoring/                # 검색 실행 · 지표 · 리포트, 임베딩 · LLM 응답 · 리랭커 점수 캐시
-│   ├── datasets/               # 평가셋 · 판정 파일 (v1 · v2 · v3)
+│   ├── datasets/               # 평가셋 · 판정 파일 (v1 ~ v4, 지금 기준 v4)
 │   ├── eval_result/            # 회차별 평가 결과 문서
 │   ├── llm_responses.jsonl     # LLM 응답 저장본 (같은 호출은 다시 쓴다)
 │   ├── reports/                # (git ignore) 실행 결과 report.md · items.jsonl

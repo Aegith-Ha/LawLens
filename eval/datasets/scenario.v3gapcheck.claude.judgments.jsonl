@@ -1,0 +1,333 @@
+{"case": "scn-consumer-01", "key": "009318:18", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "18", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-01", "key": "009318:35", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "35", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-01", "key": "009338:13", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률 시행령", "article_no": "13", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-01", "key": "009318:13", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "13", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-01", "key": "009356:4", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률 시행규칙", "article_no": "4", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-06", "key": "003572:5", "law_name": "방문판매 등에 관한 법률 시행령", "article_no": "5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-06", "key": "000354:17", "law_name": "방문판매 등에 관한 법률", "article_no": "17", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-06", "key": "003572:11", "law_name": "방문판매 등에 관한 법률 시행령", "article_no": "11", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-06", "key": "000354:18", "law_name": "방문판매 등에 관한 법률", "article_no": "18", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-06", "key": "000354:4", "law_name": "방문판매 등에 관한 법률", "article_no": "4", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-06", "key": "000354:66", "law_name": "방문판매 등에 관한 법률", "article_no": "66", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-06", "key": "003572:3", "law_name": "방문판매 등에 관한 법률 시행령", "article_no": "3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-06", "key": "007196:10", "law_name": "방문판매 등에 관한 법률 시행규칙", "article_no": "10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-02", "key": "010366:9", "law_name": "전자금융거래법 시행령", "article_no": "9", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-02", "key": "000536:16", "law_name": "여신전문금융업법", "article_no": "16", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-02", "key": "010199:10", "law_name": "전자금융거래법", "article_no": "10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-02", "key": "004186:8", "law_name": "여신전문금융업법 시행령", "article_no": "8", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-02", "key": "004186:7의2", "law_name": "여신전문금융업법 시행령", "article_no": "7의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-education-03", "key": "011357:2", "law_name": "개인정보 보호법", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-education-03", "key": "000191:30의2", "law_name": "영유아보육법", "article_no": "30의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-education-03", "key": "004216:26의3", "law_name": "영유아보육법 시행령", "article_no": "26의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-education-03", "key": "000191:15의5", "law_name": "영유아보육법", "article_no": "15의5", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-education-03", "key": "000191:49의3", "law_name": "영유아보육법", "article_no": "49의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-education-03", "key": "007739:9의7", "law_name": "영유아보육법 시행규칙", "article_no": "9의7", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-education-03", "key": "000191:7", "law_name": "영유아보육법", "article_no": "7", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-education-03", "key": "000191:25", "law_name": "영유아보육법", "article_no": "25", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-education-03", "key": "011357:19", "law_name": "개인정보 보호법", "article_no": "19", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-education-03", "key": "000191:56", "law_name": "영유아보육법", "article_no": "56", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-education-03", "key": "007739:9의3", "law_name": "영유아보육법 시행규칙", "article_no": "9의3", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-education-06", "key": "001638:156", "law_name": "도로교통법", "article_no": "156", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-education-06", "key": "001638:53", "law_name": "도로교통법", "article_no": "53", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-education-06", "key": "001638:154", "law_name": "도로교통법", "article_no": "154", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-education-06", "key": "001638:53의5", "law_name": "도로교통법", "article_no": "53의5", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-education-06", "key": "007079:31", "law_name": "도로교통법 시행규칙", "article_no": "31", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-medical-01", "key": "001788:21", "law_name": "의료법", "article_no": "21", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-medical-01", "key": "001622:77의4", "law_name": "병역법", "article_no": "77의4", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-medical-01", "key": "001788:21의3", "law_name": "의료법", "article_no": "21의3", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-medical-01", "key": "001788:63", "law_name": "의료법", "article_no": "63", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-medical-01", "key": "001780:11", "law_name": "의료급여법", "article_no": "11", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-medical-01", "key": "001788:90", "law_name": "의료법", "article_no": "90", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-medical-01", "key": "013099:58", "law_name": "공무원 재해보상법", "article_no": "58", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-medical-01", "key": "001792:18의4", "law_name": "감염병의 예방 및 관리에 관한 법률", "article_no": "18의4", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-06", "key": "001771:33", "law_name": "폐기물관리법", "article_no": "33", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-06", "key": "008567:10", "law_name": "폐기물관리법 시행규칙", "article_no": "10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-06", "key": "005353:7", "law_name": "폐기물관리법 시행령", "article_no": "7", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-06", "key": "001771:7", "law_name": "폐기물관리법", "article_no": "7", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-06", "key": "001771:46", "law_name": "폐기물관리법", "article_no": "46", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-06", "key": "001771:17", "law_name": "폐기물관리법", "article_no": "17", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-06", "key": "001771:2", "law_name": "폐기물관리법", "article_no": "2", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-06", "key": "001771:14", "law_name": "폐기물관리법", "article_no": "14", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-06", "key": "008567:22", "law_name": "폐기물관리법 시행규칙", "article_no": "22", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-06", "key": "008567:13", "law_name": "폐기물관리법 시행규칙", "article_no": "13", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-06", "key": "001771:8", "law_name": "폐기물관리법", "article_no": "8", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-06", "key": "001771:13", "law_name": "폐기물관리법", "article_no": "13", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-06", "key": "001771:15", "law_name": "폐기물관리법", "article_no": "15", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-06", "key": "001771:15의2", "law_name": "폐기물관리법", "article_no": "15의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-06", "key": "005353:37", "law_name": "폐기물관리법 시행령", "article_no": "37", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-06", "key": "001771:49", "law_name": "폐기물관리법", "article_no": "49", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-06", "key": "001771:65", "law_name": "폐기물관리법", "article_no": "65", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-04", "key": "011468:62의2", "law_name": "개인정보 보호법 시행령", "article_no": "62의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-04", "key": "001655:25", "law_name": "주민등록법", "article_no": "25", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-04", "key": "004936:60의2", "law_name": "주민등록법 시행령", "article_no": "60의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-04", "key": "011468:19", "law_name": "개인정보 보호법 시행령", "article_no": "19", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-04", "key": "011357:26", "law_name": "개인정보 보호법", "article_no": "26", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-04", "key": "011357:25의2", "law_name": "개인정보 보호법", "article_no": "25의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-04", "key": "010125:16", "law_name": "자원봉사활동 기본법 시행령", "article_no": "16", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-04", "key": "001655:37", "law_name": "주민등록법", "article_no": "37", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-04", "key": "011357:58", "law_name": "개인정보 보호법", "article_no": "58", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-04", "key": "011357:24", "law_name": "개인정보 보호법", "article_no": "24", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-04", "key": "004936:39", "law_name": "주민등록법 시행령", "article_no": "39", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-03", "key": "012345:35", "law_name": "공동주택관리법", "article_no": "35", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-03", "key": "001809:49", "law_name": "주택법", "article_no": "49", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-03", "key": "012644:35", "law_name": "공동주택관리법 시행령", "article_no": "35", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-03", "key": "012644:96", "law_name": "공동주택관리법 시행령", "article_no": "96", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-03", "key": "012345:95", "law_name": "공동주택관리법", "article_no": "95", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-03", "key": "012644:42", "law_name": "공동주택관리법 시행령", "article_no": "42", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-03", "key": "004948:2", "law_name": "주택건설기준 등에 관한 규정", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-03", "key": "001809:19", "law_name": "주택법", "article_no": "19", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-tax-05", "key": "006709:25", "law_name": "국민연금법 시행규칙", "article_no": "25", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-tax-05", "key": "001781:74", "law_name": "국민연금법", "article_no": "74", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-tax-05", "key": "006709:29", "law_name": "국민연금법 시행규칙", "article_no": "29", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-tax-05", "key": "001781:81", "law_name": "국민연금법", "article_no": "81", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-tax-05", "key": "001781:56", "law_name": "국민연금법", "article_no": "56", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-traffic-02", "key": "007079:2의3", "law_name": "도로교통법 시행규칙", "article_no": "2의3", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-traffic-02", "key": "001638:56", "law_name": "도로교통법", "article_no": "56", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-traffic-02", "key": "001638:156", "law_name": "도로교통법", "article_no": "156", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-traffic-02", "key": "007079:53", "law_name": "도로교통법 시행규칙", "article_no": "53", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-traffic-02", "key": "001638:94의2", "law_name": "도로교통법", "article_no": "94의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-traffic-05", "key": "009758:2", "law_name": "환경친화적 자동차의 개발 및 보급 촉진에 관한 법률", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-traffic-05", "key": "001747:5", "law_name": "자동차관리법", "article_no": "5", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-traffic-05", "key": "001747:53", "law_name": "자동차관리법", "article_no": "53", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-traffic-05", "key": "001747:79", "law_name": "자동차관리법", "article_no": "79", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-traffic-05", "key": "004590:7", "law_name": "자동차관리법 시행령", "article_no": "7", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-02", "key": "007634:42", "law_name": "식품위생법 시행규칙", "article_no": "42", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-02", "key": "001805:36", "law_name": "식품위생법", "article_no": "36", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-02", "key": "009199:39", "law_name": "전자정부법", "article_no": "39", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-02", "key": "001805:37", "law_name": "식품위생법", "article_no": "37", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-02", "key": "000899:2", "law_name": "고등교육법", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-04", "key": "004242:12", "law_name": "옥외광고물 등의 관리와 옥외광고산업 진흥에 관한 법률 시행령", "article_no": "12", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-04", "key": "001020:11의3", "law_name": "옥외광고물 등의 관리와 옥외광고산업 진흥에 관한 법률", "article_no": "11의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-04", "key": "001020:3", "law_name": "옥외광고물 등의 관리와 옥외광고산업 진흥에 관한 법률", "article_no": "3", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-04", "key": "001020:3의2", "law_name": "옥외광고물 등의 관리와 옥외광고산업 진흥에 관한 법률", "article_no": "3의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-04", "key": "001020:5의2", "law_name": "옥외광고물 등의 관리와 옥외광고산업 진흥에 관한 법률", "article_no": "5의2", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-05", "key": "013718:13", "law_name": "전기안전관리법", "article_no": "13", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-05", "key": "000891:8", "law_name": "학점인정 등에 관한 법률", "article_no": "8", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-05", "key": "001964:8", "law_name": "공중위생관리법", "article_no": "8", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-05", "key": "001964:20", "law_name": "공중위생관리법", "article_no": "20", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-05", "key": "006358:3", "law_name": "공중위생관리법 시행규칙", "article_no": "3", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-06", "key": "009318:22", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "22", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-06", "key": "001571:8", "law_name": "부가가치세법", "article_no": "8", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-06", "key": "003666:13", "law_name": "부가가치세법 시행령", "article_no": "13", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-06", "key": "009338:28", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률 시행령", "article_no": "28", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-06", "key": "009318:12", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "12", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-06", "key": "009318:42", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "42", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-06", "key": "009356:7", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률 시행규칙", "article_no": "7", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-business-06", "key": "009318:3", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-civic-01", "key": "010592:20", "law_name": "질서위반행위규제법", "article_no": "20", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-civic-01", "key": "010775:4", "law_name": "질서위반행위규제법 시행령", "article_no": "4", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-civic-01", "key": "010592:17", "law_name": "질서위반행위규제법", "article_no": "17", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-civic-01", "key": "010592:52", "law_name": "질서위반행위규제법", "article_no": "52", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-civic-01", "key": "010592:55", "law_name": "질서위반행위규제법", "article_no": "55", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-02", "key": "000354:52", "law_name": "방문판매 등에 관한 법률", "article_no": "52", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-02", "key": "003572:3", "law_name": "방문판매 등에 관한 법률 시행령", "article_no": "3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-02", "key": "000354:61", "law_name": "방문판매 등에 관한 법률", "article_no": "61", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-02", "key": "000354:34", "law_name": "방문판매 등에 관한 법률", "article_no": "34", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-02", "key": "000354:32", "law_name": "방문판매 등에 관한 법률", "article_no": "32", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-04", "key": "009318:32", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "32", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-04", "key": "009318:45", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "45", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-04", "key": "009338:26", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률 시행령", "article_no": "26", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-04", "key": "009356:11의3", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률 시행규칙", "article_no": "11의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-04", "key": "009318:21", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "21", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-04", "key": "009338:27", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률 시행령", "article_no": "27", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-consumer-04", "key": "009318:2", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-01", "key": "014750:39", "law_name": "개인금융채권의 관리 및 개인금융채무자의 보호에 관한 법률 시행령", "article_no": "39", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-01", "key": "010910:8의4", "law_name": "채권의 공정한 추심에 관한 법률", "article_no": "8의4", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-01", "key": "010910:9", "law_name": "채권의 공정한 추심에 관한 법률", "article_no": "9", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-01", "key": "014591:5", "law_name": "개인금융채권의 관리 및 개인금융채무자의 보호에 관한 법률", "article_no": "5", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-01", "key": "001540:14", "law_name": "신용정보의 이용 및 보호에 관한 법률", "article_no": "14", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-03", "key": "011359:4", "law_name": "전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법", "article_no": "4", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-03", "key": "011359:2의7", "law_name": "전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법", "article_no": "2의7", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-03", "key": "011448:2의7", "law_name": "전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법 시행령", "article_no": "2의7", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-03", "key": "011448:2의8", "law_name": "전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법 시행령", "article_no": "2의8", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-03", "key": "011359:2", "law_name": "전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법", "article_no": "2", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-04", "key": "014044:50", "law_name": "금융소비자 보호에 관한 법률 시행령", "article_no": "50", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-04", "key": "013704:46", "law_name": "금융소비자 보호에 관한 법률", "article_no": "46", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-04", "key": "014044:37", "law_name": "금융소비자 보호에 관한 법률 시행령", "article_no": "37", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-04", "key": "013704:23", "law_name": "금융소비자 보호에 관한 법률", "article_no": "23", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-04", "key": "010513:72", "law_name": "자본시장과 금융투자업에 관한 법률", "article_no": "72", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-05", "key": "013704:45", "law_name": "금융소비자 보호에 관한 법률", "article_no": "45", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-05", "key": "014044:23", "law_name": "금융소비자 보호에 관한 법률 시행령", "article_no": "23", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-05", "key": "013704:47", "law_name": "금융소비자 보호에 관한 법률", "article_no": "47", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-05", "key": "013704:25", "law_name": "금융소비자 보호에 관한 법률", "article_no": "25", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-05", "key": "014044:24", "law_name": "금융소비자 보호에 관한 법률 시행령", "article_no": "24", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-05", "key": "013704:57", "law_name": "금융소비자 보호에 관한 법률", "article_no": "57", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-05", "key": "013704:69", "law_name": "금융소비자 보호에 관한 법률", "article_no": "69", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-05", "key": "013704:20", "law_name": "금융소비자 보호에 관한 법률", "article_no": "20", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-05", "key": "009348:19", "law_name": "대부업 등의 등록 및 금융이용자 보호에 관한 법률", "article_no": "19", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-05", "key": "013704:2", "law_name": "금융소비자 보호에 관한 법률", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-05", "key": "009365:11의3", "law_name": "대부업 등의 등록 및 금융이용자 보호에 관한 법률 시행령", "article_no": "11의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-06", "key": "001706:428의2", "law_name": "민법", "article_no": "428의2", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-06", "key": "010717:6", "law_name": "보증인 보호를 위한 특별법", "article_no": "6", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-debt-06", "key": "010717:2", "law_name": "보증인 보호를 위한 특별법", "article_no": "2", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-education-05", "key": "009679:9", "law_name": "성매매방지 및 피해자보호 등에 관한 법률", "article_no": "9", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-education-05", "key": "002009:8", "law_name": "특정범죄신고자 등 보호법", "article_no": "8", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-education-05", "key": "000191:8", "law_name": "영유아보육법", "article_no": "8", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-education-05", "key": "011997:10", "law_name": "아동학대범죄의 처벌 등에 관한 특례법", "article_no": "10", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-education-05", "key": "002009:7", "law_name": "특정범죄신고자 등 보호법", "article_no": "7", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-family-02", "key": "001706:1026", "law_name": "민법", "article_no": "1026", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-family-02", "key": "001706:1038", "law_name": "민법", "article_no": "1038", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-family-02", "key": "001706:1034", "law_name": "민법", "article_no": "1034", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-family-02", "key": "001706:1042", "law_name": "민법", "article_no": "1042", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-family-02", "key": "001706:1019", "law_name": "민법", "article_no": "1019", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-labor-02", "key": "002404:3", "law_name": "관공서의 공휴일에 관한 규정", "article_no": "3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-labor-02", "key": "001872:2", "law_name": "근로기준법", "article_no": "2", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-labor-02", "key": "001872:17", "law_name": "근로기준법", "article_no": "17", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-labor-02", "key": "001872:18", "law_name": "근로기준법", "article_no": "18", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-labor-02", "key": "001872:110", "law_name": "근로기준법", "article_no": "110", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-labor-02", "key": "002404:2", "law_name": "관공서의 공휴일에 관한 규정", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-labor-02", "key": "003058:30", "law_name": "근로기준법 시행령", "article_no": "30", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-labor-02", "key": "003058:9", "law_name": "근로기준법 시행령", "article_no": "9", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-labor-04", "key": "001872:75", "law_name": "근로기준법", "article_no": "75", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-labor-04", "key": "001872:110", "law_name": "근로기준법", "article_no": "110", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-labor-06", "key": "001655:8", "law_name": "주민등록법", "article_no": "8", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-labor-06", "key": "001872:110", "law_name": "근로기준법", "article_no": "110", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-labor-06", "key": "001872:60", "law_name": "근로기준법", "article_no": "60", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-labor-06", "key": "001619:10의4", "law_name": "예비군법", "article_no": "10의4", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-labor-06", "key": "003058:7의2", "law_name": "근로기준법 시행령", "article_no": "7의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-labor-06", "key": "001872:62", "law_name": "근로기준법", "article_no": "62", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-labor-06", "key": "001872:18", "law_name": "근로기준법", "article_no": "18", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-labor-06", "key": "001655:20", "law_name": "주민등록법", "article_no": "20", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-medical-02", "key": "010436:14", "law_name": "노인장기요양보험법", "article_no": "14", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-medical-02", "key": "010436:33의2", "law_name": "노인장기요양보험법", "article_no": "33의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-medical-02", "key": "010537:6", "law_name": "노인장기요양보험법 시행규칙", "article_no": "6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-medical-02", "key": "010436:13", "law_name": "노인장기요양보험법", "article_no": "13", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-medical-02", "key": "010537:10", "law_name": "노인장기요양보험법 시행규칙", "article_no": "10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-medical-04", "key": "001783:68의4", "law_name": "약사법", "article_no": "68의4", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-medical-04", "key": "012194:9", "law_name": "의약품 부작용 피해구제에 관한 규정 시행규칙", "article_no": "9", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-medical-04", "key": "001783:2", "law_name": "약사법", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-medical-04", "key": "012194:10", "law_name": "의약품 부작용 피해구제에 관한 규정 시행규칙", "article_no": "10", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-medical-04", "key": "012189:1", "law_name": "의약품 부작용 피해구제에 관한 규정", "article_no": "1", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-01", "key": "012345:71", "law_name": "공동주택관리법", "article_no": "71", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-01", "key": "012345:20", "law_name": "공동주택관리법", "article_no": "20", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-01", "key": "001262:2", "law_name": "집합건물의 소유 및 관리에 관한 법률", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-01", "key": "012345:21", "law_name": "공동주택관리법", "article_no": "21", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-01", "key": "012345:2", "law_name": "공동주택관리법", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-01", "key": "001262:52", "law_name": "집합건물의 소유 및 관리에 관한 법률", "article_no": "52", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-01", "key": "012079:2", "law_name": "공동주택 층간소음의 범위와 기준에 관한 규칙", "article_no": "2", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-01", "key": "001262:26의3", "law_name": "집합건물의 소유 및 관리에 관한 법률", "article_no": "26의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-03", "key": "001648:76", "law_name": "지방공기업법", "article_no": "76", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-03", "key": "012345:30", "law_name": "공동주택관리법", "article_no": "30", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-03", "key": "000191:24", "law_name": "영유아보육법", "article_no": "24", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-03", "key": "012644:29의2", "law_name": "공동주택관리법 시행령", "article_no": "29의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-03", "key": "012345:2", "law_name": "공동주택관리법", "article_no": "2", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-03", "key": "012345:27", "law_name": "공동주택관리법", "article_no": "27", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-03", "key": "012644:29", "law_name": "공동주택관리법 시행령", "article_no": "29", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-03", "key": "011357:24", "law_name": "개인정보 보호법", "article_no": "24", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-03", "key": "012345:23", "law_name": "공동주택관리법", "article_no": "23", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-03", "key": "012644:18", "law_name": "공동주택관리법 시행령", "article_no": "18", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-neighbor-03", "key": "012345:102", "law_name": "공동주택관리법", "article_no": "102", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-01", "key": "011357:2", "law_name": "개인정보 보호법", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-01", "key": "011468:39", "law_name": "개인정보 보호법 시행령", "article_no": "39", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-01", "key": "000030:48의10", "law_name": "정보통신망 이용촉진 및 정보보호 등에 관한 법률", "article_no": "48의10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-01", "key": "011468:30의2", "law_name": "개인정보 보호법 시행령", "article_no": "30의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-01", "key": "011357:39", "law_name": "개인정보 보호법", "article_no": "39", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-01", "key": "011468:62", "law_name": "개인정보 보호법 시행령", "article_no": "62", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-01", "key": "011357:43", "law_name": "개인정보 보호법", "article_no": "43", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-01", "key": "000030:48의3", "law_name": "정보통신망 이용촉진 및 정보보호 등에 관한 법률", "article_no": "48의3", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-01", "key": "011357:34", "law_name": "개인정보 보호법", "article_no": "34", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-01", "key": "011357:75", "law_name": "개인정보 보호법", "article_no": "75", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-01", "key": "011357:58", "law_name": "개인정보 보호법", "article_no": "58", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-01", "key": "011357:31의2", "law_name": "개인정보 보호법", "article_no": "31의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-01", "key": "011357:26", "law_name": "개인정보 보호법", "article_no": "26", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-01", "key": "011357:28의7", "law_name": "개인정보 보호법", "article_no": "28의7", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-02", "key": "012648:8", "law_name": "공동주택관리법 시행규칙", "article_no": "8", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-02", "key": "011357:26", "law_name": "개인정보 보호법", "article_no": "26", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-02", "key": "011357:35", "law_name": "개인정보 보호법", "article_no": "35", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-02", "key": "011357:30", "law_name": "개인정보 보호법", "article_no": "30", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-02", "key": "011468:42", "law_name": "개인정보 보호법 시행령", "article_no": "42", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-03", "key": "004797:61", "law_name": "정보통신망 이용촉진 및 정보보호 등에 관한 법률 시행령", "article_no": "61", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-03", "key": "004797:62의2", "law_name": "정보통신망 이용촉진 및 정보보호 등에 관한 법률 시행령", "article_no": "62의2", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-03", "key": "000030:76", "law_name": "정보통신망 이용촉진 및 정보보호 등에 관한 법률", "article_no": "76", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-03", "key": "000030:74", "law_name": "정보통신망 이용촉진 및 정보보호 등에 관한 법률", "article_no": "74", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-03", "key": "004797:70", "law_name": "정보통신망 이용촉진 및 정보보호 등에 관한 법률 시행령", "article_no": "70", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-06", "key": "011468:29의9", "law_name": "개인정보 보호법 시행령", "article_no": "29의9", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-06", "key": "011357:35", "law_name": "개인정보 보호법", "article_no": "35", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-06", "key": "011357:38", "law_name": "개인정보 보호법", "article_no": "38", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-06", "key": "011357:37의2", "law_name": "개인정보 보호법", "article_no": "37의2", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-privacy-06", "key": "011468:47", "law_name": "개인정보 보호법 시행령", "article_no": "47", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-01", "key": "001654:3", "law_name": "공인중개사법", "article_no": "3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-01", "key": "007292:29", "law_name": "공인중개사법 시행규칙", "article_no": "29", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-01", "key": "007292:20", "law_name": "공인중개사법 시행규칙", "article_no": "20", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-01", "key": "001654:32", "law_name": "공인중개사법", "article_no": "32", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-01", "key": "007292:10", "law_name": "공인중개사법 시행규칙", "article_no": "10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-04", "key": "003263:7", "law_name": "농지법 시행령", "article_no": "7", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-04", "key": "000479:57", "law_name": "농지법", "article_no": "57", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-04", "key": "000479:52", "law_name": "농지법", "article_no": "52", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-04", "key": "000479:6", "law_name": "농지법", "article_no": "6", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-04", "key": "010958:4", "law_name": "농어업경영체 육성 및 지원에 관한 법률", "article_no": "4", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-04", "key": "001707:31", "law_name": "출입국관리법", "article_no": "31", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-04", "key": "007009:7", "law_name": "농지법 시행규칙", "article_no": "7", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-04", "key": "000479:2", "law_name": "농지법", "article_no": "2", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-06", "key": "001823:6의3", "law_name": "건축법", "article_no": "6의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-06", "key": "002118:6", "law_name": "건축법 시행령", "article_no": "6", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-06", "key": "002118:28", "law_name": "건축법 시행령", "article_no": "28", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-06", "key": "002118:15", "law_name": "건축법 시행령", "article_no": "15", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-06", "key": "001823:20", "law_name": "건축법", "article_no": "20", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-06", "key": "001823:3", "law_name": "건축법", "article_no": "3", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-06", "key": "001823:19", "law_name": "건축법", "article_no": "19", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-property-06", "key": "001823:44", "law_name": "건축법", "article_no": "44", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-tax-04", "key": "004920:99의4", "law_name": "조세특례제한법 시행령", "article_no": "99의4", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-tax-04", "key": "001809:2", "law_name": "주택법", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-tax-04", "key": "001565:89", "law_name": "소득세법", "article_no": "89", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-tax-04", "key": "001655:29", "law_name": "주민등록법", "article_no": "29", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-tax-04", "key": "003956:167의3", "law_name": "소득세법 시행령", "article_no": "167의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-traffic-03", "key": "001638:73", "law_name": "도로교통법", "article_no": "73", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-traffic-03", "key": "001638:46의3", "law_name": "도로교통법", "article_no": "46의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-traffic-03", "key": "007079:91", "law_name": "도로교통법 시행규칙", "article_no": "91", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-traffic-03", "key": "001638:93", "law_name": "도로교통법", "article_no": "93", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-traffic-03", "key": "001638:94", "law_name": "도로교통법", "article_no": "94", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-traffic-06", "key": "007928:77", "law_name": "자동차관리법 시행규칙", "article_no": "77", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-traffic-06", "key": "007928:41", "law_name": "자동차관리법 시행규칙", "article_no": "41", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-traffic-06", "key": "001747:43의2", "law_name": "자동차관리법", "article_no": "43의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-traffic-06", "key": "001747:43", "law_name": "자동차관리법", "article_no": "43", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-traffic-06", "key": "004592:2", "law_name": "자동차등록령", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-01", "key": "001649:10", "law_name": "지방세법", "article_no": "10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-01", "key": "010186:7", "law_name": "긴급복지지원법 시행령", "article_no": "7", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-01", "key": "001973:2", "law_name": "국민기초생활 보장법", "article_no": "2", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-01", "key": "002820:5", "law_name": "국민기초생활 보장법 시행령", "article_no": "5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-01", "key": "001973:8", "law_name": "국민기초생활 보장법", "article_no": "8", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-01", "key": "001973:22", "law_name": "국민기초생활 보장법", "article_no": "22", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-01", "key": "002820:5의2", "law_name": "국민기초생활 보장법 시행령", "article_no": "5의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-01", "key": "010183:8", "law_name": "긴급복지지원법 시행규칙", "article_no": "8", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-01", "key": "001649:6", "law_name": "지방세법", "article_no": "6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-01", "key": "010111:13", "law_name": "긴급복지지원법", "article_no": "13", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-01", "key": "002820:5의4", "law_name": "국민기초생활 보장법 시행령", "article_no": "5의4", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-01", "key": "001973:32", "law_name": "국민기초생활 보장법", "article_no": "32", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-01", "key": "001973:24", "law_name": "국민기초생활 보장법", "article_no": "24", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-01", "key": "009410:74", "law_name": "도시 및 주거환경정비법", "article_no": "74", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-01", "key": "001973:14의2", "law_name": "국민기초생활 보장법", "article_no": "14의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-01", "key": "010186:1의3", "law_name": "긴급복지지원법 시행령", "article_no": "1의3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-01", "key": "001649:104", "law_name": "지방세법", "article_no": "104", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-02", "key": "001761:77의10", "law_name": "고용보험법", "article_no": "77의10", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-02", "key": "001761:40", "law_name": "고용보험법", "article_no": "40", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-02", "key": "001761:43", "law_name": "고용보험법", "article_no": "43", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-02", "key": "002249:104의15", "law_name": "고용보험법 시행령", "article_no": "104의15", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-02", "key": "001761:41", "law_name": "고용보험법", "article_no": "41", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-03", "key": "001713:12", "law_name": "국가유공자 등 예우 및 지원에 관한 법률", "article_no": "12", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-03", "key": "012045:13", "law_name": "기초연금법", "article_no": "13", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-03", "key": "012045:4", "law_name": "기초연금법", "article_no": "4", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-03", "key": "012095:15", "law_name": "기초연금법 시행령", "article_no": "15", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-03", "key": "001565:20", "law_name": "소득세법", "article_no": "20", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-03", "key": "012045:12", "law_name": "기초연금법", "article_no": "12", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-03", "key": "012045:27", "law_name": "기초연금법", "article_no": "27", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-03", "key": "012045:14", "law_name": "기초연금법", "article_no": "14", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-05", "key": "001761:41", "law_name": "고용보험법", "article_no": "41", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-05", "key": "006288:118", "law_name": "고용보험법 시행규칙", "article_no": "118", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-05", "key": "006288:116", "law_name": "고용보험법 시행규칙", "article_no": "116", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-05", "key": "001761:70", "law_name": "고용보험법", "article_no": "70", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-05", "key": "001761:6", "law_name": "고용보험법", "article_no": "6", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-05", "key": "003140:21의2", "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령", "article_no": "21의2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-05", "key": "006909:14의4", "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행규칙", "article_no": "14의4", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-05", "key": "000130:2", "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-06", "key": "010162:11", "law_name": "제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법", "article_no": "11", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-06", "key": "001973:2", "law_name": "국민기초생활 보장법", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-06", "key": "010111:5", "law_name": "긴급복지지원법", "article_no": "5", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-06", "key": "010186:2", "law_name": "긴급복지지원법 시행령", "article_no": "2", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-06", "key": "010186:4", "law_name": "긴급복지지원법 시행령", "article_no": "4", "grade": 1, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-06", "key": "010111:15", "law_name": "긴급복지지원법", "article_no": "15", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-06", "key": "010186:3", "law_name": "긴급복지지원법 시행령", "article_no": "3", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-06", "key": "010186:5", "law_name": "긴급복지지원법 시행령", "article_no": "5", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-06", "key": "011546:2", "law_name": "난민법", "article_no": "2", "grade": 0, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-06", "key": "010111:5의2", "law_name": "긴급복지지원법", "article_no": "5의2", "grade": 2, "seed": null, "judge": "claude-code:opus"}
+{"case": "scn-welfare-06", "key": "010111:2", "law_name": "긴급복지지원법", "article_no": "2", "grade": 2, "seed": null, "judge": "claude-code:opus"}

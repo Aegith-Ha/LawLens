@@ -112,8 +112,8 @@ uv run pytest -m integration    # 원격 Milvus · PostgreSQL 연결 (읽기만)
 검색 코드를 옮기거나 고쳤을 때는 저장된 응답만 쓰는 평가로 결과가 그대로인지 확인합니다 (`--llm-offline`은 저장된 응답이 없으면 호출하지 않고 오류를 냅니다).
 
 ```bash
-uv run python -m scripts.eval run eval/datasets/expc_rewrite.v3.judged.dev.jsonl \
-  eval/datasets/scenario.v3.judged.dev.jsonl eval/datasets/synth.v3.judged.dev.jsonl \
+uv run python -m scripts.eval run eval/datasets/expc_rewrite.v4.judged.dev.jsonl \
+  eval/datasets/scenario.v4.judged.dev.jsonl eval/datasets/synth.v4.judged.dev.jsonl \
   --modes hybrid --rewrite --rerank --rerank-model claude-code:sonnet --rerank-top 40 \
   --as-of 2026-12-08 --llm-offline
 ```
