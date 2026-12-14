@@ -131,6 +131,6 @@ uv run python -m scripts.init_milvus --drop   # 기존 collection 삭제 후 재
 
 ```bash
 uv run python -m scripts.eval run eval/datasets/expc.jsonl --sample 300   # 평가 실행 → eval/reports/<시각>/report.md
-uv run python -m scripts.eval build-expc                                  # 평가셋 C: 법령해석례
-uv run python -m scripts.eval build-synth --n 300                         # 평가셋 B: 합성 (유료, ANTHROPIC_API_KEY)
+uv run python -m scripts.eval build-expc                                  # 평가셋 A: 법령해석례
+uv run python -m scripts.eval build-synth --n 300                         # 평가셋 B: 조문→질문 (유료, ANTHROPIC_API_KEY)
 ```

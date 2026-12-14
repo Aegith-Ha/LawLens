@@ -1,7 +1,7 @@
 """검색 평가.
 
   # 평가셋 만들기
-  uv run python -m scripts.eval build-expc                 # C: data/raw/expc → eval/datasets/expc.jsonl
+  uv run python -m scripts.eval build-expc                 # A: data/raw/expc → eval/datasets/expc.jsonl
   uv run python -m scripts.eval build-synth --n 300        # B: Claude 로 합성 (ANTHROPIC_API_KEY 필요, 유료)
 
   # 정답 다듬기 (모든 소스 공통): 후보 모으기 → 등급 판정 → 사람 표본으로 검증
@@ -313,7 +313,7 @@ def build_expc(
     min_date: str = typer.Option("20150101", help="이 날짜(YYYYMMDD) 이후 해석례만"),
     output: Path = typer.Option(DATASETS / "expc.jsonl", help="저장 경로"),
 ) -> None:
-    """평가셋 C: 법령해석례 원본으로 만든다. 원본은 먼저 scripts.ingest --target expc 로 받는다."""
+    """평가셋 A: 법령해석례 원본으로 만든다. 원본은 먼저 scripts.ingest --target expc 로 받는다."""
     from eval.golden.build_expc import build
 
     raw = raw_dir or get_settings().raw_dir / "expc"
@@ -404,13 +404,13 @@ def rewrite_expc(
     n: int = typer.Option(50, help="다시 쓸 해석례 수 (해석례당 질의 2개: user · expert)"),
     seed: str = typer.Option("lawlens-rewrite-v1", help="표본 시드 (같으면 같은 해석례)"),
     workers: int = typer.Option(4, help="동시 요청 수"),
-    source: Path = typer.Option(DATASETS / "expc.jsonl", help="기존 평가셋 C (정답을 그대로 씀)"),
+    source: Path = typer.Option(DATASETS / "expc.jsonl", help="기존 평가셋 A (정답을 그대로 씀)"),
     output: Path = typer.Option(DATASETS / "expc_rewrite.jsonl", help="저장 경로"),
     answers: Path = typer.Option(
         None, help="API 대신 미리 써 둔 질의 JSON ({해석례 번호: {usable, reason, user, expert}})"
     ),
 ) -> None:
-    """평가셋 C 질의를 Claude 로 다시 쓴다 (유료, 해석례 · 조문 본문이 Anthropic API 로 전송됨).
+    """평가셋 A 질의를 Claude 로 다시 쓴다 (유료, 해석례 · 조문 본문이 Anthropic API 로 전송됨).
 
     --answers 를 주면 API 를 부르지 않고 그 파일의 질의를 같은 유출 검사 · 저장 과정에 넣는다.
     output 옆에 기존 질의와 비교하는 검토 문서(.review.md)도 만든다.

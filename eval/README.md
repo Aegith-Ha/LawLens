@@ -122,8 +122,8 @@ expc: 10/300  경과 0.3분, 남은 시간 약 8.7분
 
 | 유형 | 평가셋 | 설명 |
 |---|---|---|
-| `expc_masked` | C | 법령명 · 조문번호를 가린 질의 — **주 지표** |
-| `expc_raw` | C | 원문 그대로 (법령명 · 조문번호 포함) |
+| `expc_masked` | A | 법령명 · 조문번호를 가린 질의 — **주 지표** |
+| `expc_raw` | A | 원문 그대로 (법령명 · 조문번호 포함) |
 | `situation` | B | 일반인이 상황을 설명하는 질문 |
 | `term` | B | 용어 · 개념 질문 |
 
@@ -170,11 +170,11 @@ Codex로 dev 질의 400개를 법률 용어 검색어로 바꿔 쓰고(예: "집
 
 | 파일 | 평가셋 | 문항 |
 |---|---|---|
-| `expc.jsonl` | C. 법령해석례 | 1,918 (해석례 959건 × masked/raw) |
-| `synth.jsonl` | B. 합성 | 30개 조문 × situation/term = 60 (정답은 `synth.judged.jsonl`) |
-| `scenario.jsonl` | 상황 시나리오 (golden/README 의 C) | 일반인 상황 90개 × user/short |
+| `expc.jsonl` | A. 법령해석례 (원본 질의) | 1,918 (해석례 959건 × masked/raw) |
+| `synth.jsonl` | B. 조문→질문(합성) | 30개 조문 × situation/term = 60 (정답은 `synth.judged.jsonl`) |
+| `scenario.jsonl` | C. 일반인 상황 | 일반인 상황 90개 × user/short |
 
-### C. 법령해석례 — `build-expc`
+### A. 법령해석례 — `build-expc`
 
 법제처 법령해석례의 질의요지를 질문으로 쓰고, 안건명 · 회답 · 질의요지에 인용된 조문을 정답으로 씁니다.
 
@@ -195,7 +195,7 @@ uv run python -m scripts.eval build-expc
 - 안건명 · 회답에 나온 조문은 핵심(2), 질의요지에만 나온 조문은 관련(1)입니다.
 - 현행 조문만 정답으로 남깁니다.
 
-### B. 합성 — `build-synth`
+### B. 조문→질문(합성) — `build-synth`
 
 현행 조문을 법령 종류별 비율로 뽑습니다. Claude 가 각 조문에 대해 일반인 질문과 용어 질문을 만듭니다.
 법령명, 조문번호, 원문 구절(5어절 이상)이 들어간 질문은 걸러 냅니다.
@@ -225,7 +225,7 @@ uv run python -m scripts.eval build-synth --backend claude-code --articles-from 
 - 조문 하나당 요청이 1번입니다. `claude`는 유료입니다.
 - 조문 본문(공개 법령)이 Anthropic API 또는 OpenAI로 전송됩니다.
 
-### 상황 시나리오 — `scenario`
+### C. 일반인 상황 — `scenario`
 
 일반인이 생활 중에 겪는 상황을 분야 15개(주택 임대차, 근로 · 임금, 교통 등)마다 Codex 로 만듭니다. 생성기에게 조문을 보여 주지 않습니다. 정답(seed)이 없으므로 `pool` · `judge`로 정답을 붙여야 평가에 쓸 수 있습니다.
 
