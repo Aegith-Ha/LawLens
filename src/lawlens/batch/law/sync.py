@@ -46,9 +46,14 @@ class SyncStats:
     skipped: int = 0  # 이미 DB 에 있어 본문 조회 생략 (전체 배치)
     fetched: int = 0
     unchanged: int = 0  # 조회했지만 내용이 같음
-    saved: int = 0  # 새로 저장 또는 내용 변경
+    added: int = 0  # DB 에 없던 버전 (제정 · 개정 등)
+    corrected: int = 0  # 이미 있던 버전의 내용이 바뀜 (새 내용으로 덮어씀)
     deleted: int = 0
     failed: int = 0
+
+    @property
+    def saved(self) -> int:
+        return self.added + self.corrected
 
 
 class LawSync:
@@ -80,6 +85,8 @@ class LawSync:
 
         nw: 1 연혁, 2 시행예정, 3 현행. 기본은 시행예정+현행.
         refetch=False 면 DB 에 이미 있는 버전은 본문 조회를 건너뛴다 (변경은 일배치가 잡음).
+        refetch=True 면 모두 다시 받아, 변경이력에 나오지 않아 일배치가 놓친 정정까지 잡는다
+        (corrected 건수). 내용이 같은 버전도 다시 파싱해 저장하지만 unchanged 로 센다.
 
         목록에 없는 버전을 지우는 정리 작업은 하지 않는다. 현행만 받는 경우 개정 전 버전이
         목록에서 빠지는 것이 정상이기 때문이다. 삭제는 delHst(일배치)로만 반영한다.
@@ -200,7 +207,8 @@ class LawSync:
         stats.fetched += 1
 
         h = content_hash(raw)
-        if not force and self.repo.get_content_hash(key) == h:
+        old = self.repo.get_content_hash(key)
+        if not force and old == h:
             stats.unchanged += 1
             if not self.store.exists(Target.EFLAW, key):  # 원본을 파일로 두던 때 저장한 버전
                 self.store.save(Target.EFLAW, key, raw)
@@ -211,7 +219,7 @@ class LawSync:
             version = parse_law(raw, mst=mst, effective_date=eff)
         except Exception:
             stats.failed += 1
-            if self.repo.get_version(key) is None:
+            if old is None:
                 log.exception("파싱 실패: %s (원본은 저장됨)", key)
                 self.store.save(Target.EFLAW, key, raw)
                 self.session.commit()
@@ -223,7 +231,13 @@ class LawSync:
         self.repo.save_version(version, h)
         self.session.commit()
         affected.add(version.law.law_id)
-        stats.saved += 1
+        if old is None:
+            stats.added += 1
+        elif old != h:
+            stats.corrected += 1
+            log.info("정정: %s %s", key, version.law.name)
+        else:
+            stats.unchanged += 1
 
     def _delete_mst(self, mst: str, stats: SyncStats, affected: set[str]) -> None:
         for _key, law_id in self.repo.delete_by_mst(mst):

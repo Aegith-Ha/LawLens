@@ -89,7 +89,7 @@ uv run python -m scripts.sync law fill-raw                         # 남은 것 
 
 ### 실행 기록
 
-`sync` 명령을 실행할 때마다 `batch_run`에 기록이 남습니다(수집과 색인은 따로). 관리자 화면 http://localhost:8000/admin#batch 에서 봅니다.
+`sync` 명령을 실행할 때마다 `batch_run`에 기록이 남습니다(수집과 색인은 따로). 법령 수집은 **새 버전**(DB에 없던 버전), **정정**(이미 있던 버전의 내용이 바뀜), 변경 없음을 나눠 셉니다. 정정된 법령 이름은 `logs/batch/law_sync-날짜.log`에 남습니다. 관리자 화면 http://localhost:8000/admin#batch 에서 봅니다.
 
 ## sync index — Milvus 색인 반영 (색인마다)
 

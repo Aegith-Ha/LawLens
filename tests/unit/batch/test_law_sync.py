@@ -163,6 +163,7 @@ def test_daily_handles_amendment_correction_and_deletion(env: Env) -> None:
     stats = sync.daily()
     env.index()  # 마지막 성공일 11/3 - 3일 = 10/31 부터 다시 확인
     assert stats.unchanged == 1  # 11/1 의 버전 1 은 다시 받았지만 그대로
+    assert (stats.added, stats.corrected) == (1, 0)
     assert env.validity() == {
         "1_20250101": (d(2025, 1, 1), d(2027, 1, 1)),
         "2_20270101": (d(2027, 1, 1), MAX_DATE),
@@ -180,7 +181,8 @@ def test_daily_handles_amendment_correction_and_deletion(env: Env) -> None:
     # 4) 기존 버전 데이터 정정 → 재색인
     api.put("1", "20250101", "v1-정정", reg_dt="20261105")
     sync.today = d(2026, 11, 5)
-    sync.daily()
+    stats = sync.daily()
+    assert (stats.added, stats.corrected, stats.saved) == (0, 1, 1)
     env.index()
     assert idx.take() == [("index", "1_20250101", d(2025, 1, 1), d(2027, 1, 1))]
 
@@ -219,6 +221,23 @@ def test_full_skips_existing_versions(env: Env) -> None:
     second = env.sync.full()
     assert second.skipped == 2
     assert env.api.detail_calls == calls_before  # 본문 재조회 없음
+
+
+def test_refetch_finds_correction_missing_from_history(env: Env) -> None:
+    """변경이력에 없는 정정은 일배치가 놓치고, 전체를 다시 받으면 잡힌다."""
+    env.api.put("1", "20250101", "v1", reg_dt="20261101")
+    env.api.put("2", "20270101", "v2", reg_dt="20261101")
+    env.sync.full()
+    env.index()
+    env.indexer.take()
+    env.api.changes.clear()
+    env.api.versions[("2", "20270101")] = law_raw("20270101", "v2-정정")
+
+    assert env.sync.daily().corrected == 0
+    stats = env.sync.full(refetch=True)
+    assert (stats.added, stats.corrected, stats.unchanged) == (0, 1, 1)
+    env.index()
+    assert [c[:2] for c in env.indexer.take()] == [("index", "2_20270101")]  # 같은 버전은 그대로
 
 
 def test_law_sync_does_not_touch_indexes(env: Env) -> None:
