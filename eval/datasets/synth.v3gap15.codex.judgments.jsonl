@@ -1,0 +1,207 @@
+{"case": "synth-000319-54", "key": "000319:8", "law_name": "소금산업 진흥법", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000319-54", "key": "001978:104", "law_name": "농수산물 품질관리법", "article_no": "104", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000319-54", "key": "000319:3", "law_name": "소금산업 진흥법", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000319-54", "key": "004198:15", "law_name": "소금산업 진흥법 시행령", "article_no": "15", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000319-54", "key": "000319:54", "law_name": "소금산업 진흥법", "article_no": "54", "grade": 2, "seed": 2, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000319-54", "key": "000319:10", "law_name": "소금산업 진흥법", "article_no": "10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000319-54", "key": "000319:2", "law_name": "소금산업 진흥법", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000319-54", "key": "007724:31", "law_name": "소금산업 진흥법 시행규칙", "article_no": "31", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001565:96", "law_name": "소득세법", "article_no": "96", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001563:92", "law_name": "법인세법", "article_no": "92", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "000621:12", "law_name": "증권거래세법", "article_no": "12", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "000621:7", "law_name": "증권거래세법", "article_no": "7", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "010513:286", "law_name": "자본시장과 금융투자업에 관한 법률", "article_no": "286", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "003956:176의2", "law_name": "소득세법 시행령", "article_no": "176의2", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "000621:13", "law_name": "증권거래세법", "article_no": "13", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001565:118의8", "law_name": "소득세법", "article_no": "118의8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001565:97", "law_name": "소득세법", "article_no": "97", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001584:117", "law_name": "조세특례제한법", "article_no": "117", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "000621:10의2", "law_name": "증권거래세법", "article_no": "10의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001565:105", "law_name": "소득세법", "article_no": "105", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001565:111", "law_name": "소득세법", "article_no": "111", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "005028:8", "law_name": "증권거래세법 시행령", "article_no": "8", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001565:118의18", "law_name": "소득세법", "article_no": "118의18", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001565:114", "law_name": "소득세법", "article_no": "114", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "000603:7", "law_name": "국제조세조정에 관한 법률", "article_no": "7", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "010513:8", "law_name": "자본시장과 금융투자업에 관한 법률", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001565:1의2", "law_name": "소득세법", "article_no": "1의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001565:99", "law_name": "소득세법", "article_no": "99", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "003956:177의2", "law_name": "소득세법 시행령", "article_no": "177의2", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001561:35", "law_name": "상속세 및 증여세법", "article_no": "35", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001565:110", "law_name": "소득세법", "article_no": "110", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "000621:1의2", "law_name": "증권거래세법", "article_no": "1의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001586:45의3", "law_name": "국세기본법", "article_no": "45의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001565:101", "law_name": "소득세법", "article_no": "101", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "003956:177", "law_name": "소득세법 시행령", "article_no": "177", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "007507:100", "law_name": "소득세법 시행규칙", "article_no": "100", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "000621:10", "law_name": "증권거래세법", "article_no": "10", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001565:97의2", "law_name": "소득세법", "article_no": "97의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "000621:9", "law_name": "증권거래세법", "article_no": "9", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "003956:173", "law_name": "소득세법 시행령", "article_no": "173", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "003956:157", "law_name": "소득세법 시행령", "article_no": "157", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001565:100", "law_name": "소득세법", "article_no": "100", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "003666:75", "law_name": "부가가치세법 시행령", "article_no": "75", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001565:116", "law_name": "소득세법", "article_no": "116", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001586:26의2", "law_name": "국세기본법", "article_no": "26의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001563:52", "law_name": "법인세법", "article_no": "52", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "003956:159의2", "law_name": "소득세법 시행령", "article_no": "159의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001565:126", "law_name": "소득세법", "article_no": "126", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "005028:4", "law_name": "증권거래세법 시행령", "article_no": "4", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "005077:100의28", "law_name": "지방세법 시행령", "article_no": "100의28", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001565:88", "law_name": "소득세법", "article_no": "88", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001565:94", "law_name": "소득세법", "article_no": "94", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "000621:3", "law_name": "증권거래세법", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001565:85", "law_name": "소득세법", "article_no": "85", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-000621-11", "key": "001697:68", "law_name": "부동산등기법", "article_no": "68", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-001444-61", "key": "001410:4의2", "law_name": "국회에서의 증언ㆍ감정 등에 관한 법률", "article_no": "4의2", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-001444-61", "key": "001410:5의2", "law_name": "국회에서의 증언ㆍ감정 등에 관한 법률", "article_no": "5의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-001444-61", "key": "001444:56", "law_name": "대한민국헌법", "article_no": "56", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-001444-61", "key": "001416:128", "law_name": "국회법", "article_no": "128", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-001444-61", "key": "010301:97의2", "law_name": "국가재정법", "article_no": "97의2", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-001444-61", "key": "001416:58", "law_name": "국회법", "article_no": "58", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-001444-61", "key": "001416:23", "law_name": "국회법", "article_no": "23", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-001444-61", "key": "011357:18", "law_name": "개인정보 보호법", "article_no": "18", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-001444-61", "key": "000729:8", "law_name": "보조금 관리에 관한 법률", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-001444-61", "key": "001410:5의3", "law_name": "국회에서의 증언ㆍ감정 등에 관한 법률", "article_no": "5의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-001444-61", "key": "011139:6", "law_name": "형사사법절차 전자화 촉진법", "article_no": "6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-001444-61", "key": "001371:16", "law_name": "국가정보원법", "article_no": "16", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-001444-61", "key": "001410:8", "law_name": "국회에서의 증언ㆍ감정 등에 관한 법률", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-001444-61", "key": "001733:2", "law_name": "전기통신사업법", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-001444-61", "key": "001416:129", "law_name": "국회법", "article_no": "129", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-001444-61", "key": "001410:10", "law_name": "국회에서의 증언ㆍ감정 등에 관한 법률", "article_no": "10", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-001444-61", "key": "001416:64", "law_name": "국회법", "article_no": "64", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-001444-61", "key": "001412:5", "law_name": "국정감사 및 조사에 관한 법률", "article_no": "5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-001444-61", "key": "001412:4", "law_name": "국정감사 및 조사에 관한 법률", "article_no": "4", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-001444-61", "key": "001416:65", "law_name": "국회법", "article_no": "65", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-001444-61", "key": "001733:83", "law_name": "전기통신사업법", "article_no": "83", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003948-3", "key": "001660:5", "law_name": "보호소년 등의 처우에 관한 법률", "article_no": "5", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003948-3", "key": "009815:44의4", "law_name": "보호소년 등의 처우에 관한 법률 시행규칙", "article_no": "44의4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003948-3", "key": "003948:79", "law_name": "보호소년 등의 처우에 관한 법률 시행령", "article_no": "79", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003948-3", "key": "003948:90의2", "law_name": "보호소년 등의 처우에 관한 법률 시행령", "article_no": "90의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003948-3", "key": "003948:3", "law_name": "보호소년 등의 처우에 관한 법률 시행령", "article_no": "3", "grade": 2, "seed": 2, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003948-3", "key": "001662:32", "law_name": "소년법", "article_no": "32", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003948-3", "key": "004830:5", "law_name": "정신건강증진 및 정신질환자 복지서비스 지원에 관한 법률 시행령", "article_no": "5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003948-3", "key": "001660:1의2", "law_name": "보호소년 등의 처우에 관한 법률", "article_no": "1의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003948-3", "key": "003948:9", "law_name": "보호소년 등의 처우에 관한 법률 시행령", "article_no": "9", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003948-3", "key": "001660:50의2", "law_name": "보호소년 등의 처우에 관한 법률", "article_no": "50의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003948-3", "key": "001660:8", "law_name": "보호소년 등의 처우에 관한 법률", "article_no": "8", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003948-3", "key": "009815:21", "law_name": "보호소년 등의 처우에 관한 법률 시행규칙", "article_no": "21", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003948-3", "key": "003626:153", "law_name": "병역법 시행령", "article_no": "153", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003948-3", "key": "009815:43", "law_name": "보호소년 등의 처우에 관한 법률 시행규칙", "article_no": "43", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003968-15", "key": "000956:28", "law_name": "소방공무원법", "article_no": "28", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003968-15", "key": "009696:16", "law_name": "소방기본법 시행령", "article_no": "16", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003968-15", "key": "003968:15", "law_name": "소방공무원 징계령", "article_no": "15", "grade": 2, "seed": 2, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003968-15", "key": "001653:19", "law_name": "지방공무원법", "article_no": "19", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003968-15", "key": "009695:12의4", "law_name": "소방시설공사업법 시행령", "article_no": "12의4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003968-15", "key": "000956:6", "law_name": "소방공무원법", "article_no": "6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003968-15", "key": "003968:1", "law_name": "소방공무원 징계령", "article_no": "1", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003968-15", "key": "014353:12", "law_name": "화재의 예방 및 안전관리에 관한 법률 시행령", "article_no": "12", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003968-15", "key": "000956:2", "law_name": "소방공무원법", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003968-15", "key": "003968:1의2", "law_name": "소방공무원 징계령", "article_no": "1의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003997-39", "key": "000179:13", "law_name": "재해구호법", "article_no": "13", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003997-39", "key": "007528:19", "law_name": "수상에서의 수색ㆍ구조 등에 관한 법률 시행규칙", "article_no": "19", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003997-39", "key": "014229:3", "law_name": "3ㆍ15의거 참여자의 명예회복 등에 관한 법률 시행령", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003997-39", "key": "003997:30의2", "law_name": "수상에서의 수색ㆍ구조 등에 관한 법률 시행령", "article_no": "30의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003997-39", "key": "000977:2", "law_name": "수상에서의 수색ㆍ구조 등에 관한 법률", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003997-39", "key": "003997:39", "law_name": "수상에서의 수색ㆍ구조 등에 관한 법률 시행령", "article_no": "39", "grade": 2, "seed": 2, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003997-39", "key": "012250:10", "law_name": "농업ㆍ농촌 공익기능 증진 직접지불제도 운영에 관한 법률 시행규칙", "article_no": "10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003997-39", "key": "000977:29", "law_name": "수상에서의 수색ㆍ구조 등에 관한 법률", "article_no": "29", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003997-39", "key": "000977:16", "law_name": "수상에서의 수색ㆍ구조 등에 관한 법률", "article_no": "16", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003997-39", "key": "000977:39", "law_name": "수상에서의 수색ㆍ구조 등에 관한 법률", "article_no": "39", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-003997-39", "key": "000977:41", "law_name": "수상에서의 수색ㆍ구조 등에 관한 법률", "article_no": "41", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007038-71의3", "key": "001773:92", "law_name": "대기환경보전법", "article_no": "92", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007038-71의3", "key": "007038:71의3", "law_name": "대기환경보전법 시행규칙", "article_no": "71의3", "grade": 2, "seed": 2, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007038-71의3", "key": "014255:19", "law_name": "기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본법 시행령", "article_no": "19", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007038-71의3", "key": "007939:19", "law_name": "자동차 및 자동차부품의 성능과 기준에 관한 규칙", "article_no": "19", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007038-71의3", "key": "001773:89", "law_name": "대기환경보전법", "article_no": "89", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007038-71의3", "key": "007038:77", "law_name": "대기환경보전법 시행규칙", "article_no": "77", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007038-71의3", "key": "001773:50의3", "law_name": "대기환경보전법", "article_no": "50의3", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007038-71의3", "key": "001773:2", "law_name": "대기환경보전법", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007038-71의3", "key": "001773:94", "law_name": "대기환경보전법", "article_no": "94", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007038-71의3", "key": "007939:106", "law_name": "자동차 및 자동차부품의 성능과 기준에 관한 규칙", "article_no": "106", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "011178:120", "law_name": "지방세특례제한법", "article_no": "120", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "004530:2의3", "law_name": "인지세법 시행령", "article_no": "2의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "004530:5의2", "law_name": "인지세법 시행령", "article_no": "5의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "007895:3", "law_name": "인지세법 시행규칙", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "010185:4", "law_name": "채무자 회생 및 파산에 관한 규칙", "article_no": "4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "001568:8의4", "law_name": "인지세법", "article_no": "8의4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "007895:4", "law_name": "인지세법 시행규칙", "article_no": "4", "grade": 2, "seed": 2, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "004530:8", "law_name": "인지세법 시행령", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "001568:1", "law_name": "인지세법", "article_no": "1", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "007895:2", "law_name": "인지세법 시행규칙", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "012514:59", "law_name": "주식ㆍ사채 등의 전자등록에 관한 법률", "article_no": "59", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "000536:2", "law_name": "여신전문금융업법", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "004530:9", "law_name": "인지세법 시행령", "article_no": "9", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "004530:6", "law_name": "인지세법 시행령", "article_no": "6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "004530:7", "law_name": "인지세법 시행령", "article_no": "7", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "000426:4", "law_name": "농림수산업자 신용보증법", "article_no": "4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "004530:5", "law_name": "인지세법 시행령", "article_no": "5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "001568:4", "law_name": "인지세법", "article_no": "4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "004530:6의2", "law_name": "인지세법 시행령", "article_no": "6의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "001568:5", "law_name": "인지세법", "article_no": "5", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "001568:2", "law_name": "인지세법", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "004530:2의2", "law_name": "인지세법 시행령", "article_no": "2의2", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "002000:2", "law_name": "전자문서 및 전자거래 기본법", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "004530:3", "law_name": "인지세법 시행령", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "001568:8", "law_name": "인지세법", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "001568:3", "law_name": "인지세법", "article_no": "3", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "001568:8의2", "law_name": "인지세법", "article_no": "8의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-007895-4", "key": "012514:2", "law_name": "주식ㆍ사채 등의 전자등록에 관한 법률", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-009168-5", "key": "009168:5", "law_name": "감사원 변상판정청구에 관한 규칙", "article_no": "5", "grade": 2, "seed": 2, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-009168-5", "key": "001706:395", "law_name": "민법", "article_no": "395", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-009168-5", "key": "001706:172", "law_name": "민법", "article_no": "172", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-009168-5", "key": "001700:468", "law_name": "민사소송법", "article_no": "468", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-009168-5", "key": "002571:6", "law_name": "교원소청에 관한 규정", "article_no": "6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-009640-33", "key": "009640:58의2", "law_name": "재난 및 안전관리 기본법", "article_no": "58의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-009640-33", "key": "009640:33", "law_name": "재난 및 안전관리 기본법", "article_no": "33", "grade": 2, "seed": 2, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-009640-33", "key": "009708:40", "law_name": "재난 및 안전관리 기본법 시행령", "article_no": "40", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-009640-33", "key": "009640:3", "law_name": "재난 및 안전관리 기본법", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-009640-33", "key": "010758:14", "law_name": "소방산업의 진흥에 관한 법률", "article_no": "14", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-009640-33", "key": "009640:31의2", "law_name": "재난 및 안전관리 기본법", "article_no": "31의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-009640-33", "key": "011895:37", "law_name": "공공데이터의 제공 및 이용 활성화에 관한 법률", "article_no": "37", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-009640-33", "key": "007619:16의3", "law_name": "시설물의 안전 및 유지관리에 관한 특별법 시행규칙", "article_no": "16의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-009640-33", "key": "009708:41", "law_name": "재난 및 안전관리 기본법 시행령", "article_no": "41", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-010592-23", "key": "000249:21의3", "law_name": "유료도로법", "article_no": "21의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-010592-23", "key": "010437:40", "law_name": "전기ㆍ전자제품 및 자동차의 자원순환에 관한 법률", "article_no": "40", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-010592-23", "key": "010775:7", "law_name": "질서위반행위규제법 시행령", "article_no": "7", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-010592-23", "key": "010592:23", "law_name": "질서위반행위규제법", "article_no": "23", "grade": 2, "seed": 2, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-010592-23", "key": "011177:108의2", "law_name": "지방세기본법", "article_no": "108의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-010592-23", "key": "001556:264", "law_name": "관세법", "article_no": "264", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-010801-17", "key": "011153:23", "law_name": "전통주 등의 산업진흥에 관한 법률", "article_no": "23", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-010801-17", "key": "010793:28", "law_name": "식품산업진흥법 시행령", "article_no": "28", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-010801-17", "key": "010801:16", "law_name": "농림축산식품부 소관 식품산업진흥법 시행규칙", "article_no": "16", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-010801-17", "key": "010793:29", "law_name": "식품산업진흥법 시행령", "article_no": "29", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-010801-17", "key": "010607:32", "law_name": "식품산업진흥법", "article_no": "32", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-010801-17", "key": "010801:18의2", "law_name": "농림축산식품부 소관 식품산업진흥법 시행규칙", "article_no": "18의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-010801-17", "key": "010801:17", "law_name": "농림축산식품부 소관 식품산업진흥법 시행규칙", "article_no": "17", "grade": 2, "seed": 2, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-011019-54", "key": "011019:48", "law_name": "산림보호법", "article_no": "48", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-011019-54", "key": "011143:5", "law_name": "디엔에이신원확인정보의 이용 및 보호에 관한 법률", "article_no": "5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-011019-54", "key": "011019:55", "law_name": "산림보호법", "article_no": "55", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-011019-54", "key": "011019:13의3", "law_name": "산림보호법", "article_no": "13의3", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-011019-54", "key": "001837:84", "law_name": "자연공원법", "article_no": "84", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-011019-54", "key": "011019:56", "law_name": "산림보호법", "article_no": "56", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-011019-54", "key": "011019:21의6", "law_name": "산림보호법", "article_no": "21의6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-011019-54", "key": "011164:10의6", "law_name": "산림보호법 시행규칙", "article_no": "10의6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-011019-54", "key": "011019:54", "law_name": "산림보호법", "article_no": "54", "grade": 2, "seed": 2, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-011019-54", "key": "010005:73", "law_name": "산림자원의 조성 및 관리에 관한 법률", "article_no": "73", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-011019-54", "key": "011019:21의4", "law_name": "산림보호법", "article_no": "21의4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-011019-54", "key": "001133:2", "law_name": "특정강력범죄의 처벌에 관한 특례법", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-011019-54", "key": "011019:2", "law_name": "산림보호법", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-011019-54", "key": "011019:21의9", "law_name": "산림보호법", "article_no": "21의9", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-013480-6", "key": "013745:14", "law_name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률 시행령", "article_no": "14", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-013480-6", "key": "011895:26", "law_name": "공공데이터의 제공 및 이용 활성화에 관한 법률", "article_no": "26", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-013480-6", "key": "013745:17", "law_name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률 시행령", "article_no": "17", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-013480-6", "key": "013480:6", "law_name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률", "article_no": "6", "grade": 2, "seed": 2, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-013480-6", "key": "013746:5", "law_name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률 시행규칙", "article_no": "5", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-013480-6", "key": "001821:60", "law_name": "도로법", "article_no": "60", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-013480-6", "key": "013745:35의10", "law_name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률 시행령", "article_no": "35의10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-013480-6", "key": "013745:35의5", "law_name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률 시행령", "article_no": "35의5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-013480-6", "key": "013746:6", "law_name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률 시행규칙", "article_no": "6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-013480-6", "key": "013745:16의2", "law_name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률 시행령", "article_no": "16의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-014903-18", "key": "001509:33의2", "law_name": "축산법", "article_no": "33의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-014903-18", "key": "014903:23", "law_name": "탄소중립에 따른 한우산업 전환 및 지원에 관한 법률", "article_no": "23", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-014903-18", "key": "014667:8", "law_name": "농업과학기술정보서비스의 제공 및 이용 활성화에 관한 법률 시행령", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-014903-18", "key": "014903:18", "law_name": "탄소중립에 따른 한우산업 전환 및 지원에 관한 법률", "article_no": "18", "grade": 2, "seed": 2, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-014903-18", "key": "014493:8", "law_name": "농촌 지역 공동체 기반 경제ㆍ사회 서비스 활성화에 관한 법률", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-014903-18", "key": "015195:6", "law_name": "탄소중립에 따른 한우산업 전환 및 지원에 관한 법률 시행규칙", "article_no": "6", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "synth-014903-18", "key": "001509:22", "law_name": "축산법", "article_no": "22", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
