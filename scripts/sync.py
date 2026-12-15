@@ -7,6 +7,8 @@
   uv run python -m scripts.sync law import-raw           # 파일로 받아 둔 원본(data/raw)을 DB 로 옮김
   uv run python -m scripts.sync law fill-raw             # 원본이 없는 버전만 API 로 받아 채움
 
+  uv run python -m scripts.sync reference                # 인용 지도 (조문 → 조문 인용, reference 테이블) 다시 만들기
+
   uv run python -m scripts.sync index                    # 모든 색인: PostgreSQL ↔ Milvus 차이만 반영
   uv run python -m scripts.sync index search             # 검색 색인(law_chunks)만
   uv run python -m scripts.sync index search --rebuild   # 검색 색인만 전체 재색인 (청킹 · 모델 변경 시)
@@ -14,8 +16,8 @@
   uv run python -m scripts.sync prec full|daily          # 판례 (아직 구현 전)
 
 DB 에는 현행과 시행예정 버전만 둔다. law full · daily 는 효력이 끝나고 30일 지난 버전을 지운다.
-law full · daily 는 끝나면 모든 색인을 이어서 반영한다. --no-index 를 주면 PostgreSQL 까지만
-반영하고, 나중에 index 로 반영한다. law reindex [--all] 은 예전 명령으로 index [--rebuild] 와 같다.
+law full · daily · fill-raw 는 끝나면 인용 지도를 다시 만들고(PostgreSQL 만, 몇 초), 모든 색인을
+이어서 반영한다. --no-index 를 주면 색인은 건너뛰고(인용 지도는 만듦), 나중에 index 로 반영한다. law reindex [--all] 은 예전 명령으로 index [--rebuild] 와 같다.
 
 실행할 때마다 batch_run 테이블에 기록이 남고, 관리자 화면(/admin)의 배치 내역에서 본다.
 
@@ -35,8 +37,9 @@ from lawlens.batch.law.sync import LawSync, SyncStats
 from lawlens.batch.pipeline.indexer import IndexStats
 from lawlens.batch.pipeline.raw_store import DbRawStore, FileRawStore, ImportStats, import_files
 from lawlens.batch.pipeline.run_log import record_run
+from lawlens.batch.reference.build import REFERENCE_JOB, ReferenceStats, build_references
 from lawlens.batch.search_index import job as search_index_job
-from lawlens.common.timeutil import parse_yyyymmdd
+from lawlens.common.timeutil import parse_yyyymmdd, today_kst
 from lawlens.core.config import get_settings
 from lawlens.core.database import get_sessionmaker, init_db
 from lawlens.core.lawgo.client import LawGoClient
@@ -100,6 +103,32 @@ def _run_indexes(names: list[str] | None = None, rebuild: bool = False) -> None:
         raise typer.Exit(1)
 
 
+def _run_reference() -> bool:
+    """인용 지도를 다시 만든다. 실패하면 False (로그와 실행 기록은 record_run 이 남긴다)."""
+    _setup_logging()
+    init_db()
+    maker = get_sessionmaker()
+    stats = ReferenceStats()
+    try:
+        with record_run(maker, REFERENCE_JOB) as run, maker() as session:
+            run.stats = stats
+            build_references(session, today_kst(), stats)
+    except Exception:
+        typer.echo("인용 지도 실패 (logs/batch 또는 관리자 화면의 배치 내역 참고)", err=True)
+        return False
+    typer.echo(f"인용 지도: {stats}")
+    return True
+
+
+def _after_sync(no_index: bool) -> None:
+    """법령을 PostgreSQL 에 반영한 뒤: 인용 지도 → 색인. 인용 지도가 실패해도 색인은 반영한다."""
+    ok = _run_reference()
+    if not no_index:
+        _run_indexes()
+    if not ok:
+        raise typer.Exit(1)
+
+
 def _parse_date(value: str | None, name: str) -> date | None:
     if value is None:
         return None
@@ -116,15 +145,14 @@ def full(
     refetch: bool = typer.Option(False, help="DB 에 있는 버전도 다시 조회"),
     no_index: bool = typer.Option(False, help="Milvus 색인 반영 생략"),
 ) -> None:
-    """전체 배치 (현행 + 시행예정). 끝나면 모든 색인을 반영한다."""
+    """전체 배치 (현행 + 시행예정). 끝나면 인용 지도와 모든 색인을 반영한다."""
     stats = SyncStats()
     params = {"query": query, "max_pages": max_pages, "refetch": refetch}
     with _law_sync() as sync, record_run(get_sessionmaker(), "law_full", params) as run:
         run.stats = stats
         sync.full(query=query, max_pages=max_pages, refetch=refetch, stats=stats)
         typer.echo(stats)
-    if not no_index:
-        _run_indexes()
+    _after_sync(no_index)
 
 
 @law_app.command()
@@ -134,7 +162,7 @@ def daily(
     overlap_days: int = typer.Option(3, help="마지막 성공일 이전 며칠을 다시 확인할지"),
     no_index: bool = typer.Option(False, help="Milvus 색인 반영 생략"),
 ) -> None:
-    """일배치: 법령 변경이력(lsHstInf) + 삭제 데이터(delHst) 반영. 끝나면 모든 색인을 반영한다."""
+    """일배치: 법령 변경이력(lsHstInf) + 삭제 데이터(delHst) 반영. 끝나면 인용 지도와 모든 색인을 반영한다."""
     stats = SyncStats()
     first, last = _parse_date(since, "since"), _parse_date(until, "until")
     with _law_sync() as sync:
@@ -144,8 +172,7 @@ def daily(
             run.stats = stats
             sync.daily(since=start, until=end, stats=stats)
         typer.echo(stats)
-    if not no_index:
-        _run_indexes()
+    _after_sync(no_index)
 
 
 @law_app.command("import-raw")
@@ -180,8 +207,8 @@ def fill_raw(
         typer.echo(f"원본이 없는 버전: {len(sync.versions_without_raw())}개")
         sync.fill_raw(limit, stats)
         typer.echo(stats)
-    if stats.saved and not no_index:
-        _run_indexes()
+    if stats.saved:
+        _after_sync(no_index)
 
 
 @law_app.command()
@@ -199,6 +226,13 @@ def index(
 ) -> None:
     """PostgreSQL ↔ Milvus 색인 차이 반영 (색인마다 따로). API 는 호출하지 않는다."""
     _run_indexes(names, rebuild=rebuild)
+
+
+@app.command()
+def reference() -> None:
+    """인용 지도: 현행 조문 본문의 인용을 해석해 reference 테이블을 다시 만든다 (PostgreSQL 만)."""
+    if not _run_reference():
+        raise typer.Exit(1)
 
 
 def _not_implemented() -> None:

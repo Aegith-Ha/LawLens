@@ -108,7 +108,7 @@ lawlens/
 │   │   └── logging_setup.py    # 로그 설정 (콘솔 + 날짜별 JSON 파일, request_id)
 │   ├── common/                 # 외부 연결 없는 유틸: timeutil.py, text.py(개정 표시 정리)
 │   ├── domain/                 # 도메인 모델: statute.py, precedent.py, citation.py,
-│   │                           #   references.py ("제12조제1항", "같은 법 시행령" 인용 추출)
+│   │                           #   references.py ("제12조제1항", "같은 법 시행령" 인용 추출 · 해석)
 │   │
 │   ├── api/                    # HTTP 공통
 │   │   ├── health.py           # /health (검색 모델 준비 상태 포함)
@@ -145,6 +145,7 @@ lawlens/
 │       │   └── indexer.py      # Indexer 인터페이스 + 색인 반영 흐름 (reconcile)
 │       ├── law/sync.py         # 법령 전체 배치 · 일배치 → PostgreSQL (6장)
 │       ├── precedent/sync.py   # 판례 전체 배치 · 일배치 (예정)
+│       ├── reference/build.py  # 인용 지도: 현행 조문의 인용 → reference 테이블 (매일 다시 만듦)
 │       └── search_index/       # 검색 색인 만들기 (색인마다 폴더 하나)
 │           ├── chunker.py      # 조문 단위 청크 + 계층 헤더
 │           ├── indexer.py      # SearchIndexer: 청킹 → bge-m3 → law_chunks
@@ -202,7 +203,7 @@ IndexState       (index_name, version_key, content_hash, valid_from, valid_to)  
 Term             (용어, 정의, 동의어)                                 # 법령용어 사전
 ```
 
-- `Reference` 테이블이 있으면 "이 조문을 인용한 판례", "이 법률의 위임을 받은 시행령 조문"을 그래프처럼 따라갈 수 있습니다. Agent에서 특히 유용합니다.
+- `Reference` 테이블이 있으면 "이 조문을 인용한 판례", "이 법률의 위임을 받은 시행령 조문"을 그래프처럼 따라갈 수 있습니다. Agent에서 특히 유용합니다. 지금은 조문 → 조문 인용(인용 지도)을 `scripts.sync reference`가 채웁니다. 조문 키는 버전과 무관한 `{law_id}:{조문번호}`이고, 오늘의 현행 조문만 담습니다.
 - **버전 식별자는 (법령일련번호, 시행일자) 쌍입니다.** 한 법령일련번호에 시행일자가 여러 개인 경우가 실제로 있습니다(부칙으로 일부 조문의 시행일을 늦춘 경우).
 - **유효기간 `[valid_from, valid_to)`**: `valid_from`은 시행일자, `valid_to`는 같은 법령의 다음 버전 시행일자입니다. 다음 버전이 없으면 `9999-12-31`이고, 폐지 버전은 `valid_from`과 같아 빈 구간이 됩니다.
   - 검색은 항상 현행만: `valid_from <= 오늘 < valid_to` (과거 시점 검색은 하지 않음)
@@ -277,10 +278,11 @@ Term             (용어, 정의, 동의어)                                 # �
 | `scripts.sync law daily` | 매일 (cron) | 마지막 성공일 3일 전부터 오늘까지 하루씩 `lsHstInf` + `delHst`를 반영합니다. 연혁 버전은 받지 않습니다. 하루가 끝날 때마다 진행 상태(`sync_state`)를 저장하므로 실패해도 그 날짜부터 이어서 합니다. 끝나면 효력이 끝나고 30일 지난 버전을 지웁니다. |
 | `scripts.sync law import-raw` | 파일로 받아 둔 원본을 DB로 (한 번) | `data/raw`의 법령 · 판례 JSON을 `raw_document`로 옮깁니다. API를 부르지 않습니다. DB의 버전과 내용이 다른 파일은 옮기지 않습니다. |
 | `scripts.sync law fill-raw` | 원본이 없는 버전 채우기 (한 번) | 원본이 없는 법령 버전만 API로 다시 받습니다. 그사이 정정된 버전은 조문도 새 내용으로 바뀌고 색인에 반영됩니다. |
+| `scripts.sync reference` | 인용 지도 (매일, 자동) | 현행 조문 본문의 인용("법 제29조", "「민법」 제750조", "같은 법 시행령 제5조")을 조문으로 해석해 `reference` 테이블을 통째로 다시 만듭니다. PostgreSQL만 쓰고 10초 안팎입니다. `law full · daily · fill-raw`가 끝나면 색인보다 먼저 자동으로 실행됩니다(`--no-index`여도 실행). |
 | `scripts.sync index [색인]` | Milvus 반영 · 복구 | API 호출 없이 PostgreSQL ↔ 색인 차이만 반영합니다. 색인을 주지 않으면 전부, `--rebuild`면 그 색인만 전체 재색인(청킹 · 임베딩 모델 변경 시). `law full · daily`가 끝나면 자동으로 실행됩니다. 예전 명령 `law reindex [--all]`도 그대로 됩니다. |
 
 - 모든 단계가 **멱등**이라 같은 날짜를 다시 돌려도 결과가 같습니다. 늦게 등록되는 데이터를 놓치지 않도록 일배치는 최근 3일을 겹쳐서 다시 확인합니다(`--overlap-days`).
-- `--no-index`를 주면 PostgreSQL까지만 반영합니다. Milvus는 나중에 `index`로 한꺼번에 반영합니다.
+- `--no-index`를 주면 PostgreSQL까지만 반영합니다(인용 지도 포함). Milvus는 나중에 `index`로 한꺼번에 반영합니다.
 - 법령과 판례는 **실행 단위와 진행 상태(`sync_state`의 `law_daily` / `prec_daily`)를 분리**합니다. 한쪽이 실패해도 다른 쪽은 영향이 없고, 주기도 따로 정할 수 있습니다. API 클라이언트·DB·Milvus 연결 같은 인프라만 같이 씁니다.
 - 판례의 참조조문은 "법령명 + 조문번호"로 저장하고 검색 시 현행 조문과 연결하므로, 두 배치의 실행 순서에 의존하지 않습니다. 선고 당시 조문 본문은 판례 원문에만 있습니다.
 - 판례 동기화(`scripts.sync prec full|daily`)는 명령만 있고 아직 구현 전입니다(판례 목록의 날짜 필터 파라미터 확인 후 추가 예정).
