@@ -278,7 +278,7 @@ Term             (용어, 정의, 동의어)                                 # �
 | `scripts.sync law daily` | 매일 (cron) | 마지막 성공일 3일 전부터 오늘까지 하루씩 `lsHstInf` + `delHst`를 반영합니다. 연혁 버전은 받지 않습니다. 하루가 끝날 때마다 진행 상태(`sync_state`)를 저장하므로 실패해도 그 날짜부터 이어서 합니다. 끝나면 효력이 끝나고 30일 지난 버전을 지웁니다. |
 | `scripts.sync law import-raw` | 파일로 받아 둔 원본을 DB로 (한 번) | `data/raw`의 법령 · 판례 JSON을 `raw_document`로 옮깁니다. API를 부르지 않습니다. DB의 버전과 내용이 다른 파일은 옮기지 않습니다. |
 | `scripts.sync law fill-raw` | 원본이 없는 버전 채우기 (한 번) | 원본이 없는 법령 버전만 API로 다시 받습니다. 그사이 정정된 버전은 조문도 새 내용으로 바뀌고 색인에 반영됩니다. |
-| `scripts.sync reference` | 인용 지도 (매일, 자동) | 현행 조문 본문의 인용("법 제29조", "「민법」 제750조", "같은 법 시행령 제5조")을 조문으로 해석해 `reference` 테이블을 통째로 다시 만듭니다. PostgreSQL만 쓰고 10초 안팎입니다. `law full · daily · fill-raw`가 끝나면 색인보다 먼저 자동으로 실행됩니다(`--no-index`여도 실행). |
+| `scripts.sync reference` | 인용 지도 (매일, 자동) | 현행 조문 본문의 인용("법 제29조", "「민법」 제750조", "같은 법 시행령 제5조")을 조문으로 해석해 `reference` 테이블을 통째로 다시 만듭니다. PostgreSQL만 쓰고 30~40초 걸립니다. `law full · daily · fill-raw`가 끝나면 색인보다 먼저 자동으로 실행됩니다(`--no-index`여도 실행). |
 | `scripts.sync index [색인]` | Milvus 반영 · 복구 | API 호출 없이 PostgreSQL ↔ 색인 차이만 반영합니다. 색인을 주지 않으면 전부, `--rebuild`면 그 색인만 전체 재색인(청킹 · 임베딩 모델 변경 시). `law full · daily`가 끝나면 자동으로 실행됩니다. 예전 명령 `law reindex [--all]`도 그대로 됩니다. |
 
 - 모든 단계가 **멱등**이라 같은 날짜를 다시 돌려도 결과가 같습니다. 늦게 등록되는 데이터를 놓치지 않도록 일배치는 최근 3일을 겹쳐서 다시 확인합니다(`--overlap-days`).

@@ -91,7 +91,7 @@ uv run python -m scripts.sync law fill-raw                         # 남은 것 
 
 ## sync reference — 인용 지도
 
-현행 조문 본문의 인용을 해석해 `reference` 테이블(조문 → 조문)을 통째로 다시 만듭니다. PostgreSQL만 쓰고(약 20만 조문, 10초 안팎) API · Milvus는 쓰지 않습니다. `law full · daily · fill-raw`가 끝나면 색인보다 먼저 자동으로 실행되므로(`--no-index`여도), 해석 규칙을 바꿨을 때만 직접 돌립니다.
+현행 조문 본문의 인용을 해석해 `reference` 테이블(조문 → 조문)을 통째로 다시 만듭니다. PostgreSQL만 쓰고(약 20만 조문, 30~40초) API · Milvus는 쓰지 않습니다. `law full · daily · fill-raw`가 끝나면 색인보다 먼저 자동으로 실행되므로(`--no-index`여도), 해석 규칙을 바꿨을 때만 직접 돌립니다.
 
 ```bash
 uv run python -m scripts.sync reference
