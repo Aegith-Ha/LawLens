@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 
 from lawlens.common.text import mask_secrets
 from lawlens.common.timeutil import KST, now_kst
+from lawlens.core.db_schema import BatchRunRow
 from lawlens.features.admin import log_reader, repository
 
 # 화면이 자동으로 부르거나 관리자가 보는 요청. 접속량에서 뺀다
@@ -136,10 +137,23 @@ def _kst(dt: datetime) -> datetime:
     return dt.replace(tzinfo=KST) if dt.tzinfo is None else dt.astimezone(KST)
 
 
-def batch_history(session: Session, limit: int, now: datetime | None = None) -> dict[str, Any]:
-    """배치 실행 기록(최신순)과 배치별 마지막 반영일."""
+def batch_history(
+    session: Session,
+    f: repository.BatchFilter | None = None,
+    page: int = 1,
+    size: int = 20,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """배치 실행 기록(최신순, 조건 · 페이지)과 배치별 마지막 반영일."""
     now = now or now_kst()
-    rows = repository.batch_runs(session, limit) if repository.has_batch_runs(session) else []
+    f = f or repository.BatchFilter()
+    total = 0
+    rows: Sequence[BatchRunRow] = []
+    jobs: list[str] = []
+    if repository.has_batch_runs(session):
+        stale_before = now - STALE_AFTER
+        total, rows = repository.batch_runs(session, f, stale_before, (page - 1) * size, size)
+        jobs = repository.batch_jobs(session)
     items = []
     for r in rows:
         started = _kst(r.started_at)
@@ -163,4 +177,12 @@ def batch_history(session: Session, limit: int, now: datetime | None = None) -> 
         {"job": s.job, "last_success_date": s.last_success_date}
         for s in repository.sync_states(session)
     ]
-    return {"states": states, "items": items}
+    return {
+        "states": states,
+        "jobs": jobs,
+        "total": total,
+        "page": page,
+        "size": size,
+        "pages": max(1, math.ceil(total / size)),
+        "items": items,
+    }

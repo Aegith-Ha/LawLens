@@ -12,9 +12,10 @@ from sqlalchemy import create_engine
 from lawlens.common.text import mask_secrets
 from lawlens.common.timeutil import KST, today_kst
 from lawlens.core.config import get_settings
-from lawlens.core.database import get_sessionmaker, init_db
+from lawlens.core.database import get_session, get_sessionmaker, init_db
 from lawlens.core.db_schema import BatchRunRow, SyncStateRow
 from lawlens.features.admin import service
+from lawlens.features.admin.repository import BatchFilter
 from lawlens.main import app
 
 DAY = date(2026, 12, 14)
@@ -130,12 +131,13 @@ def test_batch_history_orders_and_marks_interrupted(tmp_path: Path) -> None:
         s.add(run("running", datetime(2026, 12, 14, 11, tzinfo=KST), None))
         s.add(SyncStateRow(job="law_daily", last_success_date=DAY, updated_at=now))
         s.commit()
-        r = service.batch_history(s, 10, now)
+        r = service.batch_history(s, now=now)
         assert [x["status"] for x in r["items"]] == ["running", "success", "interrupted"]
         assert r["items"][1]["duration_s"] == 125
         assert r["items"][1]["started_at"] == "2026-12-13T03:00:00+09:00"
         assert r["states"] == [{"job": "law_daily", "last_success_date": DAY}]
-        assert len(service.batch_history(s, 1, now)["items"]) == 1
+        one = service.batch_history(s, size=1, now=now)
+        assert (len(one["items"]), one["total"], one["pages"]) == (1, 3, 3)
 
 
 def test_batch_history_before_first_run(tmp_path: Path) -> None:
@@ -144,4 +146,81 @@ def test_batch_history_before_first_run(tmp_path: Path) -> None:
     init_db(engine)
     BatchRunRow.__table__.drop(engine)  # type: ignore[attr-defined]
     with get_sessionmaker(engine)() as s:
-        assert service.batch_history(s, 10) == {"states": [], "items": []}
+        r = service.batch_history(s)
+        assert (r["items"], r["total"], r["pages"], r["jobs"]) == ([], 0, 1, [])
+
+
+def _runs(tmp_path: Path) -> Any:
+    """검색 · 페이지 시험용 기록 25개 (12/1 ~ 12/25 하루 하나씩, 12/25 가 최신)."""
+    engine = create_engine(f"sqlite:///{tmp_path / 'test.db'}")
+    init_db(engine)
+    maker = get_sessionmaker(engine)
+    with maker() as s:
+        for d in range(1, 26):
+            failed = d % 5 == 0
+            s.add(
+                BatchRunRow(
+                    job="index_search" if d % 2 else "law_daily",
+                    status="failed" if failed else "running" if d in (3, 24) else "success",
+                    started_at=datetime(2026, 12, d, 3, tzinfo=KST),
+                    finished_at=None if d in (3, 24) else datetime(2026, 12, d, 4, tzinfo=KST),
+                    host="ubuntu-ha" if d > 20 else "pc",
+                    params={},
+                    stats={},
+                    error=f"TimeoutError: 100%_done day{d}" if failed else None,
+                )
+            )
+        s.commit()
+    return maker
+
+
+def test_batch_history_filters(tmp_path: Path) -> None:
+    maker = _runs(tmp_path)
+    now = datetime(2026, 12, 24, 12, tzinfo=KST)
+
+    def ids(**kw: Any) -> list[int]:
+        with maker() as s:
+            return [x["id"] for x in service.batch_history(s, BatchFilter(**kw), now=now)["items"]]
+
+    assert ids(job="law_daily", since=date(2026, 12, 15)) == [24, 22, 20, 18, 16]
+    assert ids(status="failed") == [25, 20, 15, 10, 5]
+    assert ids(status="interrupted") == [3]  # 24시간 넘게 running → 중단됨
+    assert ids(status="running") == [24]  # 시작한 지 9시간
+    assert ids(q="UBUNTU", until=date(2026, 12, 22)) == [22, 21]  # 대소문자 무시, 종료일 포함
+    assert ids(q="100%_") == [25, 20, 15, 10, 5]  # % · _ 는 글자 그대로 찾는다
+    assert ids(q="0%d") == []  # 와일드카드였다면 "0%_d" 와 맞았을 것
+    with maker() as s:
+        r = service.batch_history(s, now=now)
+        assert r["jobs"] == ["index_search", "law_daily"]
+
+
+def test_batch_history_pages(tmp_path: Path) -> None:
+    maker = _runs(tmp_path)
+    with maker() as s:
+        first = service.batch_history(s, page=1, size=10)
+        last = service.batch_history(s, page=3, size=10)
+        beyond = service.batch_history(s, page=4, size=10)
+    assert (first["total"], first["pages"], len(first["items"])) == (25, 3, 10)
+    assert first["items"][0]["id"] == 25
+    assert [x["id"] for x in last["items"]] == [5, 4, 3, 2, 1]
+    assert beyond["items"] == [] and beyond["total"] == 25
+
+
+def test_batches_api_params(tmp_path: Path) -> None:
+    maker = _runs(tmp_path)
+
+    def session() -> Any:
+        with maker() as s:
+            yield s
+
+    app.dependency_overrides[get_session] = session
+    try:
+        r = client.get("/api/admin/batches", params={"job": "law_daily", "q": " pc ", "size": 3})
+        assert r.status_code == 200
+        body = r.json()
+        assert (body["total"], body["pages"], len(body["items"])) == (10, 4, 3)
+        assert client.get("/api/admin/batches", params={"status": "oops"}).status_code == 422
+        assert client.get("/api/admin/batches", params={"size": 101}).status_code == 422
+        assert client.get("/api/admin/batches", params={"since": "2026-13-01"}).status_code == 422
+    finally:
+        app.dependency_overrides.pop(get_session, None)
