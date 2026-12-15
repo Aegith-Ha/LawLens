@@ -163,6 +163,10 @@ def run(
         typer.echo(f"{path.name}: {len(items)}문항")
 
     service = get_search_service()
+    # .env 의 SEARCH_REWRITE · SEARCH_RERANK 는 검색 서버용이다. 평가는 옵션으로만 켠다
+    # (안 그러면 --rerank 없이도 저장본을 거치지 않고 LLM 을 부르고, 보고서에도 안 남는다)
+    service.rewriter = None
+    service.reranker = None
     searcher = service.searcher
     if isinstance(searcher, HybridSearcher):
         if extra_weight is not None:
