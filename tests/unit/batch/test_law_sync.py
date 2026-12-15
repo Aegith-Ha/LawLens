@@ -222,8 +222,13 @@ def test_daily_repeal(env: Env) -> None:
         "2_20261201": (date(2026, 12, 1), date(2026, 12, 1)),  # 폐지 이후 현행 없음
     }
 
-    # 폐지 시행일이 지나면 법령째 지운다
-    env.sync.today = date(2026, 12, 1)
+    # 폐지 시행일이 지나도 30일 동안은 둔다 (검색은 유효기간으로 거른다)
+    env.sync.today = date(2026, 12, 30)
+    assert env.sync.daily().expired == 0
+    assert env.session.get(LawRow, LAW_ID) is not None
+
+    # 30일이 지나면 법령째 지운다
+    env.sync.today = date(2026, 12, 31)
     stats = env.sync.daily()
     assert stats.expired == 2
     assert env.validity() == {}
@@ -239,8 +244,15 @@ def test_daily_deletes_versions_whose_validity_ended(env: Env) -> None:
     idx.take()
     assert set(env.validity()) == {"1_20250101", "2_20261201"}  # 시행예정 버전은 남긴다
 
-    # 개정이 시행되면 직전 버전은 효력이 끝나 원본 · 조문 · 색인까지 지운다
+    # 개정이 시행된 날: 직전 버전은 효력이 끝났지만 30일 동안은 원본 · 조문 · 색인을 둔다
     sync.today = date(2026, 12, 1)
+    assert sync.daily().expired == 0
+    assert env.store.exists(Target.EFLAW, "1_20250101")
+    env.index()
+    assert idx.take() == []
+
+    # 30일이 지나면 원본 · 조문 · 색인까지 지운다
+    sync.today = date(2026, 12, 31)
     stats = sync.daily()
     assert stats.expired == 1
     assert env.validity() == {"2_20261201": (date(2026, 12, 1), MAX_DATE)}

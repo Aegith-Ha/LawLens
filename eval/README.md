@@ -295,7 +295,7 @@ uv run python -m scripts.eval judge-agree eval/datasets/expc_rewrite.human.jsonl
 - API 판정 시 상황 설명과 조문 본문(공개 자료)이 Anthropic API(`claude`) 또는 OpenAI(`codex`)로 전송됩니다.
 - `judge` 는 결과 파일에 이미 판정된 상황을 다시 판정하지 않습니다. 사용량 한도 등으로 중간에 실패하면 같은 명령을 다시 실행하면 됩니다. Codex 상황별 로그는 `.cache/codex_judge/`에 남습니다.
 - `claude-code` 백엔드(`eval/golden/claude_code.py`)는 Anthropic API 키로 과금되지 않게 막습니다. 실행 환경에서 `ANTHROPIC_API_KEY` · `ANTHROPIC_AUTH_TOKEN` · 다른 제공사 설정을 빼고, 처음 부를 때 `claude auth status` 가 claude.ai 구독 로그인이 아니면 멈춥니다. 도구 · MCP 를 끄고 빈 임시 폴더에서 실행합니다. 로그는 `.cache/claude_code_*/`에 남습니다.
-- `pool` · `run` 은 실행한 날의 현행 법령으로 검색합니다. 과거 시점 검색은 없으므로, 그사이 시행된 개정이 있으면 이전 회차와 후보가 조금 달라질 수 있습니다.
+- `pool` · `run` 은 실행한 날의 현행 법령으로 검색합니다. 과거 시점 검색은 없으므로, 그사이 시행된 개정이 있으면 이전 회차와 후보가 조금 달라질 수 있습니다. 그래서 `run` 은 결과의 `config.json` 에 검색한 날(`searched_on`)과 데이터 상태(`data`: 일배치 반영일 `law_daily`, 검색 색인 반영 시각 `search_indexed_at`, 현행 버전 수)를 남깁니다. 데이터 상태가 다른 회차끼리는 점수 차이를 조심해서 보고, 비교할 설정은 같은 날 함께 돌립니다.
 - `judge-merge` 규칙: 같으면 그대로 / 1 차이는 seed 면 높은 쪽, 아니면 B / 0 ↔ 2 는 overrides. B 에는 조문 전문을 읽은 판정기를 둡니다.
 
 ### 판정 보충 (정답 v2) — `pool-add` · `pool-combine` · `rescore`

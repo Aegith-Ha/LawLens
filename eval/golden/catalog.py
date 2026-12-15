@@ -2,11 +2,14 @@
 
 import re
 from dataclasses import dataclass, field
+from typing import Any
+from zoneinfo import ZoneInfo
 
-from sqlalchemy import text
+from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
-from lawlens.common.timeutil import today_kst
+from lawlens.common.timeutil import KST, today_kst
+from lawlens.core.db_schema import IndexStateRow, LawVersionRow, SyncStateRow
 
 _SPACES = re.compile(r"\s+")
 
@@ -14,6 +17,41 @@ _SPACES = re.compile(r"\s+")
 def norm_name(name: str) -> str:
     """법령명 비교용: 공백 제거 ("관한특별법" 과 "관한 특별법" 을 같게)."""
     return _SPACES.sub("", name)
+
+
+def data_snapshot(session: Session) -> dict[str, Any]:
+    """평가할 때의 법령 데이터 상태. 평가는 실행한 날의 현행 법령으로 하므로 결과에 같이 남긴다.
+
+    law_daily: 일배치가 반영한 마지막 날 (그 뒤의 개정은 DB 에 없음)
+    search_indexed_at: 검색 색인을 마지막으로 반영한 시각
+    current_versions: 오늘 시행 중인 법령 버전 수
+    """
+    d = today_kst()
+    daily = session.scalar(
+        select(SyncStateRow.last_success_date).where(SyncStateRow.job == "law_daily")
+    )
+    indexed = session.scalar(
+        select(func.max(IndexStateRow.indexed_at)).where(IndexStateRow.index_name == "search")
+    )
+    current = session.scalar(
+        select(func.count())
+        .select_from(LawVersionRow)
+        .where(LawVersionRow.valid_from <= d, LawVersionRow.valid_to > d)
+    )
+    if (
+        indexed is not None
+        and indexed.tzinfo is None
+        and session.get_bind().dialect.name == "postgresql"
+    ):
+        # 시간대 없는 컬럼은 DB 세션 시간대(원격 서버는 UTC)로 저장돼 있다
+        indexed = indexed.replace(tzinfo=ZoneInfo(str(session.scalar(text("show timezone")))))
+    if indexed is not None and indexed.tzinfo is not None:
+        indexed = indexed.astimezone(KST)
+    return {
+        "law_daily": daily.isoformat() if daily else None,
+        "search_indexed_at": indexed.isoformat(timespec="seconds") if indexed else None,
+        "current_versions": current,
+    }
 
 
 @dataclass

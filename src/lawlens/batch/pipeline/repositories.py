@@ -127,13 +127,16 @@ class LawRepository:
         self.s.flush()
         return removed
 
-    def delete_expired(self, today: date) -> list[str]:
-        """효력이 끝난 버전(valid_to <= today)을 원본 · 조문까지 지운다. 지운 version_key 반환.
+    def delete_expired(self, ended_by: date) -> list[str]:
+        """효력이 ended_by 까지 끝난 버전(valid_to <= ended_by)을 원본 · 조문까지 지운다.
+        지운 version_key 반환.
 
         현행과 시행예정 버전만 남긴다. 버전이 하나도 남지 않은 법령(폐지)도 지운다.
         """
         keys = list(
-            self.s.scalars(select(LawVersionRow.version_key).where(LawVersionRow.valid_to <= today))
+            self.s.scalars(
+                select(LawVersionRow.version_key).where(LawVersionRow.valid_to <= ended_by)
+            )
         )
         for i in range(0, len(keys), 1000):
             part = keys[i : i + 1000]

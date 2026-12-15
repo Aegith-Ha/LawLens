@@ -13,7 +13,7 @@
 
   uv run python -m scripts.sync prec full|daily          # 판례 (아직 구현 전)
 
-DB 에는 현행과 시행예정 버전만 둔다. law full · daily 는 효력이 끝난 버전을 지운다.
+DB 에는 현행과 시행예정 버전만 둔다. law full · daily 는 효력이 끝나고 30일 지난 버전을 지운다.
 law full · daily 는 끝나면 모든 색인을 이어서 반영한다. --no-index 를 주면 PostgreSQL 까지만
 반영하고, 나중에 index 로 반영한다. law reindex [--all] 은 예전 명령으로 index [--rebuild] 와 같다.
 

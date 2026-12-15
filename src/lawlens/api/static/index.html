@@ -44,6 +44,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
 .empty { text-align: center; padding: 48px 0 24px; color: var(--muted); }
 .empty h1 { font-size: 22px; color: var(--text); margin: 0 0 6px; }
 .empty p { margin: 0 0 18px; }
+.empty p.asof { font-size: 13px; color: var(--faint); margin-top: -10px; }
 .examples { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 
 .skeleton { height: 118px; border-radius: var(--radius); margin-bottom: 10px;
@@ -113,7 +114,7 @@ dl.meta dt { font-weight: 600; color: var(--text); } dl.meta dd { margin: 0; }
   <div id="out"></div>
 </main>
 
-<footer class="wrap">법령 데이터: 국가법령정보 공동활용 Open API · 검색 결과는 참고용이며 법률 자문이 아닙니다.</footer>
+<footer class="wrap">법령 데이터: 국가법령정보 공동활용 Open API · 현행 법령 기준 · 검색 결과는 참고용이며 법률 자문이 아닙니다.</footer>
 
 <dialog id="dlg" aria-labelledby="dlg-title">
   <div class="dh"><div><h3 id="dlg-title"></h3><div class="crumb" id="dlg-crumb"></div></div><button class="x" type="button" aria-label="닫기" onclick="dlg.close()">×</button></div>
@@ -184,7 +185,7 @@ function card(a, i, ts, exact) {
 function render(r) {
   const ts = terms(r.query);
   const modeName = { hybrid: "하이브리드", dense: "의미", sparse: "키워드" }[r.mode];
-  $("status").innerHTML = `<span><b>${r.results.length}</b>개 조문</span><span>현행</span><span>${modeName}</span><span>${(r.took_ms / 1000).toFixed(2)}초</span>`;
+  $("status").innerHTML = `<span><b>${r.results.length}</b>개 조문</span><span title="오늘 시행 중인 법령으로 검색합니다. 개정 전 조문은 법제처에서 연혁을 확인해 주세요.">현행 법령 기준</span><span>${modeName}</span><span>${(r.took_ms / 1000).toFixed(2)}초</span>`;
   let html = "";
   if (r.missing.length) {
     html += `<div class="notice">${r.missing.map(esc).join(", ")}: 현행 법령에서 찾지 못했습니다. 법령 이름과 조문 번호가 정확한지 확인해 주세요.</div>`;
@@ -203,6 +204,7 @@ function renderEmpty() {
   const ex = ["집주인이 전세 보증금을 안 돌려줘요", "민법 제750조", "부당해고 구제 신청", "난민 인정 신청 절차", "개인정보 유출 시 통지 의무"];
   $("out").innerHTML = `<div class="empty"><h1>무엇을 찾고 계신가요?</h1>
     <p>상황을 문장으로 쓰거나 "법령명 제N조"로 바로 찾을 수 있습니다.</p>
+    <p class="asof">지금 시행 중인 법령만 검색합니다. 사건 당시의 법이 적용되는 경우가 있으니, 개정 전 조문은 법제처에서 연혁을 확인해 주세요.</p>
     <div class="examples">${ex.map((e) => `<button type="button" class="chip" data-example="${esc(e)}">${esc(e)}</button>`).join("")}</div></div>`;
 }
 

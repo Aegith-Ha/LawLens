@@ -10,7 +10,7 @@ from eval.dataset import EvalItem, Gold, load_jsonl, resolve_law_ids, save_jsonl
 from eval.golden.build_expc import build as build_expc
 from eval.golden.build_expc import extract_refs, mask
 from eval.golden.build_synth import Sample, _leaks
-from eval.golden.catalog import LawCatalog
+from eval.golden.catalog import LawCatalog, data_snapshot
 from eval.scoring.metrics import hit_at_k, ndcg_at_k, percentile, recall_at_k, reciprocal_rank
 from eval.scoring.runner import run, summarize, to_markdown
 from lawlens.features.search.hybrid import SearchMode
@@ -215,3 +215,63 @@ def test_load_ignores_legacy_as_of(tmp_path: Path) -> None:
     p.write_text(line + "\n", encoding="utf-8")
     [it] = load_jsonl(p)
     assert it.id == "a" and not hasattr(it, "as_of")
+
+
+def test_data_snapshot_records_sync_and_index_dates() -> None:
+    from datetime import date, datetime
+
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import Session
+
+    from lawlens.common.timeutil import MAX_DATE
+    from lawlens.core.database import init_db
+    from lawlens.core.db_schema import IndexStateRow, LawRow, LawVersionRow, SyncStateRow
+
+    engine = create_engine("sqlite://")
+    init_db(engine)
+    with Session(engine) as s:
+        assert data_snapshot(s) == {
+            "law_daily": None,
+            "search_indexed_at": None,
+            "current_versions": 0,
+        }
+        s.add(LawRow(law_id="1", name="테스트법", law_type="법률"))
+        for key, vf, vt in [
+            ("a", date(2020, 1, 1), MAX_DATE),
+            ("b", date(2010, 1, 1), date(2020, 1, 1)),
+        ]:
+            s.add(
+                LawVersionRow(
+                    version_key=key,
+                    mst=key,
+                    law_id="1",
+                    effective_date=vf,
+                    valid_from=vf,
+                    valid_to=vt,
+                    content_hash="h",
+                    fetched_at=datetime(2026, 12, 1),
+                )
+            )
+        s.add(
+            SyncStateRow(
+                job="law_daily",
+                last_success_date=date(2026, 12, 14),
+                updated_at=datetime(2026, 12, 14),
+            )
+        )
+        s.add(
+            IndexStateRow(
+                index_name="search",
+                version_key="a",
+                content_hash="h",
+                valid_from=None,
+                valid_to=None,
+                indexed_at=datetime(2026, 12, 14, 19, 54, 4),
+            )
+        )
+        s.commit()
+        assert data_snapshot(s) == {
+            "law_daily": "2026-12-14",
+            "search_indexed_at": "2026-12-14T19:54:04",
+            "current_versions": 1,
+        }

@@ -29,7 +29,7 @@ from typing import Any
 import typer
 
 from eval.dataset import EvalItem, load_jsonl, resolve_law_ids, save_jsonl
-from eval.golden.catalog import LawCatalog
+from eval.golden.catalog import LawCatalog, data_snapshot
 from eval.scoring.embed_cache import DEFAULT_PATH as EMBED_CACHE
 from eval.scoring.embed_cache import EmbeddingCache
 from eval.scoring.llm_cache import DEFAULT_PATH as LLM_CACHE
@@ -151,6 +151,7 @@ def run(
     loaded: dict[str, list[EvalItem]] = {}
     with get_sessionmaker()() as session:
         catalog = LawCatalog.load(session)
+        data = data_snapshot(session)
     for path in datasets:
         items = load_jsonl(path)
         missing = resolve_law_ids(items, catalog.law_id)
@@ -243,6 +244,7 @@ def run(
         "sample": sample,
         "seed": seed,
         "searched_on": base_date.isoformat(),  # 이날의 현행 법령으로 검색
+        "data": data,  # 법령 데이터 상태 (일배치 반영일 · 색인 반영 시각). 다르면 점수 비교에 주의
         "embedding_cache": None if no_cache else str(cache),
     }
     if isinstance(searcher, HybridSearcher):

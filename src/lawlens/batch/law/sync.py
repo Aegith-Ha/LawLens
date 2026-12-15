@@ -8,14 +8,16 @@
 여기까지가 모든 기능이 같이 쓰는 "법령 데이터"다. Milvus 색인은 색인마다 따로 반영한다
 (batch/<색인>_index/job.py, index_state 테이블). 그래서 색인을 바꿔도 이 코드와 다른 색인은 그대로다.
 
-DB 에는 현행과 시행예정 버전만 둔다. 효력이 끝난 버전(valid_to <= 오늘)은 배치가 끝날 때
-원본 · 조문까지 지운다 (과거 시점 검색은 하지 않는다). 시행예정 버전은 시행일이 오면
+DB 에는 현행과 시행예정 버전만 둔다. 효력이 끝나고 EXPIRE_AFTER_DAYS(30일)가 지난 버전은
+배치가 끝날 때 원본 · 조문까지 지운다 (과거 시점 검색은 하지 않는다). 검색은 유효기간 조건으로
+효력이 끝난 버전을 바로 거르므로, 늦게 지워도 결과는 같다. 30일을 두는 것은 잘못 끝난 것으로
+처리된 버전(시행예정 버전의 시행일 연기 · 취소 등)을 API 를 다시 부르지 않고 되살릴 수 있게 하려는 것이다. 시행예정 버전은 시행일이 오면
 이벤트 없이 현행이 되어야 하므로 남긴다.
 
 법이 바뀌는 경우별 처리
     1. 개정·제정 공포      lsHstInf(regDt) 에 새 버전이 나옴 → 저장, 직전 버전 valid_to 확정
     2. 시행일 도래          이벤트 없음. 유효기간 [valid_from, valid_to) 필터로 자동 반영하고,
-                           효력이 끝난 직전 버전은 다음 배치에서 지운다
+                           효력이 끝난 직전 버전은 30일 뒤 배치에서 지운다
     3. 기존 버전 데이터 정정 lsHstInf 에 버전이 다시 나옴 → 해시가 바뀌었으면 재저장 (색인이 재색인)
     4. 데이터 삭제          delHst(knd=1, delDt) → 해당 MST 의 버전 삭제
     5. 폐지                1 과 같음. 폐지 버전은 빈 유효기간이라 시행일이 지나면 법령째 지워진다
@@ -46,6 +48,7 @@ LAW_DAILY_JOB = "law_daily"
 LAW_KIND = 1  # delHst knd: 법령
 FULL_NW = "2,3"  # eflaw 목록 nw: 2 시행예정, 3 현행 (1 연혁은 받지 않는다)
 PAST_CODE = "연혁"  # lsHstInf 항목의 현행연혁코드: 현행 · 연혁 · 시행예정
+EXPIRE_AFTER_DAYS = 30  # 효력이 끝나고 이만큼 지난 버전을 지운다
 
 
 @dataclass
@@ -58,7 +61,7 @@ class SyncStats:
     corrected: int = 0  # 이미 있던 버전의 내용이 바뀜 (새 내용으로 덮어씀)
     deleted: int = 0  # API 에서 삭제된 버전 (delHst)
     past: int = 0  # 이미 효력이 끝난 버전(연혁)이라 받지 않음
-    expired: int = 0  # 효력이 끝나 DB 에서 지운 버전
+    expired: int = 0  # 효력이 끝나고 30일이 지나 DB 에서 지운 버전
     failed: int = 0
 
     @property
@@ -73,6 +76,7 @@ class LawSync:
         store: RawStore,
         session: Session,
         today: date | None = None,
+        expire_after_days: int = EXPIRE_AFTER_DAYS,
     ) -> None:
         self.client = client
         self.store = store
@@ -80,6 +84,7 @@ class LawSync:
         self.repo = LawRepository(session)
         self.state = SyncStateRepository(session)
         self.today = today or today_kst()
+        self.expire_after_days = expire_after_days
         self.spec = SPECS[Target.EFLAW]
 
     # ── 전체 배치 ───────────────────────────────────────
@@ -262,12 +267,12 @@ class LawSync:
         self.session.commit()
 
     def _delete_expired(self, stats: SyncStats) -> None:
-        """효력이 끝난 버전을 지운다 (색인에서는 index 가 이어서 지운다)."""
-        keys = self.repo.delete_expired(self.today)
+        """효력이 끝나고 expire_after_days 가 지난 버전을 지운다 (색인에서는 index 가 이어서 지운다)."""
+        keys = self.repo.delete_expired(self.today - timedelta(days=self.expire_after_days))
         self.session.commit()
         stats.expired += len(keys)
         if keys:
-            log.info("효력이 끝난 버전 %d개 삭제", len(keys))
+            log.info("효력이 끝나고 %d일 지난 버전 %d개 삭제", self.expire_after_days, len(keys))
 
     def _finalize(self, affected: set[str]) -> None:
         for law_id in affected:
