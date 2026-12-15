@@ -20,7 +20,9 @@ from sqlalchemy.orm import Session
 
 from lawlens.core.db_schema import ArticleRow, LawRow, LawVersionRow, ReferenceRow
 from lawlens.domain.references import (
+    REF_ARTICLE,
     LawFamily,
+    article_key,
     extract_aliases,
     family_names,
     normalize_law_name,
@@ -30,7 +32,6 @@ from lawlens.domain.references import (
 log = logging.getLogger(__name__)
 
 REFERENCE_JOB = "reference"
-ARTICLE = "article"
 _BATCH = 5000
 
 
@@ -41,10 +42,6 @@ class ReferenceStats:
     linked: int = 0  # 저장한 조문 → 조문 연결 (중복 제외)
     unknown_law: int = 0  # 어느 법령인지 정하지 못한 인용 (중복 제외)
     missing_article: int = 0  # 법령은 찾았지만 현행 법령에 없는 조문 (중복 제외)
-
-
-def article_key(law_id: str, article_no: str) -> str:
-    return f"{law_id}:{article_no}"
 
 
 def _current_articles(session: Session, today: date) -> list[tuple[str, str, str]]:
@@ -128,9 +125,9 @@ def _rows(
             else:
                 stats.unknown_law += 1
             yield {
-                "from_type": ARTICLE,
+                "from_type": REF_ARTICLE,
                 "from_id": src,
-                "to_type": ARTICLE,
+                "to_type": REF_ARTICLE,
                 "to_id": to_id,
                 "raw_text": c.raw,
             }
@@ -146,7 +143,7 @@ def build_references(
         for r in session.execute(select(LawRow.law_id, LawRow.name, LawRow.law_type))
     }
     articles = _current_articles(session, today)
-    session.execute(delete(ReferenceRow).where(ReferenceRow.from_type == ARTICLE))
+    session.execute(delete(ReferenceRow).where(ReferenceRow.from_type == REF_ARTICLE))
     batch: list[dict[str, str | None]] = []
     for row in _rows(articles, laws, stats):
         batch.append(row)

@@ -3,7 +3,7 @@
 from dataclasses import asdict
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from lawlens.core.database import get_session
@@ -11,7 +11,7 @@ from lawlens.features.search import repository
 from lawlens.features.search.deps import get_search_service
 from lawlens.features.search.hybrid import LAW_KINDS, SearchMode
 from lawlens.features.search.query import parse_query
-from lawlens.features.search.schemas import SearchRequest
+from lawlens.features.search.schemas import RelatedCountsRequest, SearchRequest
 from lawlens.features.search.service import SearchService
 
 router = APIRouter(prefix="/api", tags=["search"])
@@ -55,3 +55,23 @@ def article(
     if found is None:
         raise HTTPException(404, "조문을 찾을 수 없습니다")
     return found
+
+
+@router.post("/related/counts")
+def related_counts(
+    req: RelatedCountsRequest,
+    session: Annotated[Session, Depends(get_session)],
+) -> dict[str, dict[str, int]]:
+    """조문 키마다 연결 조문 수 (검색 결과 카드의 "연결 조문" 버튼)."""
+    return repository.related_counts(session, req.keys)
+
+
+@router.get("/related/{law_id}/{article_no}")
+def related(
+    law_id: str,
+    article_no: str,
+    session: Annotated[Session, Depends(get_session)],
+    limit: Annotated[int, Query(ge=1, le=200)] = 30,
+) -> dict[str, Any]:
+    """조문 하나의 연결 조문: 인용하는 조문 · 정의 조항 · 인용받는 조문 (인용 지도)."""
+    return repository.get_related(session, law_id, article_no, limit=limit)

@@ -27,6 +27,20 @@ class ArticleRef:
         return f"{self.article}의{self.branch}" if self.branch else str(self.article)
 
 
+# 인용 지도(reference 테이블)의 조문 → 조문 인용. 키는 버전과 무관한 "{law_id}:{article_no}"
+REF_ARTICLE = "article"
+
+
+def article_key(law_id: str, article_no: str) -> str:
+    return f"{law_id}:{article_no}"
+
+
+def split_article_key(key: str) -> tuple[str, str] | None:
+    """ "001774:15" → ("001774", "15"). 형식이 아니면 None."""
+    law_id, sep, article_no = key.partition(":")
+    return (law_id, article_no) if sep and law_id and article_no else None
+
+
 def normalize_law_name(name: str) -> str:
     """법령명 비교용: 공백 제거 ("건축법시행령" 과 "건축법 시행령" 을 같게)."""
     return re.sub(r"\s+", "", name)

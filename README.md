@@ -118,11 +118,11 @@ lawlens/
 │   │
 │   ├── features/               # API 기능. 기능 하나 = 폴더 하나 (__init__.py 의 ROUTERS 에 등록)
 │   │   ├── search/             # ── Phase 2: 검색
-│   │   │   ├── router.py       # /api/search, /api/articles/{id}, /api/meta, /api/parse
+│   │   │   ├── router.py       # /api/search, /api/articles/{id}, /api/related/…, /api/meta, /api/parse
 │   │   │   ├── schemas.py      # 요청 스키마
 │   │   │   ├── service.py      # 검색 서비스: 조문 바로가기 + 결과를 조문 단위로 묶기
 │   │   │   ├── hybrid.py       # Milvus dense + sparse 검색, 가중 RRF, 현행 · 종류 필터
-│   │   │   ├── repository.py   # 조문 전체 본문 · 버전 조회 (PostgreSQL)
+│   │   │   ├── repository.py   # 조문 전체 본문 · 버전, 연결 조문(인용 지도) 조회 (PostgreSQL)
 │   │   │   ├── query.py        # 쿼리 분석: 법령명 · 조문번호 · 사건번호 인식
 │   │   │   ├── rewrite.py      # 질의 바꿔 쓰기 (LLM)
 │   │   │   ├── rerank.py       # 재정렬 (LLM listwise · cross-encoder)
@@ -382,6 +382,7 @@ Phase 2의 기능을 **Tool**로 노출하고, LLM이 여러 단계로 조사하
   - [x] Milvus hybrid_search + 유효기간 필터 + 법령 종류 필터
   - [x] 구조화 쿼리 처리 ("법령명 제N조" → 조문 바로가기)
   - [x] `/api/search` + 검색 화면
+  - [x] 인용 지도 + 검색 결과의 연결 조문 (인용하는 조문 · 정의 조항 · 인용받는 조문)
   - [ ] 리랭커
   - [ ] 인용 포함 답변 생성 + 인용 검증
   - [ ] `/answer` API
@@ -441,6 +442,7 @@ uv run uvicorn lawlens.main:app    # 검색 서버
 | http://localhost:8000/docs | API 문서 |
 | http://localhost:8000/health | 서버 상태. `"model": "ready"` 가 나오면 검색 가능 |
 
+- 검색 결과 카드의 **연결 조문 N**을 누르면 그 조문이 인용하는 조문, 같은 법령(시행령 · 시행규칙이면 상위 법률)의 정의 조항, 그 조문을 인용하는 조문(같은 법령 → 시행령 · 시행규칙 → 다른 법령 순, 30개까지)이 펼쳐집니다. 검색 결과에도 있는 조문은 "검색 결과 N위"로 표시합니다. 인용 지도(`scripts.sync reference`)를 만든 뒤에 나옵니다. API: `POST /api/related/counts`(조문 키별 수), `GET /api/related/{law_id}/{조문번호}`.
 - 서버가 뜬 직후에는 bge-m3 모델을 불러오느라 검색이 바로 되지 않습니다. `/health` 에서 `ready` 를 확인하고 검색합니다.
 - WSL2 에서 띄우면 Windows 브라우저에서 `localhost:8000` 으로 바로 열립니다. 안 열리면 `--host 0.0.0.0` 을 붙여 실행합니다. 이때는 같은 네트워크의 누구나 관리자 화면(접속 IP · 에러 내용)까지 볼 수 있습니다. 아직 로그인이 없으므로 외부에 공개하기 전에 `/admin` 과 `/api/admin` 에 인증을 붙여야 합니다.
 - `milvus-standalone` 이 계속 꺼지거나 unhealthy 면 `docker logs milvus-standalone` 으로 원인을 확인합니다.

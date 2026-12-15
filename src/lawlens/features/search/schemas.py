@@ -10,3 +10,7 @@ class SearchRequest(BaseModel):
     limit: int = Field(10, ge=1, le=50)
     kinds: list[str] | None = None  # LAW_KINDS 의 키
     mode: SearchMode = SearchMode.HYBRID
+
+
+class RelatedCountsRequest(BaseModel):
+    keys: list[str] = Field(max_length=100)  # 조문 키 "{law_id}:{article_no}"

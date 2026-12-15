@@ -39,7 +39,20 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
 .foot { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
 .foot .sp { flex: 1; }
 .foot .score { font-variant-numeric: tabular-nums; color: var(--faint); }
-.foot a, .foot button.linkbtn { font-size: 12.5px; }
+.foot a, .foot button.linkbtn { font-size: 12.5px; white-space: nowrap; }
+
+.related { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 13.5px; }
+.related h4 { margin: 8px 0 4px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.related h4:first-child { margin-top: 0; }
+.related ul { list-style: none; margin: 0; padding: 0; }
+.related ul.long { max-height: 260px; overflow-y: auto; }
+.related li { display: flex; gap: 8px; align-items: baseline; padding: 3px 0; min-width: 0; }
+.related li .linkbtn { text-align: left; flex: none; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.related li .snip { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.related li .raw { color: var(--faint); font-size: 12px; flex: none; }
+.related .badge.hit { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); flex: none; }
+.related .more { color: var(--faint); font-size: 12.5px; margin-top: 4px; }
+.foot button.rel[aria-expanded=true] { font-weight: 700; }
 
 .empty { text-align: center; padding: 48px 0 24px; color: var(--muted); }
 .empty h1 { font-size: 22px; color: var(--text); margin: 0 0 6px; }
@@ -66,6 +79,10 @@ dl.meta dt { font-weight: 600; color: var(--text); } dl.meta dd { margin: 0; }
   .opts { gap: 10px 12px; }
   .card { padding: 12px 13px; }
   .body.clamp { -webkit-line-clamp: 9; }
+  .related li { flex-wrap: wrap; gap: 2px 8px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .related li:last-child { border-bottom: 0; }
+  .related li .linkbtn { max-width: 100%; }
+  .related li .snip { flex-basis: 100%; }
 }
 </style>
 </head>
@@ -125,6 +142,7 @@ dl.meta dt { font-weight: 600; color: var(--text); } dl.meta dd { margin: 0; }
 <script>
 const state = { kinds: new Set(), mode: "hybrid" };
 let inflight = null;
+let ranks = new Map(); // 조문 키 → 검색 결과 순위 (연결 조문 목록에 "검색 결과 N위" 표시)
 
 const fmtDate = (d) => (d ? d.replaceAll("-", ".") : "");
 const validity = (a) => `시행 ${fmtDate(a.valid_from) || "?"} ~ ${a.valid_to ? fmtDate(a.valid_to) + " (개정 시행 예정)" : "현행"}`;
@@ -159,6 +177,8 @@ function stripLabel(text, label) {
   return label && text.startsWith(label) ? text.slice(label.length).replace(/^[ \t]+/, "").replace(/^\n/, "") : text;
 }
 
+const keyOf = (a) => `${a.law_id}:${a.article_no}`;
+
 function card(a, i, ts, exact) {
   const crumb = a.path && a.path.length ? a.path.join(" › ") : "";
   const body = stripLabel(a.text, a.label);
@@ -176,9 +196,11 @@ function card(a, i, ts, exact) {
       ${a.matched_chunks > 1 && !exact ? `<span>일치 부분 ${a.matched_chunks}곳</span>` : ""}
       <span class="sp"></span>
       ${exact ? "" : `<span class="score" title="${state.mode === "hybrid" ? "RRF 점수" : "유사도"}">${a.score.toFixed(4)}</span>`}
+      <button type="button" class="linkbtn rel" data-rel="${esc(keyOf(a))}" aria-expanded="false" hidden>연결 조문</button>
       <button type="button" class="linkbtn" data-article="${esc(a.article_id)}">전체 조문</button>
       <a href="${lawLink(a)}" target="_blank" rel="noopener">법제처</a>
     </div>
+    <div class="related" hidden></div>
   </article>`;
 }
 
@@ -197,6 +219,67 @@ function render(r) {
     r.results.length ? r.results.map((a, i) => card(a, i, ts, false)).join("") : '<div class="notice">결과가 없습니다. 종류 필터를 바꿔 보세요.</div>'
   }</section>`;
   $("out").innerHTML = html;
+  ranks = new Map(r.results.map((a, i) => [keyOf(a), i + 1]));
+  loadCounts([...r.exact, ...r.results].map(keyOf));
+}
+
+// ── 연결 조문 (인용 지도) ──────────────────────────────────────────
+// 검색이 끝나면 카드마다 연결 조문 수를 받아 버튼에 붙이고, 누르면 목록을 불러온다
+
+async function loadCounts(keys) {
+  if (!keys.length) return;
+  try {
+    const res = await fetch("/api/related/counts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ keys: [...new Set(keys)] }) });
+    if (!res.ok) return;
+    const counts = await res.json();
+    for (const b of $("out").querySelectorAll("button[data-rel]")) {
+      const c = counts[b.dataset.rel];
+      const n = c ? c.cites + c.definitions + c.cited_by : 0;
+      if (!n) continue;
+      b.textContent = `연결 조문 ${n}`;
+      b.title = `이 조문이 인용 ${c.cites} · 정의 조항 ${c.definitions} · 이 조문을 인용 ${c.cited_by}`;
+      b.hidden = false;
+    }
+  } catch { /* 연결 조문은 부가 정보라 실패해도 검색 결과는 그대로 둔다 */ }
+}
+
+function relItem(a, extra = "") {
+  const rank = ranks.get(a.key);
+  return `<li>
+    <button type="button" class="linkbtn" data-article="${esc(a.article_id)}" title="${esc(a.law_name + " " + a.label)}">${esc(a.law_name)} ${esc(a.label)}</button>
+    ${rank ? `<span class="badge hit">검색 결과 ${rank}위</span>` : ""}${extra}
+    <span class="snip">${esc(stripLabel(a.text, a.label).replace(/\s+/g, " "))}</span>
+  </li>`;
+}
+
+function renderRelated(d) {
+  const groups = [
+    ["이 조문이 인용하는 조문", d.cites, (a) => relItem(a, a.raw && !a.raw.includes(a.law_name) ? `<span class="raw">${esc(a.raw)}</span>` : "")],
+    ["정의 조항", d.definitions, (a) => relItem(a)],
+    [`이 조문을 인용하는 조문${d.cited_by_total ? ` (${d.cited_by_total.toLocaleString()})` : ""}`, d.cited_by, (a) => relItem(a)],
+  ].filter(([, items]) => items.length);
+  if (!groups.length) return '<div class="more">연결된 조문이 없습니다.</div>';
+  return groups.map(([title, items, fn]) => `<h4>${title}</h4><ul${items.length > 8 ? ' class="long"' : ""}>${items.map(fn).join("")}</ul>`).join("")
+    + (d.cited_by_total > d.cited_by.length ? `<div class="more">인용하는 조문은 ${d.cited_by.length}개까지 보여 줍니다 (같은 법령 → 시행령 · 시행규칙 → 다른 법령 순).</div>` : "");
+}
+
+async function toggleRelated(btn) {
+  const panel = btn.closest(".card").querySelector(".related");
+  const open = btn.getAttribute("aria-expanded") !== "true";
+  btn.setAttribute("aria-expanded", String(open));
+  panel.hidden = !open;
+  if (!open || panel.dataset.loaded) return;
+  panel.innerHTML = '<div class="more">불러오는 중…</div>';
+  const [lawId, no] = btn.dataset.rel.split(":");
+  try {
+    const res = await fetch(`/api/related/${encodeURIComponent(lawId)}/${encodeURIComponent(no)}`);
+    const d = await res.json();
+    if (!res.ok) throw new Error(d.detail || res.status);
+    panel.innerHTML = renderRelated(d);
+    panel.dataset.loaded = "1";
+  } catch (e) {
+    panel.innerHTML = `<div class="notice err">연결 조문을 불러오지 못했습니다: ${esc(e.message || e)}</div>`;
+  }
 }
 
 function renderEmpty() {
@@ -319,6 +402,8 @@ $("mode").addEventListener("click", (e) => {
 $("out").addEventListener("click", (e) => {
   const ex = e.target.closest("[data-example]");
   if (ex) { $("q").value = ex.dataset.example; run(); return; }
+  const rel = e.target.closest("button[data-rel]");
+  if (rel) { toggleRelated(rel); return; }
   const art = e.target.closest("[data-article]");
   if (art) openArticle(art.dataset.article);
 });
