@@ -166,7 +166,7 @@ lawlens/
 │   ├── dataset.py              # 평가셋 형식 · 불러오기 (golden · scoring 공통)
 │   ├── golden/                 # 평가셋(질의 + 정답) 만들기 · LLM 판정 · 판정 보충
 │   ├── scoring/                # 검색 실행 · 지표 · 리포트, 임베딩 · LLM 응답 · 리랭커 점수 캐시
-│   ├── datasets/               # 평가셋 · 판정 파일 (v1 ~ v4, 지금 기준 v4)
+│   ├── datasets/               # 평가셋 · 판정 파일 (v1 ~ v5, 지금 기준 v5)
 │   ├── eval_result/            # 회차별 평가 결과 문서
 │   ├── llm_responses.jsonl     # LLM 응답 저장본 (같은 호출은 다시 쓴다)
 │   ├── reports/                # (git ignore) 실행 결과 report.md · items.jsonl
@@ -338,7 +338,7 @@ Phase 2의 기능을 **Tool**로 노출하고, LLM이 여러 단계로 조사하
 | 벡터 DB | **Milvus Standalone v3.0.5** (`milvusdb/milvus:v3.0.5`, Docker Compose: etcd + MinIO + milvus) | dense·sparse 하이브리드 검색과 스칼라 필터를 한 곳에서 처리. 관리 UI는 Attu |
 | Milvus 클라이언트 | **`pymilvus>=3.0.2,<3.1`** | Milvus 3.0.5 릴리스 노트의 호환 Python SDK가 3.0.2. 2.6.x 클라이언트와 섞어 쓰지 않음 |
 | 키워드 검색 | Milvus sparse 벡터 (bge-m3 sparse 또는 Kiwi 기반 BM25) | 별도 검색엔진을 두지 않음 |
-| 임베딩 / 리랭커 | `bge-m3` / `bge-reranker-v2-m3` 등 | 평가 결과로 결정 |
+| 임베딩 / 리랭커 | `bge-m3` (실험: KURE-v3 dense, 3-7차) / Sonnet 재정렬 | 평가 결과로 결정 |
 | LLM | Claude 등, 설정으로 교체 가능 | `core/llm.py`에서 추상화 |
 | 작업 실행 | 처음에는 CLI 스크립트 + cron → 필요 시 Prefect 등 | |
 | 테스트 / 품질 | pytest, ruff, mypy | |

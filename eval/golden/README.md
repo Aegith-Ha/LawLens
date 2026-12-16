@@ -15,7 +15,9 @@
 
 2026-12-11에 재정렬 방식들이 올린 판정 안 된 조문 2,285개를 같은 판정기로 판정해 정답에 더했습니다(**정답 v2**, `*.v2.judged.{dev,test}.jsonl`). 질의 · 상황 · dev/test 분할과 기존 등급은 그대로이고, 새 정답 118개만 늘었습니다. 기록은 [3-4차 평가 문서](../eval_result/eval_round3-4%20(judging%20supplement).md)에 있습니다. 같은 날 Sonnet 재정렬 후보를 30 · 40개로 늘리며 판정 안 된 조문 998개를 더 판정해 **정답 v3**(`*.v3.judged.{dev,test}.jsonl`, 새 정답 92개)를 만들었습니다([3-5차 평가 문서](../eval_result/eval_round3-5%20(sonnet%20rerank%20depth).md)).
 
-2026-12-14에는 검색이 아니라 조문끼리의 인용 관계와 정의 조문으로 후보를 모아 7,806개를 더 판정하고 **정답 v4**(`*.v4.judged.{dev,test}.jsonl`, 새 정답 262개)를 만들었습니다. 이후 비교는 v4로 합니다([3-6차 문서](../eval_result/eval_round3-6%20(gold%20v4,%20citation%20pool).md)).
+2026-12-14에는 검색이 아니라 조문끼리의 인용 관계와 정의 조문으로 후보를 모아 7,806개를 더 판정하고 **정답 v4**(`*.v4.judged.{dev,test}.jsonl`, 새 정답 262개)를 만들었습니다. ([3-6차 문서](../eval_result/eval_round3-6%20(gold%20v4,%20citation%20pool).md)).
+
+2026-12-16에는 임베딩 모델 KURE-v3 결과가 올린 판정 안 된 조문 960개를 같은 Codex로 판정해 **정답 v5**(`*.v5.judged.{dev,test}.jsonl`, 새 정답 23개)를 만들었습니다. 이후 비교는 v5로 합니다([3-7차 문서](../eval_result/eval_round3-7%20(kure-v3%20embedding,%20gold%20v5).md)).
 
 ### 기본 단위
 

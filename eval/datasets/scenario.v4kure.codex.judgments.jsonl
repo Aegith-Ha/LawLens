@@ -1,0 +1,947 @@
+{"case": "scn-business-01", "key": "000479:24의2", "law_name": "농지법", "article_no": "24의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-01", "key": "009276:10", "law_name": "상가건물 임대차보호법", "article_no": "10", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-01", "key": "005256:21", "law_name": "출입국관리법 시행령", "article_no": "21", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-01", "key": "009276:2", "law_name": "상가건물 임대차보호법", "article_no": "2", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-01", "key": "009276:10의9", "law_name": "상가건물 임대차보호법", "article_no": "10의9", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-01", "key": "001623:132", "law_name": "군사법원법", "article_no": "132", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-01", "key": "014125:4", "law_name": "지역상권 상생 및 활성화에 관한 법률", "article_no": "4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-02", "key": "004097:25", "law_name": "식품위생법 시행령", "article_no": "25", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-02", "key": "007634:42", "law_name": "식품위생법 시행규칙", "article_no": "42", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-02", "key": "010875:5", "law_name": "가축 및 축산물 이력관리에 관한 법률 시행령", "article_no": "5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-02", "key": "001805:36", "law_name": "식품위생법", "article_no": "36", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-02", "key": "007634:49", "law_name": "식품위생법 시행규칙", "article_no": "49", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-02", "key": "008483:35", "law_name": "축산물 위생관리법 시행규칙", "article_no": "35", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-02", "key": "014019:9", "law_name": "주류 면허 등에 관한 법률 시행령", "article_no": "9", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-02", "key": "005249:12의7", "law_name": "축산물 위생관리법 시행령", "article_no": "12의7", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-02", "key": "001805:37", "law_name": "식품위생법", "article_no": "37", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-04", "key": "004242:22", "law_name": "옥외광고물 등의 관리와 옥외광고산업 진흥에 관한 법률 시행령", "article_no": "22", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-04", "key": "004242:12", "law_name": "옥외광고물 등의 관리와 옥외광고산업 진흥에 관한 법률 시행령", "article_no": "12", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-04", "key": "004242:4", "law_name": "옥외광고물 등의 관리와 옥외광고산업 진흥에 관한 법률 시행령", "article_no": "4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-04", "key": "001020:3", "law_name": "옥외광고물 등의 관리와 옥외광고산업 진흥에 관한 법률", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-04", "key": "001020:5의2", "law_name": "옥외광고물 등의 관리와 옥외광고산업 진흥에 관한 법률", "article_no": "5의2", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-04", "key": "004242:30", "law_name": "옥외광고물 등의 관리와 옥외광고산업 진흥에 관한 법률 시행령", "article_no": "30", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-04", "key": "004242:23", "law_name": "옥외광고물 등의 관리와 옥외광고산업 진흥에 관한 법률 시행령", "article_no": "23", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-04", "key": "001642:64", "law_name": "총포ㆍ도검ㆍ화약류 등의 안전관리에 관한 법률", "article_no": "64", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-05", "key": "002249:11의2", "law_name": "고용보험법 시행령", "article_no": "11의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-05", "key": "015257:12", "law_name": "법 체계 정합성 제고를 위한 공중 등 협박목적 및 대량살상무기확산을 위한 자금조달행위의 금지에 관한 법률 시행령 등 13개 법령의 일부개정에 관한 대통령령", "article_no": "12", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-05", "key": "001964:8", "law_name": "공중위생관리법", "article_no": "8", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-05", "key": "001472:47", "law_name": "중소기업창업 지원법", "article_no": "47", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-05", "key": "001964:3", "law_name": "공중위생관리법", "article_no": "3", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-05", "key": "007863:27", "law_name": "의료법 시행규칙", "article_no": "27", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-05", "key": "004178:9", "law_name": "여성기업지원에 관한 법률 시행령", "article_no": "9", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-05", "key": "001964:6", "law_name": "공중위생관리법", "article_no": "6", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-05", "key": "004972:54의11", "law_name": "중소기업진흥에 관한 법률 시행령", "article_no": "54의11", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-05", "key": "002015:3", "law_name": "화장품법", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-05", "key": "006358:17", "law_name": "공중위생관리법 시행규칙", "article_no": "17", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-05", "key": "006358:3", "law_name": "공중위생관리법 시행규칙", "article_no": "3", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-05", "key": "005146:21", "law_name": "직업안정법 시행령", "article_no": "21", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-06", "key": "009318:22", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "22", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-06", "key": "001785:13", "law_name": "의료기사 등에 관한 법률", "article_no": "13", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-06", "key": "001571:8", "law_name": "부가가치세법", "article_no": "8", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-06", "key": "010311:22의2", "law_name": "영화 및 비디오물의 진흥에 관한 법률 시행령", "article_no": "22의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-06", "key": "011350:39", "law_name": "낚시 관리 및 육성법", "article_no": "39", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-06", "key": "003666:13", "law_name": "부가가치세법 시행령", "article_no": "13", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-06", "key": "012700:10", "law_name": "삼차원프린팅산업 진흥법 시행령", "article_no": "10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-06", "key": "006982:9", "law_name": "농약관리법 시행규칙", "article_no": "9", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-06", "key": "010200:46의2", "law_name": "영화 및 비디오물의 진흥에 관한 법률", "article_no": "46의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-06", "key": "009318:20의3", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "20의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-06", "key": "010755:17", "law_name": "잡지 등 정기간행물의 진흥에 관한 법률", "article_no": "17", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-business-06", "key": "009338:17", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률 시행령", "article_no": "17", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-01", "key": "004376:8의2", "law_name": "유료도로법 시행령", "article_no": "8의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-01", "key": "000285:46", "law_name": "전기공사업법", "article_no": "46", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-01", "key": "013463:15", "law_name": "공공재정 부정청구 금지 및 부정이익 환수 등에 관한 법률", "article_no": "15", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-01", "key": "010647:20의4", "law_name": "원양산업발전법 시행령", "article_no": "20의4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-01", "key": "010592:20", "law_name": "질서위반행위규제법", "article_no": "20", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-01", "key": "001202:34", "law_name": "민사조정법", "article_no": "34", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-01", "key": "010775:4", "law_name": "질서위반행위규제법 시행령", "article_no": "4", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-01", "key": "001823:113", "law_name": "건축법", "article_no": "113", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-01", "key": "010599:34", "law_name": "가축 및 축산물 이력관리에 관한 법률", "article_no": "34", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-01", "key": "013722:29", "law_name": "대기관리권역의 대기환경개선에 관한 특별법 시행령", "article_no": "29", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-01", "key": "010592:17", "law_name": "질서위반행위규제법", "article_no": "17", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-02", "key": "002255:12", "law_name": "공공기관의 정보공개에 관한 법률 시행령", "article_no": "12", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-02", "key": "012459:6", "law_name": "환경오염피해 배상책임 및 구제에 관한 법률 시행규칙", "article_no": "6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-02", "key": "001357:19", "law_name": "공공기관의 정보공개에 관한 법률", "article_no": "19", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-02", "key": "002255:7", "law_name": "공공기관의 정보공개에 관한 법률 시행령", "article_no": "7", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-02", "key": "004487:17", "law_name": "의료급여법 시행령", "article_no": "17", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-02", "key": "005630:139의2", "law_name": "형의 집행 및 수용자의 처우에 관한 법률 시행령", "article_no": "139의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-02", "key": "006101:12", "law_name": "헌법재판소 정보공개 규칙", "article_no": "12", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-02", "key": "002255:8", "law_name": "공공기관의 정보공개에 관한 법률 시행령", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-02", "key": "001357:11", "law_name": "공공기관의 정보공개에 관한 법률", "article_no": "11", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-03", "key": "004662:11", "law_name": "재외동포의 출입국과 법적 지위에 관한 법률 시행령", "article_no": "11", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-03", "key": "001655:12", "law_name": "주민등록법", "article_no": "12", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-03", "key": "001999:6", "law_name": "재외동포의 출입국과 법적 지위에 관한 법률", "article_no": "6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-03", "key": "004936:18", "law_name": "주민등록법 시행령", "article_no": "18", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-03", "key": "001655:16", "law_name": "주민등록법", "article_no": "16", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-03", "key": "000531:93", "law_name": "담보부사채신탁법", "article_no": "93", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-03", "key": "001655:11", "law_name": "주민등록법", "article_no": "11", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-03", "key": "011615:16", "law_name": "방송광고판매대행 등에 관한 법률 시행령", "article_no": "16", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-04", "key": "003626:43", "law_name": "병역법 시행령", "article_no": "43", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-04", "key": "007248:16의2", "law_name": "병역법 시행규칙", "article_no": "16의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-04", "key": "003626:129", "law_name": "병역법 시행령", "article_no": "129", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-04", "key": "003626:124", "law_name": "병역법 시행령", "article_no": "124", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-04", "key": "001622:6의2", "law_name": "병역법", "article_no": "6의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-04", "key": "013642:3", "law_name": "대체역의 편입 및 복무 등에 관한 법률", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-04", "key": "007248:87", "law_name": "병역법 시행규칙", "article_no": "87", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-04", "key": "011566:10", "law_name": "국립외교원법 시행령", "article_no": "10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-04", "key": "001622:75", "law_name": "병역법", "article_no": "75", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-04", "key": "001622:61", "law_name": "병역법", "article_no": "61", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-05", "key": "011023:87", "law_name": "공간정보의 구축 및 관리 등에 관한 법률", "article_no": "87", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-05", "key": "007714:3", "law_name": "여권법 시행규칙", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-05", "key": "004177:4", "law_name": "여권법 시행령", "article_no": "4", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-05", "key": "008083:47", "law_name": "감염병의 예방 및 관리에 관한 법률 시행규칙", "article_no": "47", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-05", "key": "007714:6", "law_name": "여권법 시행규칙", "article_no": "6", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-05", "key": "000006:9", "law_name": "여권법", "article_no": "9", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-05", "key": "002922:25의2", "law_name": "국적법 시행령", "article_no": "25의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-05", "key": "000006:10", "law_name": "여권법", "article_no": "10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-05", "key": "012528:13", "law_name": "산림복지 진흥에 관한 법률 시행규칙", "article_no": "13", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-05", "key": "001671:294의2", "law_name": "형사소송법", "article_no": "294의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-05", "key": "004482:10의2", "law_name": "의료법 시행령", "article_no": "10의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-06", "key": "001707:79", "law_name": "출입국관리법", "article_no": "79", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-06", "key": "001707:31", "law_name": "출입국관리법", "article_no": "31", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-06", "key": "003477:10", "law_name": "한부모가족지원법 시행령", "article_no": "10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-06", "key": "002922:17", "law_name": "국적법 시행령", "article_no": "17", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-06", "key": "001707:36", "law_name": "출입국관리법", "article_no": "36", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-06", "key": "008230:1의2", "law_name": "주민등록법 시행규칙", "article_no": "1의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-06", "key": "005256:31", "law_name": "출입국관리법 시행령", "article_no": "31", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-06", "key": "002922:16의2", "law_name": "국적법 시행령", "article_no": "16의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-06", "key": "008494:76", "law_name": "출입국관리법 시행규칙", "article_no": "76", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-civic-06", "key": "005256:29", "law_name": "출입국관리법 시행령", "article_no": "29", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-01", "key": "011513:8", "law_name": "대규모유통업에서의 거래 공정화에 관한 법률 시행령", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-01", "key": "009318:18", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "18", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-01", "key": "009318:20의2", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "20의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-01", "key": "011633:97", "law_name": "식물신품종 보호법", "article_no": "97", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-01", "key": "009318:35", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "35", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-01", "key": "009318:21", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "21", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-01", "key": "001735:32", "law_name": "우편법", "article_no": "32", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-01", "key": "001747:47의11", "law_name": "자동차관리법", "article_no": "47의11", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-01", "key": "009318:17", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "17", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-02", "key": "000354:52", "law_name": "방문판매 등에 관한 법률", "article_no": "52", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-02", "key": "010002:30의2", "law_name": "지방자치단체를 당사자로 하는 계약에 관한 법률", "article_no": "30의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-02", "key": "000820:22", "law_name": "체육시설의 설치ㆍ이용에 관한 법률", "article_no": "22", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-02", "key": "009684:27", "law_name": "청소년활동 진흥법", "article_no": "27", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-02", "key": "002000:2", "law_name": "전자문서 및 전자거래 기본법", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-02", "key": "009500:23", "law_name": "소방시설공사업법", "article_no": "23", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-02", "key": "003572:40", "law_name": "방문판매 등에 관한 법률 시행령", "article_no": "40", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-02", "key": "000820:31", "law_name": "체육시설의 설치ㆍ이용에 관한 법률", "article_no": "31", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-02", "key": "000355:8", "law_name": "할부거래에 관한 법률", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-02", "key": "009453:101", "law_name": "도시ㆍ군계획시설의 결정ㆍ구조 및 설치기준에 관한 규칙", "article_no": "101", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-02", "key": "001706:543", "law_name": "민법", "article_no": "543", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-02", "key": "012323:10", "law_name": "주택도시기금법 시행령", "article_no": "10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-02", "key": "003572:4", "law_name": "방문판매 등에 관한 법률 시행령", "article_no": "4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-02", "key": "000354:34", "law_name": "방문판매 등에 관한 법률", "article_no": "34", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-02", "key": "000354:32", "law_name": "방문판매 등에 관한 법률", "article_no": "32", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-03", "key": "000355:11", "law_name": "할부거래에 관한 법률", "article_no": "11", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-03", "key": "005498:12", "law_name": "할부거래에 관한 법률 시행령", "article_no": "12", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-03", "key": "000355:16", "law_name": "할부거래에 관한 법률", "article_no": "16", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-03", "key": "010044:6", "law_name": "할부거래에 관한 법률 시행규칙", "article_no": "6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-03", "key": "001228:39", "law_name": "수표법", "article_no": "39", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-03", "key": "005498:11", "law_name": "할부거래에 관한 법률 시행령", "article_no": "11", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-03", "key": "000355:6", "law_name": "할부거래에 관한 법률", "article_no": "6", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-03", "key": "000355:27", "law_name": "할부거래에 관한 법률", "article_no": "27", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-03", "key": "010044:3", "law_name": "할부거래에 관한 법률 시행규칙", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-03", "key": "000355:2", "law_name": "할부거래에 관한 법률", "article_no": "2", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-04", "key": "009318:32", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "32", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-04", "key": "009318:45", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "45", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-04", "key": "000705:15", "law_name": "조달사업에 관한 법률", "article_no": "15", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-04", "key": "009353:14", "law_name": "건강기능식품에 관한 법률", "article_no": "14", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-04", "key": "013475:14", "law_name": "식품 등의 표시ㆍ광고에 관한 법률 시행규칙", "article_no": "14", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-04", "key": "001706:589", "law_name": "민법", "article_no": "589", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-04", "key": "009318:21", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "21", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-04", "key": "009581:19의4", "law_name": "건강기능식품에 관한 법률 시행령", "article_no": "19의4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-04", "key": "009353:1", "law_name": "건강기능식품에 관한 법률", "article_no": "1", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-04", "key": "000155:10의2", "law_name": "자원의 절약과 재활용촉진에 관한 법률", "article_no": "10의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-04", "key": "009654:18", "law_name": "건강기능식품에 관한 법률 시행규칙", "article_no": "18", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-04", "key": "008200:3", "law_name": "조달사업에 관한 법률 시행규칙", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-05", "key": "000354:11", "law_name": "방문판매 등에 관한 법률", "article_no": "11", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-05", "key": "007196:24", "law_name": "방문판매 등에 관한 법률 시행규칙", "article_no": "24", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-05", "key": "000354:42", "law_name": "방문판매 등에 관한 법률", "article_no": "42", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-05", "key": "004797:62의3", "law_name": "정보통신망 이용촉진 및 정보보호 등에 관한 법률 시행령", "article_no": "62의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-05", "key": "001708:8", "law_name": "변호사법", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-05", "key": "003572:49", "law_name": "방문판매 등에 관한 법률 시행령", "article_no": "49", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-05", "key": "009318:24의2", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "24의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-05", "key": "000030:50", "law_name": "정보통신망 이용촉진 및 정보보호 등에 관한 법률", "article_no": "50", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-05", "key": "013704:16의2", "law_name": "금융소비자 보호에 관한 법률", "article_no": "16의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-06", "key": "001591:40", "law_name": "독점규제 및 공정거래에 관한 법률", "article_no": "40", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-06", "key": "003572:11", "law_name": "방문판매 등에 관한 법률 시행령", "article_no": "11", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-06", "key": "000354:7", "law_name": "방문판매 등에 관한 법률", "article_no": "7", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-06", "key": "001702:104", "law_name": "상법", "article_no": "104", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-06", "key": "000354:4", "law_name": "방문판매 등에 관한 법률", "article_no": "4", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-06", "key": "010318:19", "law_name": "국유림의 경영 및 관리에 관한 법률 시행규칙", "article_no": "19", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-06", "key": "009318:13", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률", "article_no": "13", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-06", "key": "007196:10", "law_name": "방문판매 등에 관한 법률 시행규칙", "article_no": "10", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-consumer-06", "key": "001702:375", "law_name": "상법", "article_no": "375", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-01", "key": "001702:650의2", "law_name": "상법", "article_no": "650의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-01", "key": "010910:9", "law_name": "채권의 공정한 추심에 관한 법률", "article_no": "9", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-01", "key": "001585:11", "law_name": "국세징수법", "article_no": "11", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-01", "key": "001593:14의2", "law_name": "국가채권 관리법", "article_no": "14의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-01", "key": "014591:35", "law_name": "개인금융채권의 관리 및 개인금융채무자의 보호에 관한 법률", "article_no": "35", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-01", "key": "014750:11", "law_name": "개인금융채권의 관리 및 개인금융채무자의 보호에 관한 법률 시행령", "article_no": "11", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-01", "key": "010910:6", "law_name": "채권의 공정한 추심에 관한 법률", "article_no": "6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-01", "key": "014591:18", "law_name": "개인금융채권의 관리 및 개인금융채무자의 보호에 관한 법률", "article_no": "18", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-01", "key": "010910:15", "law_name": "채권의 공정한 추심에 관한 법률", "article_no": "15", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-01", "key": "011359:13의3", "law_name": "전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법", "article_no": "13의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-01", "key": "001540:14", "law_name": "신용정보의 이용 및 보호에 관한 법률", "article_no": "14", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-02", "key": "000536:26", "law_name": "여신전문금융업법", "article_no": "26", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-02", "key": "000536:16", "law_name": "여신전문금융업법", "article_no": "16", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-02", "key": "001677:23", "law_name": "국가보안법", "article_no": "23", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-02", "key": "013574:67", "law_name": "양식산업발전법", "article_no": "67", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-02", "key": "002421:32의5", "law_name": "관세법 시행령", "article_no": "32의5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-02", "key": "010199:10", "law_name": "전자금융거래법", "article_no": "10", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-02", "key": "009765:6", "law_name": "성매매알선 등 행위의 처벌에 관한 법률 시행령", "article_no": "6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-02", "key": "001261:4", "law_name": "유실물법", "article_no": "4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-02", "key": "013138:14", "law_name": "댐 주변지역 친환경 보전 및 활용에 관한 특별법", "article_no": "14", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-02", "key": "004186:3의2", "law_name": "여신전문금융업법 시행령", "article_no": "3의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-02", "key": "004186:6의9", "law_name": "여신전문금융업법 시행령", "article_no": "6의9", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-02", "key": "004186:7의2", "law_name": "여신전문금융업법 시행령", "article_no": "7의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-02", "key": "004186:23의2", "law_name": "여신전문금융업법 시행령", "article_no": "23의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-02", "key": "005528:93", "law_name": "항만법 시행령", "article_no": "93", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-02", "key": "009295:62", "law_name": "공익사업을 위한 토지 등의 취득 및 보상에 관한 법률", "article_no": "62", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-02", "key": "007714:11", "law_name": "여권법 시행규칙", "article_no": "11", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-04", "key": "008022:8", "law_name": "재정차관자금관리규칙", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-04", "key": "010909:24의10", "law_name": "한국장학재단 설립 등에 관한 법률", "article_no": "24의10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-04", "key": "013704:46", "law_name": "금융소비자 보호에 관한 법률", "article_no": "46", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-04", "key": "001706:140", "law_name": "민법", "article_no": "140", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-04", "key": "009348:8의2", "law_name": "대부업 등의 등록 및 금융이용자 보호에 관한 법률", "article_no": "8의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-04", "key": "009999:26", "law_name": "국유림의 경영 및 관리에 관한 법률", "article_no": "26", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-04", "key": "014044:37", "law_name": "금융소비자 보호에 관한 법률 시행령", "article_no": "37", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-04", "key": "006994:23", "law_name": "한국농어촌공사 및 농지관리기금법 시행규칙", "article_no": "23", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-04", "key": "013704:18", "law_name": "금융소비자 보호에 관한 법률", "article_no": "18", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-04", "key": "000243:5의5", "law_name": "민간임대주택에 관한 특별법", "article_no": "5의5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-04", "key": "001706:565", "law_name": "민법", "article_no": "565", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-04", "key": "013704:23", "law_name": "금융소비자 보호에 관한 법률", "article_no": "23", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-04", "key": "000016:41", "law_name": "우체국예금ㆍ보험에 관한 법률", "article_no": "41", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-04", "key": "000355:25", "law_name": "할부거래에 관한 법률", "article_no": "25", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-04", "key": "001706:727", "law_name": "민법", "article_no": "727", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-04", "key": "012076:16", "law_name": "농어촌마을 주거환경 개선 및 리모델링 촉진을 위한 특별법 시행령", "article_no": "16", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-05", "key": "010586:10의5", "law_name": "결혼중개업의 관리에 관한 법률", "article_no": "10의5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-05", "key": "012523:72", "law_name": "항공사업법", "article_no": "72", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-05", "key": "009348:11의2", "law_name": "대부업 등의 등록 및 금융이용자 보호에 관한 법률", "article_no": "11의2", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-05", "key": "001765:32", "law_name": "직업안정법", "article_no": "32", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-05", "key": "014044:23", "law_name": "금융소비자 보호에 관한 법률 시행령", "article_no": "23", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-05", "key": "009365:6의8", "law_name": "대부업 등의 등록 및 금융이용자 보호에 관한 법률 시행령", "article_no": "6의8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-05", "key": "014044:2", "law_name": "금융소비자 보호에 관한 법률 시행령", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-05", "key": "013704:25", "law_name": "금융소비자 보호에 관한 법률", "article_no": "25", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-05", "key": "013704:20", "law_name": "금융소비자 보호에 관한 법률", "article_no": "20", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-05", "key": "010586:10", "law_name": "결혼중개업의 관리에 관한 법률", "article_no": "10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-05", "key": "012848:321", "law_name": "항공안전법 시행규칙", "article_no": "321", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-06", "key": "001858:45", "law_name": "전기공사공제조합법", "article_no": "45", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-06", "key": "009518:8", "law_name": "방사선 및 방사성동위원소 이용진흥법 시행령", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-06", "key": "001706:357", "law_name": "민법", "article_no": "357", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-06", "key": "001706:428의2", "law_name": "민법", "article_no": "428의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-06", "key": "010717:6", "law_name": "보증인 보호를 위한 특별법", "article_no": "6", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-06", "key": "001523:23의2", "law_name": "신용보증기금법", "article_no": "23의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-06", "key": "010374:44", "law_name": "국가재정법 시행령", "article_no": "44", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-06", "key": "000354:24", "law_name": "방문판매 등에 관한 법률", "article_no": "24", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-06", "key": "002115:57", "law_name": "건설산업기본법 시행령", "article_no": "57", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-06", "key": "010717:2", "law_name": "보증인 보호를 위한 특별법", "article_no": "2", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-06", "key": "001707:90", "law_name": "출입국관리법", "article_no": "90", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-06", "key": "005308:17", "law_name": "개별소비세법 시행령", "article_no": "17", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-06", "key": "012226:27", "law_name": "주택도시기금법", "article_no": "27", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-06", "key": "010717:4", "law_name": "보증인 보호를 위한 특별법", "article_no": "4", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-06", "key": "004685:12", "law_name": "전기공사공제조합법시행령", "article_no": "12", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-06", "key": "001706:436의2", "law_name": "민법", "article_no": "436의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-06", "key": "004100:23", "law_name": "기술보증기금법 시행령", "article_no": "23", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-06", "key": "004273:17의2", "law_name": "외국환거래법 시행령", "article_no": "17의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-06", "key": "002119:34의6", "law_name": "건축사법 시행령", "article_no": "34의6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-debt-06", "key": "004174:49", "law_name": "엔지니어링산업 진흥법 시행령", "article_no": "49", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-01", "key": "000850:6", "law_name": "학원의 설립ㆍ운영 및 과외교습에 관한 법률", "article_no": "6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-01", "key": "001638:113", "law_name": "도로교통법", "article_no": "113", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-01", "key": "011617:13", "law_name": "국립 국악ㆍ전통예술학교 설치령", "article_no": "13", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-01", "key": "014356:49", "law_name": "화재의 예방 및 안전관리에 관한 법률 시행규칙", "article_no": "49", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-01", "key": "005397:18", "law_name": "학원의 설립ㆍ운영 및 과외교습에 관한 법률 시행령", "article_no": "18", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-01", "key": "000850:15", "law_name": "학원의 설립ㆍ운영 및 과외교습에 관한 법률", "article_no": "15", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-01", "key": "000850:14의2", "law_name": "학원의 설립ㆍ운영 및 과외교습에 관한 법률", "article_no": "14의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-01", "key": "007079:111", "law_name": "도로교통법 시행규칙", "article_no": "111", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-01", "key": "001638:111", "law_name": "도로교통법", "article_no": "111", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-01", "key": "000850:18", "law_name": "학원의 설립ㆍ운영 및 과외교습에 관한 법률", "article_no": "18", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-02", "key": "009620:16", "law_name": "학교폭력예방 및 대책에 관한 법률", "article_no": "16", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-02", "key": "011995:7의2", "law_name": "주거급여법", "article_no": "7의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-02", "key": "002235:3", "law_name": "고등학교 이하 각급 학교 설립ㆍ운영 규정", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-02", "key": "009741:8", "law_name": "학교폭력예방 및 대책에 관한 법률 시행령", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-02", "key": "002566:7", "law_name": "교원의 지위 향상 및 교육활동 보호를 위한 특별법 시행령", "article_no": "7", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-02", "key": "011187:17", "law_name": "성폭력범죄의 처벌 등에 관한 특례법", "article_no": "17", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-02", "key": "001706:1046", "law_name": "민법", "article_no": "1046", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-02", "key": "009741:18의2", "law_name": "학교폭력예방 및 대책에 관한 법률 시행령", "article_no": "18의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-02", "key": "009741:17의2", "law_name": "학교폭력예방 및 대책에 관한 법률 시행령", "article_no": "17의2", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-02", "key": "009741:21", "law_name": "학교폭력예방 및 대책에 관한 법률 시행령", "article_no": "21", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-02", "key": "000886:20", "law_name": "교원의 지위 향상 및 교육활동 보호를 위한 특별법", "article_no": "20", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-02", "key": "009620:13의2", "law_name": "학교폭력예방 및 대책에 관한 법률", "article_no": "13의2", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-02", "key": "013901:23", "law_name": "교육시설 등의 안전 및 유지관리 등에 관한 법률 시행령", "article_no": "23", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-03", "key": "004216:26의2", "law_name": "영유아보육법 시행령", "article_no": "26의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-03", "key": "007739:18", "law_name": "영유아보육법 시행규칙", "article_no": "18", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-03", "key": "004216:26의3", "law_name": "영유아보육법 시행령", "article_no": "26의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-03", "key": "007739:9의7", "law_name": "영유아보육법 시행규칙", "article_no": "9의7", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-03", "key": "000191:25", "law_name": "영유아보육법", "article_no": "25", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-03", "key": "007739:9의8", "law_name": "영유아보육법 시행규칙", "article_no": "9의8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-03", "key": "000191:36", "law_name": "영유아보육법", "article_no": "36", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-03", "key": "000191:56", "law_name": "영유아보육법", "article_no": "56", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-03", "key": "007739:9의3", "law_name": "영유아보육법 시행규칙", "article_no": "9의3", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-04", "key": "009764:4", "law_name": "성매매방지 및 피해자보호 등에 관한 법률 시행령", "article_no": "4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-04", "key": "000182:4의4", "law_name": "가정폭력방지 및 피해자보호 등에 관한 법률", "article_no": "4의4", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-04", "key": "014070:17의3", "law_name": "스토킹범죄의 처벌 등에 관한 법률", "article_no": "17의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-04", "key": "002053:1의3", "law_name": "가정폭력방지 및 피해자보호 등에 관한 법률 시행령", "article_no": "1의3", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-04", "key": "005238:21", "law_name": "초ㆍ중등교육법 시행령", "article_no": "21", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-04", "key": "001132:18", "law_name": "가정폭력범죄의 처벌 등에 관한 특례법", "article_no": "18", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-04", "key": "000182:4의3", "law_name": "가정폭력방지 및 피해자보호 등에 관한 법률", "article_no": "4의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-04", "key": "001660:31", "law_name": "보호소년 등의 처우에 관한 법률", "article_no": "31", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-04", "key": "000899:23의2", "law_name": "고등교육법", "article_no": "23의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-04", "key": "005238:106의4", "law_name": "초ㆍ중등교육법 시행령", "article_no": "106의4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-04", "key": "003948:64의2", "law_name": "보호소년 등의 처우에 관한 법률 시행령", "article_no": "64의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-05", "key": "001132:18", "law_name": "가정폭력범죄의 처벌 등에 관한 특례법", "article_no": "18", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-05", "key": "000190:28의2", "law_name": "아동복지법", "article_no": "28의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-05", "key": "011997:35", "law_name": "아동학대범죄의 처벌 등에 관한 특례법", "article_no": "35", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-05", "key": "011491:29", "law_name": "대규모유통업에서의 거래 공정화에 관한 법률", "article_no": "29", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-05", "key": "001653:67의4", "law_name": "지방공무원법", "article_no": "67의4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-05", "key": "011997:10", "law_name": "아동학대범죄의 처벌 등에 관한 특례법", "article_no": "10", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-05", "key": "010735:22", "law_name": "부패방지 및 국민권익위원회의 설치와 운영에 관한 법률의 시행에 관한 대법원규칙", "article_no": "22", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-05", "key": "014070:17의3", "law_name": "스토킹범죄의 처벌 등에 관한 법률", "article_no": "17의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-05", "key": "011997:62", "law_name": "아동학대범죄의 처벌 등에 관한 특례법", "article_no": "62", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-05", "key": "012438:52", "law_name": "군인의 지위 및 복무에 관한 기본법", "article_no": "52", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-06", "key": "000850:4", "law_name": "학원의 설립ㆍ운영 및 과외교습에 관한 법률", "article_no": "4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-06", "key": "001638:27", "law_name": "도로교통법", "article_no": "27", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-06", "key": "001638:53", "law_name": "도로교통법", "article_no": "53", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-06", "key": "001638:154", "law_name": "도로교통법", "article_no": "154", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-06", "key": "008606:6", "law_name": "학원의 설립ㆍ운영 및 과외교습에 관한 법률 시행규칙", "article_no": "6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-06", "key": "001638:53의5", "law_name": "도로교통법", "article_no": "53의5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-06", "key": "007079:35", "law_name": "도로교통법 시행규칙", "article_no": "35", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-06", "key": "007079:37의6", "law_name": "도로교통법 시행규칙", "article_no": "37의6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-06", "key": "003002:12", "law_name": "군예식령", "article_no": "12", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-06", "key": "001638:49", "law_name": "도로교통법", "article_no": "49", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-06", "key": "005397:10", "law_name": "학원의 설립ㆍ운영 및 과외교습에 관한 법률 시행령", "article_no": "10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-06", "key": "007079:37의4", "law_name": "도로교통법 시행규칙", "article_no": "37의4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-education-06", "key": "001638:11", "law_name": "도로교통법", "article_no": "11", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-01", "key": "001706:836의2", "law_name": "민법", "article_no": "836의2", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-01", "key": "010569:73", "law_name": "가족관계의 등록 등에 관한 규칙", "article_no": "73", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-01", "key": "010569:76", "law_name": "가족관계의 등록 등에 관한 규칙", "article_no": "76", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-01", "key": "003626:59", "law_name": "병역법 시행령", "article_no": "59", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-01", "key": "005694:18", "law_name": "가사소송규칙", "article_no": "18", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-01", "key": "010569:74", "law_name": "가족관계의 등록 등에 관한 규칙", "article_no": "74", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-01", "key": "001706:843", "law_name": "민법", "article_no": "843", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-01", "key": "001706:909의2", "law_name": "민법", "article_no": "909의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-02", "key": "001748:17", "law_name": "화물자동차 운수사업법", "article_no": "17", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-02", "key": "001706:1026", "law_name": "민법", "article_no": "1026", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-02", "key": "001561:68", "law_name": "상속세 및 증여세법", "article_no": "68", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-02", "key": "013650:23의4", "law_name": "고위공직자범죄수사처 설치 및 운영에 관한 법률", "article_no": "23의4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-02", "key": "012523:36", "law_name": "항공사업법", "article_no": "36", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-02", "key": "005694:75", "law_name": "가사소송규칙", "article_no": "75", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-02", "key": "011642:70", "law_name": "보훈보상대상자 지원에 관한 법률 시행령", "article_no": "70", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-02", "key": "001706:1042", "law_name": "민법", "article_no": "1042", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-02", "key": "003814:15", "law_name": "상속세 및 증여세법 시행령", "article_no": "15", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-02", "key": "001706:1019", "law_name": "민법", "article_no": "1019", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-02", "key": "001702:219", "law_name": "상법", "article_no": "219", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-03", "key": "001706:812", "law_name": "민법", "article_no": "812", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-03", "key": "004920:94", "law_name": "조세특례제한법 시행령", "article_no": "94", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-03", "key": "002117:8", "law_name": "건전가정의례준칙", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-03", "key": "002833:45의2", "law_name": "국민연금법 시행령", "article_no": "45의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-03", "key": "014680:2", "law_name": "119긴급신고의 관리 및 운영에 관한 법률 시행령", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-03", "key": "010444:71", "law_name": "가족관계의 등록 등에 관한 법률", "article_no": "71", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-03", "key": "001706:813", "law_name": "민법", "article_no": "813", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-03", "key": "001706:878", "law_name": "민법", "article_no": "878", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-03", "key": "001236:63", "law_name": "국제사법", "article_no": "63", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-03", "key": "001173:2", "law_name": "혼인신고특례법", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-04", "key": "008226:40", "law_name": "식물신품종 보호법 제52조에 따른 품종보호 등록에 관한 규칙", "article_no": "40", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-04", "key": "001706:837의2", "law_name": "민법", "article_no": "837의2", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-04", "key": "001206:64", "law_name": "가사소송법", "article_no": "64", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-04", "key": "012575:14", "law_name": "국민보호와 공공안전을 위한 테러방지법 시행규칙", "article_no": "14", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-04", "key": "011643:11", "law_name": "국내입양에 관한 특별법의 시행에 관한 대법원규칙", "article_no": "11", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-04", "key": "011997:9", "law_name": "아동학대범죄의 처벌 등에 관한 특례법", "article_no": "9", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-04", "key": "001781:75", "law_name": "국민연금법", "article_no": "75", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-04", "key": "012556:39", "law_name": "국민보호와 공공안전을 위한 테러방지법 시행령", "article_no": "39", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-04", "key": "012027:11", "law_name": "양육비 이행확보 및 지원에 관한 법률", "article_no": "11", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-04", "key": "011306:20", "law_name": "석면피해구제법 시행규칙", "article_no": "20", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-04", "key": "001706:909의2", "law_name": "민법", "article_no": "909의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-04", "key": "001236:6", "law_name": "국제사법", "article_no": "6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-04", "key": "002583:19의4", "law_name": "교육공무원임용령", "article_no": "19의4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-04", "key": "002098:12", "law_name": "거창사건등 관련자의 명예회복에 관한 특별조치법 시행령", "article_no": "12", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-04", "key": "005694:99", "law_name": "가사소송규칙", "article_no": "99", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-04", "key": "001706:865", "law_name": "민법", "article_no": "865", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-05", "key": "001706:1012", "law_name": "민법", "article_no": "1012", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-05", "key": "001206:2", "law_name": "가사소송법", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-05", "key": "001219:8", "law_name": "소액사건심판법", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-05", "key": "010444:27", "law_name": "가족관계의 등록 등에 관한 법률", "article_no": "27", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-05", "key": "001823:91", "law_name": "건축법", "article_no": "91", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-05", "key": "013572:11", "law_name": "첨단재생의료 및 첨단바이오의약품 안전 및 지원에 관한 법률", "article_no": "11", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-05", "key": "001706:909", "law_name": "민법", "article_no": "909", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-05", "key": "005694:68", "law_name": "가사소송규칙", "article_no": "68", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-05", "key": "010604:84", "law_name": "상업등기규칙", "article_no": "84", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-05", "key": "007714:6", "law_name": "여권법 시행규칙", "article_no": "6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-05", "key": "004508:13", "law_name": "인감증명법 시행령", "article_no": "13", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-05", "key": "001706:5", "law_name": "민법", "article_no": "5", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-05", "key": "001706:921", "law_name": "민법", "article_no": "921", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-05", "key": "010172:18", "law_name": "자유무역협정의 이행을 위한 관세법의 특례에 관한 법률 시행규칙", "article_no": "18", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-06", "key": "001706:1066", "law_name": "민법", "article_no": "1066", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-06", "key": "001275:3", "law_name": "공증인법", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-06", "key": "001236:78", "law_name": "국제사법", "article_no": "78", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-06", "key": "006033:146의5", "law_name": "공직선거관리규칙", "article_no": "146의5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-06", "key": "001706:1065", "law_name": "민법", "article_no": "1065", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-06", "key": "001725:107", "law_name": "공직선거법", "article_no": "107", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-06", "key": "011710:5", "law_name": "본인서명사실 확인 등에 관한 법률 시행령", "article_no": "5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-06", "key": "013735:15", "law_name": "적합성평가 관리 등에 관한 법률", "article_no": "15", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-family-06", "key": "001706:1060", "law_name": "민법", "article_no": "1060", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-01", "key": "001466:15", "law_name": "자유무역지역의 지정 및 운영에 관한 법률", "article_no": "15", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-01", "key": "006796:48", "law_name": "군검찰 사건사무규칙", "article_no": "48", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-01", "key": "005256:17", "law_name": "출입국관리법 시행령", "article_no": "17", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-01", "key": "001248:3의2", "law_name": "주택임대차보호법", "article_no": "3의2", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-01", "key": "001584:99의7", "law_name": "조세특례제한법", "article_no": "99의7", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-01", "key": "009727:53", "law_name": "공공주택 특별법 시행령", "article_no": "53", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-01", "key": "001248:6의3", "law_name": "주택임대차보호법", "article_no": "6의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-01", "key": "004552:35", "law_name": "민간임대주택에 관한 특별법 시행령", "article_no": "35", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-01", "key": "014453:2", "law_name": "전세사기피해자 지원 및 주거안정에 관한 특별법 시행규칙", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-01", "key": "006796:110", "law_name": "군검찰 사건사무규칙", "article_no": "110", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-01", "key": "001248:3의3", "law_name": "주택임대차보호법", "article_no": "3의3", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-01", "key": "009289:49", "law_name": "5ㆍ18민주유공자예우 및 단체설립에 관한 법률", "article_no": "49", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-01", "key": "001248:6", "law_name": "주택임대차보호법", "article_no": "6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-01", "key": "009276:5", "law_name": "상가건물 임대차보호법", "article_no": "5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-01", "key": "007899:14의11", "law_name": "민간임대주택에 관한 특별법 시행규칙", "article_no": "14의11", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-01", "key": "001623:144", "law_name": "군사법원법", "article_no": "144", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-01", "key": "006335:42", "law_name": "산업집적활성화 및 공장설립에 관한 법률 시행규칙", "article_no": "42", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-01", "key": "009290:280", "law_name": "민사집행법", "article_no": "280", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-02", "key": "009367:13", "law_name": "가맹사업거래의 공정화에 관한 법률", "article_no": "13", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-02", "key": "013221:37의5", "law_name": "생활화학제품 및 살생물제의 안전관리에 관한 법률 시행령", "article_no": "37의5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-02", "key": "004920:35의2", "law_name": "조세특례제한법 시행령", "article_no": "35의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-02", "key": "001248:7", "law_name": "주택임대차보호법", "article_no": "7", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-02", "key": "001748:40의2", "law_name": "화물자동차 운수사업법", "article_no": "40의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-02", "key": "001706:620", "law_name": "민법", "article_no": "620", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-02", "key": "001248:6의3", "law_name": "주택임대차보호법", "article_no": "6의3", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-02", "key": "001248:6", "law_name": "주택임대차보호법", "article_no": "6", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-02", "key": "001586:49", "law_name": "국세기본법", "article_no": "49", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-02", "key": "001706:653", "law_name": "민법", "article_no": "653", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-02", "key": "004950:8", "law_name": "주택임대차보호법 시행령", "article_no": "8", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-03", "key": "004552:40", "law_name": "민간임대주택에 관한 특별법 시행령", "article_no": "40", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-03", "key": "003956:167의3", "law_name": "소득세법 시행령", "article_no": "167의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-03", "key": "011995:10", "law_name": "주거급여법", "article_no": "10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-03", "key": "009582:22", "law_name": "집합건물의 소유 및 관리에 관한 법률 시행령", "article_no": "22", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-03", "key": "004552:41", "law_name": "민간임대주택에 관한 특별법 시행령", "article_no": "41", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-03", "key": "000243:46", "law_name": "민간임대주택에 관한 특별법", "article_no": "46", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-03", "key": "004552:35", "law_name": "민간임대주택에 관한 특별법 시행령", "article_no": "35", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-03", "key": "009724:43", "law_name": "공공주택 특별법 시행규칙", "article_no": "43", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-03", "key": "001849:44의2", "law_name": "액화석유가스의 안전관리 및 사업법", "article_no": "44의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-03", "key": "001706:623", "law_name": "민법", "article_no": "623", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-03", "key": "013478:26", "law_name": "건축물관리법", "article_no": "26", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-03", "key": "000237:56", "law_name": "시설물의 안전 및 유지관리에 관한 특별법", "article_no": "56", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-03", "key": "012644:40", "law_name": "공동주택관리법 시행령", "article_no": "40", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-03", "key": "000237:39", "law_name": "시설물의 안전 및 유지관리에 관한 특별법", "article_no": "39", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-03", "key": "001706:634", "law_name": "민법", "article_no": "634", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-03", "key": "009842:56의12", "law_name": "고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령", "article_no": "56의12", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-03", "key": "012149:11", "law_name": "주거급여법 시행규칙", "article_no": "11", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-03", "key": "001706:626", "law_name": "민법", "article_no": "626", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-03", "key": "004552:36", "law_name": "민간임대주택에 관한 특별법 시행령", "article_no": "36", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-03", "key": "013722:35", "law_name": "대기관리권역의 대기환경개선에 관한 특별법 시행령", "article_no": "35", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-04", "key": "001248:6의2", "law_name": "주택임대차보호법", "article_no": "6의2", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-04", "key": "001248:6", "law_name": "주택임대차보호법", "article_no": "6", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-04", "key": "001586:81의8", "law_name": "국세기본법", "article_no": "81의8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-04", "key": "001248:4", "law_name": "주택임대차보호법", "article_no": "4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-04", "key": "000479:25", "law_name": "농지법", "article_no": "25", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-04", "key": "001706:638", "law_name": "민법", "article_no": "638", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-04", "key": "009595:40의15", "law_name": "공공주택 특별법", "article_no": "40의15", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-04", "key": "001748:38", "law_name": "화물자동차 운수사업법", "article_no": "38", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-04", "key": "000243:45", "law_name": "민간임대주택에 관한 특별법", "article_no": "45", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-05", "key": "011635:18의3", "law_name": "노숙인 등의 복지 및 자립지원에 관한 법률 시행규칙", "article_no": "18의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-05", "key": "009290:52", "law_name": "민사집행법", "article_no": "52", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-05", "key": "011947:10", "law_name": "주택임대차계약증서의 확정일자 부여 및 정보제공에 관한 규칙", "article_no": "10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-05", "key": "001248:9", "law_name": "주택임대차보호법", "article_no": "9", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-05", "key": "001118:19", "law_name": "형사보상 및 명예회복에 관한 법률", "article_no": "19", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-05", "key": "001248:3의2", "law_name": "주택임대차보호법", "article_no": "3의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-05", "key": "013791:48", "law_name": "군인 재해보상법 시행령", "article_no": "48", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-05", "key": "007972:44의5", "law_name": "장애인복지법 시행규칙", "article_no": "44의5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-05", "key": "011545:7", "law_name": "남북 주민 사이의 가족관계와 상속 등에 관한 특례법", "article_no": "7", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-05", "key": "000202:45의2", "law_name": "사회복지사업법", "article_no": "45의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-housing-05", "key": "001760:110", "law_name": "산업재해보상보험법", "article_no": "110", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-01", "key": "001765:32", "law_name": "직업안정법", "article_no": "32", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-01", "key": "004551:8", "law_name": "임금채권보장법 시행령", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-01", "key": "001740:55의3", "law_name": "선원법", "article_no": "55의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-01", "key": "009542:13", "law_name": "외국인근로자의 고용 등에 관한 법률", "article_no": "13", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-01", "key": "001872:36", "law_name": "근로기준법", "article_no": "36", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-01", "key": "001872:43", "law_name": "근로기준법", "article_no": "43", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-01", "key": "009883:9", "law_name": "근로자퇴직급여 보장법", "article_no": "9", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-01", "key": "007898:8", "law_name": "임금채권보장법 시행규칙", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-01", "key": "001872:37", "law_name": "근로기준법", "article_no": "37", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-01", "key": "007243:16의8", "law_name": "별정우체국직원 인사규칙", "article_no": "16의8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-01", "key": "006288:80의2", "law_name": "고용보험법 시행규칙", "article_no": "80의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-02", "key": "001872:2", "law_name": "근로기준법", "article_no": "2", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-02", "key": "001872:56", "law_name": "근로기준법", "article_no": "56", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-02", "key": "012857:16", "law_name": "국가공무원 복무규칙", "article_no": "16", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-02", "key": "001740:60", "law_name": "선원법", "article_no": "60", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-02", "key": "001872:51의3", "law_name": "근로기준법", "article_no": "51의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-02", "key": "007373:60", "law_name": "산업재해보상보험법 시행규칙", "article_no": "60", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-02", "key": "006077:89", "law_name": "헌법재판소 공무원 규칙", "article_no": "89", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-02", "key": "001872:18", "law_name": "근로기준법", "article_no": "18", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-02", "key": "001760:52", "law_name": "산업재해보상보험법", "article_no": "52", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-02", "key": "001872:62", "law_name": "근로기준법", "article_no": "62", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-02", "key": "003058:30", "law_name": "근로기준법 시행령", "article_no": "30", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-02", "key": "003058:9", "law_name": "근로기준법 시행령", "article_no": "9", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-03", "key": "003626:91의2", "law_name": "병역법 시행령", "article_no": "91의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-03", "key": "001872:27", "law_name": "근로기준법", "article_no": "27", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-03", "key": "001706:663", "law_name": "민법", "article_no": "663", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-03", "key": "009252:96", "law_name": "근로복지기본법", "article_no": "96", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-03", "key": "001706:635", "law_name": "민법", "article_no": "635", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-03", "key": "001872:26", "law_name": "근로기준법", "article_no": "26", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-03", "key": "007309:2", "law_name": "비상대비에 관한 법률 시행규칙", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-03", "key": "006033:38", "law_name": "공직선거관리규칙", "article_no": "38", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-04", "key": "001872:75", "law_name": "근로기준법", "article_no": "75", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-04", "key": "007423:196", "law_name": "석유광산안전규칙", "article_no": "196", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-04", "key": "001584:86의3", "law_name": "조세특례제한법", "article_no": "86의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-04", "key": "002249:29", "law_name": "고용보험법 시행령", "article_no": "29", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-04", "key": "003058:23", "law_name": "근로기준법 시행령", "article_no": "23", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-04", "key": "001872:74의2", "law_name": "근로기준법", "article_no": "74의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-04", "key": "001872:110", "law_name": "근로기준법", "article_no": "110", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-04", "key": "003655:26", "law_name": "보호관찰 등에 관한 법률 시행령", "article_no": "26", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-04", "key": "002249:98", "law_name": "고용보험법 시행령", "article_no": "98", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-04", "key": "003140:15의4", "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령", "article_no": "15의4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-05", "key": "001872:102의2", "law_name": "근로기준법", "article_no": "102의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-05", "key": "009678:14", "law_name": "1959년 12월 31일 이전에 퇴직한 군인의 퇴직급여금지급에 관한 특별법", "article_no": "14", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-05", "key": "003058:19", "law_name": "근로기준법 시행령", "article_no": "19", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-05", "key": "003621:20의15", "law_name": "변호사법 시행령", "article_no": "20의15", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-05", "key": "011342:5의4", "law_name": "국가유산수리 등에 관한 법률 시행규칙", "article_no": "5의4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-05", "key": "010569:38", "law_name": "가족관계의 등록 등에 관한 규칙", "article_no": "38", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-05", "key": "001872:39", "law_name": "근로기준법", "article_no": "39", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-05", "key": "003058:59의2", "law_name": "근로기준법 시행령", "article_no": "59의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-05", "key": "006831:87", "law_name": "군인사법 시행규칙", "article_no": "87", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-05", "key": "011164:19의12", "law_name": "산림보호법 시행규칙", "article_no": "19의12", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-06", "key": "001619:6의3", "law_name": "예비군법", "article_no": "6의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-06", "key": "001619:10", "law_name": "예비군법", "article_no": "10", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-06", "key": "001872:60", "law_name": "근로기준법", "article_no": "60", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-06", "key": "001619:10의4", "law_name": "예비군법", "article_no": "10의4", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-06", "key": "008726:39", "law_name": "예비군법 시행규칙", "article_no": "39", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-06", "key": "001872:62", "law_name": "근로기준법", "article_no": "62", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-06", "key": "002237:5", "law_name": "고용상 연령차별금지 및 고령자고용촉진에 관한 법률 시행령", "article_no": "5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-06", "key": "001622:74의5", "law_name": "병역법", "article_no": "74의5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-06", "key": "010411:16", "law_name": "국방개혁에 관한 법률 시행령", "article_no": "16", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-06", "key": "001618:27", "law_name": "비상대비에 관한 법률", "article_no": "27", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-06", "key": "012591:10", "law_name": "군인의 지위 및 복무에 관한 기본법 시행령", "article_no": "10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-labor-06", "key": "008726:18", "law_name": "예비군법 시행규칙", "article_no": "18", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-02", "key": "010436:12", "law_name": "노인장기요양보험법", "article_no": "12", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-02", "key": "012391:19의3", "law_name": "발달장애인 권리보장 및 지원에 관한 법률 시행규칙", "article_no": "19의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-02", "key": "010436:22", "law_name": "노인장기요양보험법", "article_no": "22", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-02", "key": "010537:10의2", "law_name": "노인장기요양보험법 시행규칙", "article_no": "10의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-02", "key": "007867:24", "law_name": "의료급여법 시행규칙", "article_no": "24", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-02", "key": "001777:27의2", "law_name": "노인복지법", "article_no": "27의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-02", "key": "004545:7의2", "law_name": "일제하 일본군위안부 피해자에 대한 보호ㆍ지원 및 기념사업 등에 관한 법률 시행령", "article_no": "7의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-02", "key": "010436:13", "law_name": "노인장기요양보험법", "article_no": "13", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-02", "key": "006697:8의3", "law_name": "국민건강보험 요양급여의 기준에 관한 규칙", "article_no": "8의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-02", "key": "010537:10", "law_name": "노인장기요양보험법 시행규칙", "article_no": "10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-03", "key": "001638:98의2", "law_name": "도로교통법", "article_no": "98의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-03", "key": "000218:34", "law_name": "응급의료에 관한 법률", "article_no": "34", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-03", "key": "000218:1", "law_name": "응급의료에 관한 법률", "article_no": "1", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-03", "key": "000994:12의2", "law_name": "온천법", "article_no": "12의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-03", "key": "000218:32", "law_name": "응급의료에 관한 법률", "article_no": "32", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-03", "key": "000218:3", "law_name": "응급의료에 관한 법률", "article_no": "3", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-03", "key": "007771:41", "law_name": "외국인보호규칙", "article_no": "41", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-03", "key": "007858:28", "law_name": "응급의료에 관한 법률 시행규칙", "article_no": "28", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-03", "key": "000218:31의2", "law_name": "응급의료에 관한 법률", "article_no": "31의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-03", "key": "004480:1의2", "law_name": "응급의료에 관한 법률 시행령", "article_no": "1의2", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-03", "key": "000218:9", "law_name": "응급의료에 관한 법률", "article_no": "9", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-03", "key": "001788:15", "law_name": "의료법", "article_no": "15", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-03", "key": "004480:18", "law_name": "응급의료에 관한 법률 시행령", "article_no": "18", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-medical-03", "key": "000218:22", "law_name": "응급의료에 관한 법률", "article_no": "22", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-01", "key": "012345:66", "law_name": "공동주택관리법", "article_no": "66", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-01", "key": "012345:71", "law_name": "공동주택관리법", "article_no": "71", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-01", "key": "012644:92", "law_name": "공동주택관리법 시행령", "article_no": "92", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-01", "key": "012644:96의3", "law_name": "공동주택관리법 시행령", "article_no": "96의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-01", "key": "012644:21의3", "law_name": "공동주택관리법 시행령", "article_no": "21의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-01", "key": "012345:38의2", "law_name": "공동주택관리법", "article_no": "38의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-01", "key": "012345:2", "law_name": "공동주택관리법", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-01", "key": "009244:5의2", "law_name": "특정 금융거래정보의 보고 및 이용 등에 관한 법률", "article_no": "5의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-01", "key": "012079:1", "law_name": "공동주택 층간소음의 범위와 기준에 관한 규칙", "article_no": "1", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-01", "key": "012079:2", "law_name": "공동주택 층간소음의 범위와 기준에 관한 규칙", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-01", "key": "001262:25", "law_name": "집합건물의 소유 및 관리에 관한 법률", "article_no": "25", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-02", "key": "000412:16", "law_name": "동물보호법", "article_no": "16", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-02", "key": "012344:9", "law_name": "선박의 입항 및 출항 등에 관한 법률 시행규칙", "article_no": "9", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-02", "key": "001246:120", "law_name": "신탁법", "article_no": "120", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-02", "key": "010575:11의3", "law_name": "어린이놀이시설 안전관리법 시행령", "article_no": "11의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-02", "key": "004379:25", "law_name": "유선 및 도선 사업법 시행령", "article_no": "25", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-02", "key": "010624:4", "law_name": "동물보호법 시행령", "article_no": "4", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-02", "key": "010623:11", "law_name": "동물보호법 시행규칙", "article_no": "11", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-02", "key": "010620:18", "law_name": "용산공원 조성 특별법 시행령", "article_no": "18", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-02", "key": "007575:30", "law_name": "수질환경보전법시행규칙", "article_no": "30", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-02", "key": "009838:30", "law_name": "생명윤리 및 안전에 관한 법률 시행규칙", "article_no": "30", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-02", "key": "008483:58", "law_name": "축산물 위생관리법 시행규칙", "article_no": "58", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-02", "key": "000412:97", "law_name": "동물보호법", "article_no": "97", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-02", "key": "012848:171", "law_name": "항공안전법 시행규칙", "article_no": "171", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-02", "key": "007423:42", "law_name": "석유광산안전규칙", "article_no": "42", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-03", "key": "012644:20", "law_name": "공동주택관리법 시행령", "article_no": "20", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-03", "key": "001565:172", "law_name": "소득세법", "article_no": "172", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-03", "key": "009472:51", "law_name": "국고금 관리법 시행규칙", "article_no": "51", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-03", "key": "012644:25", "law_name": "공동주택관리법 시행령", "article_no": "25", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-03", "key": "012345:2", "law_name": "공동주택관리법", "article_no": "2", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-03", "key": "009582:11", "law_name": "집합건물의 소유 및 관리에 관한 법률 시행령", "article_no": "11", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-03", "key": "007363:445", "law_name": "산업안전보건기준에 관한 규칙", "article_no": "445", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-03", "key": "010537:25의6", "law_name": "노인장기요양보험법 시행규칙", "article_no": "25의6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-03", "key": "001980:48", "law_name": "한국농어촌공사 및 농지관리기금법", "article_no": "48", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-03", "key": "012644:23", "law_name": "공동주택관리법 시행령", "article_no": "23", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-03", "key": "012345:28", "law_name": "공동주택관리법", "article_no": "28", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-03", "key": "012648:4", "law_name": "공동주택관리법 시행규칙", "article_no": "4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-03", "key": "012345:102", "law_name": "공동주택관리법", "article_no": "102", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-04", "key": "003395:10", "law_name": "도로교통법 시행령", "article_no": "10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-04", "key": "000956:10", "law_name": "소방공무원법", "article_no": "10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-04", "key": "009505:21의2", "law_name": "소방기본법", "article_no": "21의2", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-04", "key": "002118:47", "law_name": "건축법 시행령", "article_no": "47", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-04", "key": "003963:5", "law_name": "소방공무원 복무규정", "article_no": "5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-04", "key": "009696:7의12", "law_name": "소방기본법 시행령", "article_no": "7의12", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-04", "key": "014545:24", "law_name": "평화경제특별구역의 지정 및 운영에 관한 법률 시행령", "article_no": "24", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-04", "key": "009696:7의13", "law_name": "소방기본법 시행령", "article_no": "7의13", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-04", "key": "001638:64", "law_name": "도로교통법", "article_no": "64", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-04", "key": "009696:7의14", "law_name": "소방기본법 시행령", "article_no": "7의14", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-04", "key": "003956:122", "law_name": "소득세법 시행령", "article_no": "122", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-05", "key": "009336:3", "law_name": "금강수계 물관리 및 주민지원 등에 관한 법률 시행령", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-05", "key": "012644:14", "law_name": "공동주택관리법 시행령", "article_no": "14", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-05", "key": "014616:8", "law_name": "도심 복합개발 지원에 관한 법률", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-05", "key": "014372:5", "law_name": "지역상권 상생 및 활성화에 관한 법률 시행규칙", "article_no": "5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-05", "key": "006698:6의2", "law_name": "국민건강증진법 시행규칙", "article_no": "6의2", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-05", "key": "002118:6", "law_name": "건축법 시행령", "article_no": "6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-05", "key": "000223:25", "law_name": "국민건강증진법", "article_no": "25", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-05", "key": "014125:12", "law_name": "지역상권 상생 및 활성화에 관한 법률", "article_no": "12", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-05", "key": "012805:23", "law_name": "소규모주택정비에 관한 특례법", "article_no": "23", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-05", "key": "001861:39의8", "law_name": "석탄산업법", "article_no": "39의8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-05", "key": "014125:15", "law_name": "지역상권 상생 및 활성화에 관한 법률", "article_no": "15", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-05", "key": "000223:9", "law_name": "국민건강증진법", "article_no": "9", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-05", "key": "006698:6의3", "law_name": "국민건강증진법 시행규칙", "article_no": "6의3", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-05", "key": "010162:320", "law_name": "제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법", "article_no": "320", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-05", "key": "012644:2", "law_name": "공동주택관리법 시행령", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-05", "key": "009595:40의7", "law_name": "공공주택 특별법", "article_no": "40의7", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-06", "key": "007389:12", "law_name": "상수원관리규칙", "article_no": "12", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-06", "key": "010623:28", "law_name": "동물보호법 시행규칙", "article_no": "28", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-06", "key": "001674:3", "law_name": "경범죄 처벌법", "article_no": "3", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-06", "key": "001771:2", "law_name": "폐기물관리법", "article_no": "2", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-06", "key": "006128:28", "law_name": "가축전염병 예방법 시행규칙", "article_no": "28", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-06", "key": "000412:16", "law_name": "동물보호법", "article_no": "16", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-06", "key": "010624:4", "law_name": "동물보호법 시행령", "article_no": "4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-06", "key": "001771:66", "law_name": "폐기물관리법", "article_no": "66", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-06", "key": "009242:8의6", "law_name": "수목원ㆍ정원의 조성 및 진흥에 관한 법률 시행령", "article_no": "8의6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-06", "key": "001771:48", "law_name": "폐기물관리법", "article_no": "48", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-06", "key": "010623:9", "law_name": "동물보호법 시행규칙", "article_no": "9", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-06", "key": "001771:18", "law_name": "폐기물관리법", "article_no": "18", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-06", "key": "001771:8", "law_name": "폐기물관리법", "article_no": "8", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-06", "key": "009556:12", "law_name": "산지관리법 시행령", "article_no": "12", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-06", "key": "009683:34의10", "law_name": "야생생물 보호 및 관리에 관한 법률", "article_no": "34의10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-06", "key": "013532:5", "law_name": "적극행정 운영규정", "article_no": "5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-06", "key": "000408:2", "law_name": "초지법", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-06", "key": "001771:15", "law_name": "폐기물관리법", "article_no": "15", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-neighbor-06", "key": "000412:78", "law_name": "동물보호법", "article_no": "78", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-01", "key": "011468:39", "law_name": "개인정보 보호법 시행령", "article_no": "39", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-01", "key": "000030:48의10", "law_name": "정보통신망 이용촉진 및 정보보호 등에 관한 법률", "article_no": "48의10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-01", "key": "011357:39", "law_name": "개인정보 보호법", "article_no": "39", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-01", "key": "007863:16의2", "law_name": "의료법 시행규칙", "article_no": "16의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-01", "key": "011857:45의3", "law_name": "화학물질의 등록 및 평가 등에 관한 법률", "article_no": "45의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-01", "key": "004797:60의16", "law_name": "정보통신망 이용촉진 및 정보보호 등에 관한 법률 시행령", "article_no": "60의16", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-01", "key": "011357:34", "law_name": "개인정보 보호법", "article_no": "34", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-01", "key": "012053:18", "law_name": "중소기업기술 보호 지원에 관한 법률", "article_no": "18", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-01", "key": "009338:27의3", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률 시행령", "article_no": "27의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-01", "key": "004105:33의2", "law_name": "신용정보의 이용 및 보호에 관한 법률 시행령", "article_no": "33의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-02", "key": "011468:41", "law_name": "개인정보 보호법 시행령", "article_no": "41", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-02", "key": "011468:46", "law_name": "개인정보 보호법 시행령", "article_no": "46", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-02", "key": "011357:26", "law_name": "개인정보 보호법", "article_no": "26", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-02", "key": "011357:38", "law_name": "개인정보 보호법", "article_no": "38", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-02", "key": "011654:6", "law_name": "헌법재판소 개인정보 보호 규칙", "article_no": "6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-02", "key": "007739:9의7", "law_name": "영유아보육법 시행규칙", "article_no": "9의7", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-02", "key": "007739:9의5", "law_name": "영유아보육법 시행규칙", "article_no": "9의5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-02", "key": "005713:59", "law_name": "공탁규칙", "article_no": "59", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-02", "key": "011357:35", "law_name": "개인정보 보호법", "article_no": "35", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-02", "key": "010537:25의7", "law_name": "노인장기요양보험법 시행규칙", "article_no": "25의7", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-02", "key": "015198:14", "law_name": "국제범죄조직 대응업무규정", "article_no": "14", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-04", "key": "003103:21의2", "law_name": "기부금품의 모집ㆍ사용 및 기부문화 활성화에 관한 법률 시행령", "article_no": "21의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-04", "key": "011357:15", "law_name": "개인정보 보호법", "article_no": "15", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-04", "key": "011357:24의2", "law_name": "개인정보 보호법", "article_no": "24의2", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-04", "key": "011468:42의6", "law_name": "개인정보 보호법 시행령", "article_no": "42의6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-04", "key": "004678:23의3", "law_name": "재해구호법 시행령", "article_no": "23의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-04", "key": "011032:3", "law_name": "벌금 미납자의 사회봉사 집행에 관한 특례법 시행령", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-04", "key": "010185:79", "law_name": "채무자 회생 및 파산에 관한 규칙", "article_no": "79", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-04", "key": "004936:7", "law_name": "주민등록법 시행령", "article_no": "7", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-04", "key": "013528:7", "law_name": "6ㆍ25전쟁 무공훈장 수여 등에 관한 법률 시행령", "article_no": "7", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-04", "key": "007225:3", "law_name": "법무부 소관 비영리법인의 설립 및 감독에 관한 규칙", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-04", "key": "011032:13", "law_name": "벌금 미납자의 사회봉사 집행에 관한 특례법 시행령", "article_no": "13", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-04", "key": "003381:4", "law_name": "대한적십자사 조직법 시행령", "article_no": "4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-04", "key": "008016:3", "law_name": "재정경제부 및 그 소속청 소관 비영리법인의 설립 및 감독에 관한 규칙", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-04", "key": "011503:36", "law_name": "특허권 등의 등록령", "article_no": "36", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-04", "key": "011357:26", "law_name": "개인정보 보호법", "article_no": "26", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-04", "key": "009199:42", "law_name": "전자정부법", "article_no": "42", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-04", "key": "011125:15", "law_name": "장기공공임대주택 입주자 삶의 질 향상 지원법 시행령", "article_no": "15", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-04", "key": "006598:3", "law_name": "국가보훈부 소관 비영리법인의 설립 및 감독에 관한 규칙", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-04", "key": "010125:16", "law_name": "자원봉사활동 기본법 시행령", "article_no": "16", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-04", "key": "010817:387의2", "law_name": "자본시장과 금융투자업에 관한 법률 시행령", "article_no": "387의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-04", "key": "011357:58", "law_name": "개인정보 보호법", "article_no": "58", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-04", "key": "004771:123의3", "law_name": "전파법 시행령", "article_no": "123의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-05", "key": "001870:4", "law_name": "상표법", "article_no": "4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-05", "key": "014473:17", "law_name": "국제입양에 관한 법률", "article_no": "17", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-05", "key": "011357:38", "law_name": "개인정보 보호법", "article_no": "38", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-05", "key": "009942:7의3", "law_name": "실종아동등의 보호 및 지원에 관한 법률", "article_no": "7의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-05", "key": "011468:47", "law_name": "개인정보 보호법 시행령", "article_no": "47", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-05", "key": "011468:42의4", "law_name": "개인정보 보호법 시행령", "article_no": "42의4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-05", "key": "003683:1의6", "law_name": "부정경쟁방지 및 영업비밀보호에 관한 법률 시행령", "article_no": "1의6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-05", "key": "011468:45", "law_name": "개인정보 보호법 시행령", "article_no": "45", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-05", "key": "001671:59의3", "law_name": "형사소송법", "article_no": "59의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-05", "key": "001871:4", "law_name": "디자인보호법", "article_no": "4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-05", "key": "011357:35", "law_name": "개인정보 보호법", "article_no": "35", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-05", "key": "007714:6의2", "law_name": "여권법 시행규칙", "article_no": "6의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-05", "key": "011468:46", "law_name": "개인정보 보호법 시행령", "article_no": "46", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-05", "key": "009882:25", "law_name": "위치정보의 보호 및 이용 등에 관한 법률", "article_no": "25", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-06", "key": "014593:22", "law_name": "해상교통안전법 시행령", "article_no": "22", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-06", "key": "011357:36", "law_name": "개인정보 보호법", "article_no": "36", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-06", "key": "004797:60의18", "law_name": "정보통신망 이용촉진 및 정보보호 등에 관한 법률 시행령", "article_no": "60의18", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-06", "key": "004482:33", "law_name": "의료법 시행령", "article_no": "33", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-06", "key": "011357:38", "law_name": "개인정보 보호법", "article_no": "38", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-06", "key": "009338:11", "law_name": "전자상거래 등에서의 소비자보호에 관한 법률 시행령", "article_no": "11", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-06", "key": "010366:6의2", "law_name": "전자금융거래법 시행령", "article_no": "6의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-06", "key": "009225:13", "law_name": "정보통신기반 보호법 시행령", "article_no": "13", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-06", "key": "011468:44의3", "law_name": "개인정보 보호법 시행령", "article_no": "44의3", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-06", "key": "014898:21", "law_name": "간호법 시행령", "article_no": "21", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-06", "key": "004105:33의2", "law_name": "신용정보의 이용 및 보호에 관한 법률 시행령", "article_no": "33의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-06", "key": "011468:44", "law_name": "개인정보 보호법 시행령", "article_no": "44", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-06", "key": "005053:2", "law_name": "지방공무원 징계 및 소청 규정", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-06", "key": "011357:37의2", "law_name": "개인정보 보호법", "article_no": "37의2", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-06", "key": "011468:44의4", "law_name": "개인정보 보호법 시행령", "article_no": "44의4", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-06", "key": "011359:2의5", "law_name": "전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법", "article_no": "2의5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-privacy-06", "key": "004029:20의3", "law_name": "수의사법 시행령", "article_no": "20의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-01", "key": "003673:21", "law_name": "공인중개사법 시행령", "article_no": "21", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-01", "key": "003673:27의2", "law_name": "공인중개사법 시행령", "article_no": "27의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-01", "key": "006189:15의2", "law_name": "건축물의 피난ㆍ방화구조 등의 기준에 관한 규칙", "article_no": "15의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-01", "key": "011817:46", "law_name": "해양수산부와 그 소속기관 직제 시행규칙", "article_no": "46", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-01", "key": "003666:5의2", "law_name": "부가가치세법 시행령", "article_no": "5의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-01", "key": "003608:19", "law_name": "법인세법 시행령", "article_no": "19", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-01", "key": "003666:109", "law_name": "부가가치세법 시행령", "article_no": "109", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-01", "key": "005077:18", "law_name": "지방세법 시행령", "article_no": "18", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-01", "key": "001586:35", "law_name": "국세기본법", "article_no": "35", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-01", "key": "010817:77", "law_name": "자본시장과 금융투자업에 관한 법률 시행령", "article_no": "77", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-01", "key": "001654:33", "law_name": "공인중개사법", "article_no": "33", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-01", "key": "007289:2", "law_name": "부가가치세법 시행규칙", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-01", "key": "003666:23", "law_name": "부가가치세법 시행령", "article_no": "23", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-01", "key": "009968:5", "law_name": "종합부동산세법 시행령", "article_no": "5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-01", "key": "007292:10", "law_name": "공인중개사법 시행규칙", "article_no": "10", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-01", "key": "009915:51", "law_name": "신행정수도 후속대책을 위한 연기ㆍ공주지역 행정중심복합도시 건설을 위한 특별법", "article_no": "51", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-01", "key": "003666:19의2", "law_name": "부가가치세법 시행령", "article_no": "19의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-02", "key": "005528:76", "law_name": "항만법 시행령", "article_no": "76", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-02", "key": "012790:19의3", "law_name": "부동산 거래신고 등에 관한 법률 시행령", "article_no": "19의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-02", "key": "005271:13의3", "law_name": "택지개발촉진법 시행령", "article_no": "13의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-02", "key": "009727:25", "law_name": "공공주택 특별법 시행령", "article_no": "25", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-02", "key": "001565:69", "law_name": "소득세법", "article_no": "69", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-02", "key": "008243:60", "law_name": "주택공급에 관한 규칙", "article_no": "60", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-02", "key": "010291:10의2", "law_name": "재건축초과이익 환수에 관한 법률 시행령", "article_no": "10의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-02", "key": "014071:21", "law_name": "인신매매등방지 및 피해자보호 등에 관한 법률", "article_no": "21", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-02", "key": "012480:3", "law_name": "부동산 거래신고 등에 관한 법률", "article_no": "3", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-02", "key": "000454:9의7", "law_name": "농업기계화 촉진법", "article_no": "9의7", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-02", "key": "012794:2", "law_name": "부동산 거래신고 등에 관한 법률 시행규칙", "article_no": "2", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-02", "key": "014082:6", "law_name": "공직자의 이해충돌 방지법", "article_no": "6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-02", "key": "014082:9", "law_name": "공직자의 이해충돌 방지법", "article_no": "9", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-02", "key": "012790:3", "law_name": "부동산 거래신고 등에 관한 법률 시행령", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-03", "key": "011621:16", "law_name": "어촌특화발전 지원 특별법", "article_no": "16", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-03", "key": "008240:3의2", "law_name": "주택건설기준 등에 관한 규칙", "article_no": "3의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-03", "key": "010491:10", "law_name": "급경사지 재해예방에 관한 법률", "article_no": "10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-03", "key": "002118:15의2", "law_name": "건축법 시행령", "article_no": "15의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-03", "key": "012345:35", "law_name": "공동주택관리법", "article_no": "35", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-03", "key": "009938:11", "law_name": "우주개발 진흥법", "article_no": "11", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-03", "key": "012644:35", "law_name": "공동주택관리법 시행령", "article_no": "35", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-03", "key": "012648:15", "law_name": "공동주택관리법 시행규칙", "article_no": "15", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-03", "key": "012068:13", "law_name": "한옥 등 건축자산의 진흥에 관한 법률", "article_no": "13", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-03", "key": "006285:6", "law_name": "고압가스 안전관리법 시행규칙", "article_no": "6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-03", "key": "006191:2의5", "law_name": "건축법 시행규칙", "article_no": "2의5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-03", "key": "001699:82", "law_name": "비송사건절차법", "article_no": "82", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-03", "key": "001809:19", "law_name": "주택법", "article_no": "19", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-03", "key": "012345:2", "law_name": "공동주택관리법", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-04", "key": "003263:7", "law_name": "농지법 시행령", "article_no": "7", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-04", "key": "007165:53", "law_name": "문화유산의 보존 및 활용에 관한 법률 시행규칙", "article_no": "53", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-04", "key": "000479:6", "law_name": "농지법", "article_no": "6", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-04", "key": "006854:4", "law_name": "귀속재산처리법시행세칙", "article_no": "4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-04", "key": "006996:1의2", "law_name": "농업ㆍ농촌 및 식품산업 기본법 시행규칙", "article_no": "1의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-04", "key": "008630:10", "law_name": "한의사전문의의 수련 및 자격 인정 등에 관한 규정 시행규칙", "article_no": "10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-04", "key": "000479:8의3", "law_name": "농지법", "article_no": "8의3", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-04", "key": "010801:19", "law_name": "농림축산식품부 소관 식품산업진흥법 시행규칙", "article_no": "19", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-04", "key": "007507:83의5", "law_name": "소득세법 시행규칙", "article_no": "83의5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-04", "key": "008075:11", "law_name": "전문의의 수련 및 자격 인정 등에 관한 규정 시행규칙", "article_no": "11", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-04", "key": "000479:2", "law_name": "농지법", "article_no": "2", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-05", "key": "004949:27", "law_name": "주택법 시행령", "article_no": "27", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-05", "key": "013079:26", "law_name": "빈집 및 소규모주택 정비에 관한 특례법 시행령", "article_no": "26", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-05", "key": "009419:25", "law_name": "국토의 계획 및 이용에 관한 법률 시행령", "article_no": "25", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-05", "key": "012345:35", "law_name": "공동주택관리법", "article_no": "35", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-05", "key": "002118:14", "law_name": "건축법 시행령", "article_no": "14", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-05", "key": "009950:8", "law_name": "건축물의 분양에 관한 법률 시행규칙", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-05", "key": "009419:46", "law_name": "국토의 계획 및 이용에 관한 법률 시행령", "article_no": "46", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-05", "key": "006191:12의2", "law_name": "건축법 시행규칙", "article_no": "12의2", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-05", "key": "008242:13", "law_name": "주택법 시행규칙", "article_no": "13", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-05", "key": "001823:19", "law_name": "건축법", "article_no": "19", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-05", "key": "003227:87", "law_name": "농어촌정비법 시행령", "article_no": "87", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-06", "key": "002118:6", "law_name": "건축법 시행령", "article_no": "6", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-06", "key": "002118:28", "law_name": "건축법 시행령", "article_no": "28", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-06", "key": "002118:2", "law_name": "건축법 시행령", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-06", "key": "001823:3", "law_name": "건축법", "article_no": "3", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-06", "key": "001823:10", "law_name": "건축법", "article_no": "10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-06", "key": "007081:18", "law_name": "도로법 시행규칙", "article_no": "18", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-06", "key": "001821:40", "law_name": "도로법", "article_no": "40", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-06", "key": "001823:44", "law_name": "건축법", "article_no": "44", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-property-06", "key": "001823:76", "law_name": "건축법", "article_no": "76", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-01", "key": "010162:10", "law_name": "제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법", "article_no": "10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-01", "key": "003956:201의11", "law_name": "소득세법 시행령", "article_no": "201의11", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-01", "key": "009882:25", "law_name": "위치정보의 보호 및 이용 등에 관한 법률", "article_no": "25", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-01", "key": "003956:196", "law_name": "소득세법 시행령", "article_no": "196", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-01", "key": "009276:10의4", "law_name": "상가건물 임대차보호법", "article_no": "10의4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-01", "key": "007899:20의2", "law_name": "민간임대주택에 관한 특별법 시행규칙", "article_no": "20의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-01", "key": "007899:11", "law_name": "민간임대주택에 관한 특별법 시행규칙", "article_no": "11", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-01", "key": "007899:4의5", "law_name": "민간임대주택에 관한 특별법 시행규칙", "article_no": "4의5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-01", "key": "004920:95", "law_name": "조세특례제한법 시행령", "article_no": "95", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-01", "key": "001584:95의2", "law_name": "조세특례제한법", "article_no": "95의2", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-01", "key": "011320:1", "law_name": "주택임대차계약증서상의 확정일자 부여 및 임대차 정보제공에 관한 규칙", "article_no": "1", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-01", "key": "004920:99", "law_name": "조세특례제한법 시행령", "article_no": "99", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-01", "key": "007899:18", "law_name": "민간임대주택에 관한 특별법 시행규칙", "article_no": "18", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-01", "key": "004552:33의3", "law_name": "민간임대주택에 관한 특별법 시행령", "article_no": "33의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-01", "key": "007507:92", "law_name": "소득세법 시행규칙", "article_no": "92", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-01", "key": "007899:13의2", "law_name": "민간임대주택에 관한 특별법 시행규칙", "article_no": "13의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-02", "key": "001561:58", "law_name": "상속세 및 증여세법", "article_no": "58", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-02", "key": "001561:55", "law_name": "상속세 및 증여세법", "article_no": "55", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-02", "key": "001561:4의2", "law_name": "상속세 및 증여세법", "article_no": "4의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-02", "key": "001561:46", "law_name": "상속세 및 증여세법", "article_no": "46", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-02", "key": "004920:27의6", "law_name": "조세특례제한법 시행령", "article_no": "27의6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-02", "key": "001586:26의2", "law_name": "국세기본법", "article_no": "26의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-02", "key": "001561:53", "law_name": "상속세 및 증여세법", "article_no": "53", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-02", "key": "001561:53의2", "law_name": "상속세 및 증여세법", "article_no": "53의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-02", "key": "001563:75의8", "law_name": "법인세법", "article_no": "75의8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-02", "key": "003608:129의2", "law_name": "법인세법 시행령", "article_no": "129의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-02", "key": "003814:69", "law_name": "상속세 및 증여세법 시행령", "article_no": "69", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-02", "key": "001561:48", "law_name": "상속세 및 증여세법", "article_no": "48", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-02", "key": "003814:46", "law_name": "상속세 및 증여세법 시행령", "article_no": "46", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-03", "key": "002813:76의2", "law_name": "국민건강보험법 시행령", "article_no": "76의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-03", "key": "002813:77", "law_name": "국민건강보험법 시행령", "article_no": "77", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-03", "key": "001971:74", "law_name": "국민건강보험법", "article_no": "74", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-03", "key": "001971:76", "law_name": "국민건강보험법", "article_no": "76", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-03", "key": "014286:11", "law_name": "가사근로자의 고용개선 등에 관한 법률 시행령", "article_no": "11", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-03", "key": "001622:77의3", "law_name": "병역법", "article_no": "77의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-03", "key": "002833:3", "law_name": "국민연금법 시행령", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-03", "key": "006696:62", "law_name": "국민건강보험법 시행규칙", "article_no": "62", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-03", "key": "002813:32", "law_name": "국민건강보험법 시행령", "article_no": "32", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-03", "key": "001971:78", "law_name": "국민건강보험법", "article_no": "78", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-04", "key": "001649:113", "law_name": "지방세법", "article_no": "113", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-04", "key": "004920:99의4", "law_name": "조세특례제한법 시행령", "article_no": "99의4", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-04", "key": "003956:155", "law_name": "소득세법 시행령", "article_no": "155", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-04", "key": "009930:503", "law_name": "채무자 회생 및 파산에 관한 법률", "article_no": "503", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-04", "key": "002907:40", "law_name": "국유재산법 시행령", "article_no": "40", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-04", "key": "001565:89", "law_name": "소득세법", "article_no": "89", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-04", "key": "009727:40", "law_name": "공공주택 특별법 시행령", "article_no": "40", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-04", "key": "004920:97", "law_name": "조세특례제한법 시행령", "article_no": "97", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-04", "key": "001706:1034", "law_name": "민법", "article_no": "1034", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-04", "key": "003814:15", "law_name": "상속세 및 증여세법 시행령", "article_no": "15", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-04", "key": "001584:99의4", "law_name": "조세특례제한법", "article_no": "99의4", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-04", "key": "009930:389", "law_name": "채무자 회생 및 파산에 관한 법률", "article_no": "389", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-04", "key": "001584:77", "law_name": "조세특례제한법", "article_no": "77", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-05", "key": "001781:72", "law_name": "국민연금법", "article_no": "72", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-05", "key": "006709:25", "law_name": "국민연금법 시행규칙", "article_no": "25", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-05", "key": "001781:74", "law_name": "국민연금법", "article_no": "74", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-05", "key": "001736:27", "law_name": "별정우체국법", "article_no": "27", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-05", "key": "001781:113", "law_name": "국민연금법", "article_no": "113", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-05", "key": "001736:25의8", "law_name": "별정우체국법", "article_no": "25의8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-05", "key": "001781:56", "law_name": "국민연금법", "article_no": "56", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-05", "key": "001627:3", "law_name": "군인연금법", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-05", "key": "001426:8", "law_name": "전직대통령 예우에 관한 법률", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-06", "key": "001649:125", "law_name": "지방세법", "article_no": "125", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-06", "key": "001649:126", "law_name": "지방세법", "article_no": "126", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-06", "key": "005077:128", "law_name": "지방세법 시행령", "article_no": "128", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-06", "key": "001649:128", "law_name": "지방세법", "article_no": "128", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-06", "key": "005077:128의2", "law_name": "지방세법 시행령", "article_no": "128의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-06", "key": "001649:127", "law_name": "지방세법", "article_no": "127", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-06", "key": "005077:132", "law_name": "지방세법 시행령", "article_no": "132", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-06", "key": "005077:121", "law_name": "지방세법 시행령", "article_no": "121", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-06", "key": "008334:66", "law_name": "지방세법 시행규칙", "article_no": "66", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-tax-06", "key": "005077:13", "law_name": "지방세법 시행령", "article_no": "13", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-01", "key": "007079:143", "law_name": "도로교통법 시행규칙", "article_no": "143", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-01", "key": "007079:146", "law_name": "도로교통법 시행규칙", "article_no": "146", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-01", "key": "010775:3", "law_name": "질서위반행위규제법 시행령", "article_no": "3", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-01", "key": "002421:141의10", "law_name": "관세법 시행령", "article_no": "141의10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-01", "key": "009874:35", "law_name": "유아교육법 시행령", "article_no": "35", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-01", "key": "001638:160", "law_name": "도로교통법", "article_no": "160", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-01", "key": "001638:161의2", "law_name": "도로교통법", "article_no": "161의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-01", "key": "001814:19의3", "law_name": "주차장법", "article_no": "19의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-01", "key": "007079:24", "law_name": "도로교통법 시행규칙", "article_no": "24", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-01", "key": "010592:17의2", "law_name": "질서위반행위규제법", "article_no": "17의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-01", "key": "010222:6", "law_name": "항공ㆍ철도 사고조사에 관한 법률 시행령", "article_no": "6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-01", "key": "010592:18", "law_name": "질서위반행위규제법", "article_no": "18", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-01", "key": "007928:57의5", "law_name": "자동차관리법 시행규칙", "article_no": "57의5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-01", "key": "002248:14", "law_name": "고엽제후유의증 등 환자지원 및 단체설립에 관한 법률 시행령", "article_no": "14", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-01", "key": "010775:7의2", "law_name": "질서위반행위규제법 시행령", "article_no": "7의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-01", "key": "010775:5", "law_name": "질서위반행위규제법 시행령", "article_no": "5", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-02", "key": "001638:87", "law_name": "도로교통법", "article_no": "87", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-02", "key": "001638:88", "law_name": "도로교통법", "article_no": "88", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-02", "key": "004026:4", "law_name": "수상레저안전법 시행령", "article_no": "4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-02", "key": "001638:43", "law_name": "도로교통법", "article_no": "43", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-02", "key": "001638:2", "law_name": "도로교통법", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-02", "key": "001638:156", "law_name": "도로교통법", "article_no": "156", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-02", "key": "007079:53", "law_name": "도로교통법 시행규칙", "article_no": "53", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-02", "key": "001638:94의2", "law_name": "도로교통법", "article_no": "94의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-02", "key": "001638:82", "law_name": "도로교통법", "article_no": "82", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-03", "key": "004019:8", "law_name": "수산업법 시행령", "article_no": "8", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-03", "key": "001638:43", "law_name": "도로교통법", "article_no": "43", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-03", "key": "009766:20", "law_name": "철도안전법", "article_no": "20", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-03", "key": "001638:73", "law_name": "도로교통법", "article_no": "73", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-03", "key": "001642:30", "law_name": "총포ㆍ도검ㆍ화약류 등의 안전관리에 관한 법률", "article_no": "30", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-03", "key": "007079:94", "law_name": "도로교통법 시행규칙", "article_no": "94", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-03", "key": "007079:91", "law_name": "도로교통법 시행규칙", "article_no": "91", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-03", "key": "001638:93", "law_name": "도로교통법", "article_no": "93", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-03", "key": "003395:86", "law_name": "도로교통법 시행령", "article_no": "86", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-04", "key": "007520:35", "law_name": "소음ㆍ진동관리법 시행규칙", "article_no": "35", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-04", "key": "011541:7", "law_name": "본인서명사실 확인 등에 관한 법률", "article_no": "7", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-04", "key": "001748:17", "law_name": "화물자동차 운수사업법", "article_no": "17", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-04", "key": "007934:33", "law_name": "자동차등록규칙", "article_no": "33", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-04", "key": "010952:9", "law_name": "자동차종합검사의 시행 등에 관한 규칙", "article_no": "9", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-04", "key": "001747:2", "law_name": "자동차관리법", "article_no": "2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-04", "key": "009469:3", "law_name": "국토의 계획 및 이용에 관한 법률 시행규칙", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-04", "key": "004592:25", "law_name": "자동차등록령", "article_no": "25", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-04", "key": "010511:6의3", "law_name": "원양산업발전법", "article_no": "6의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-04", "key": "004592:26", "law_name": "자동차등록령", "article_no": "26", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-04", "key": "001749:15", "law_name": "여객자동차 운수사업법", "article_no": "15", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-04", "key": "001747:12", "law_name": "자동차관리법", "article_no": "12", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-06", "key": "007928:77", "law_name": "자동차관리법 시행규칙", "article_no": "77", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-06", "key": "001747:43의2", "law_name": "자동차관리법", "article_no": "43의2", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-06", "key": "014881:13", "law_name": "이륜자동차검사의 시행 등에 관한 규칙", "article_no": "13", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-06", "key": "010952:9", "law_name": "자동차종합검사의 시행 등에 관한 규칙", "article_no": "9", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-06", "key": "007928:76", "law_name": "자동차관리법 시행규칙", "article_no": "76", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-06", "key": "007928:61의3", "law_name": "자동차관리법 시행규칙", "article_no": "61의3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-06", "key": "003395:57", "law_name": "도로교통법 시행령", "article_no": "57", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-06", "key": "010952:10", "law_name": "자동차종합검사의 시행 등에 관한 규칙", "article_no": "10", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-traffic-06", "key": "007928:150", "law_name": "자동차관리법 시행규칙", "article_no": "150", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-01", "key": "004950:11", "law_name": "주택임대차보호법 시행령", "article_no": "11", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-01", "key": "001973:2", "law_name": "국민기초생활 보장법", "article_no": "2", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-01", "key": "001973:8", "law_name": "국민기초생활 보장법", "article_no": "8", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-01", "key": "003956:53", "law_name": "소득세법 시행령", "article_no": "53", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-01", "key": "001973:6의3", "law_name": "국민기초생활 보장법", "article_no": "6의3", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-01", "key": "012708:40", "law_name": "지방세징수법", "article_no": "40", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-01", "key": "010111:13", "law_name": "긴급복지지원법", "article_no": "13", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-01", "key": "013920:3", "law_name": "구직자 취업촉진 및 생활안정지원에 관한 법률 시행령", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-01", "key": "010974:33의4", "law_name": "한국장학재단 설립 등에 관한 법률 시행령", "article_no": "33의4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-01", "key": "009410:74", "law_name": "도시 및 주거환경정비법", "article_no": "74", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-01", "key": "001649:104", "law_name": "지방세법", "article_no": "104", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-02", "key": "001761:49", "law_name": "고용보험법", "article_no": "49", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-02", "key": "001761:69의5", "law_name": "고용보험법", "article_no": "69의5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-02", "key": "009367:13", "law_name": "가맹사업거래의 공정화에 관한 법률", "article_no": "13", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-02", "key": "006288:115의4", "law_name": "고용보험법 시행규칙", "article_no": "115의4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-02", "key": "001761:40", "law_name": "고용보험법", "article_no": "40", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-02", "key": "006288:101", "law_name": "고용보험법 시행규칙", "article_no": "101", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-02", "key": "009221:89", "law_name": "부패방지 및 국민권익위원회의 설치와 운영에 관한 법률", "article_no": "89", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-02", "key": "001761:58", "law_name": "고용보험법", "article_no": "58", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-02", "key": "001761:42", "law_name": "고용보험법", "article_no": "42", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-02", "key": "013784:29", "law_name": "구직자 취업촉진 및 생활안정지원에 관한 법률", "article_no": "29", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-04", "key": "011330:16", "law_name": "장애인활동 지원에 관한 법률", "article_no": "16", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-04", "key": "011330:19", "law_name": "장애인활동 지원에 관한 법률", "article_no": "19", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-04", "key": "004490:17의2", "law_name": "의사상자 등 예우 및 지원에 관한 법률 시행령", "article_no": "17의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-04", "key": "011446:16", "law_name": "장애인활동 지원에 관한 법률 시행규칙", "article_no": "16", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-04", "key": "011439:4", "law_name": "장애인활동 지원에 관한 법률 시행령", "article_no": "4", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-04", "key": "011330:30", "law_name": "장애인활동 지원에 관한 법률", "article_no": "30", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-04", "key": "001788:4의2", "law_name": "의료법", "article_no": "4의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-04", "key": "011446:16의2", "law_name": "장애인활동 지원에 관한 법률 시행규칙", "article_no": "16의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-04", "key": "011330:20", "law_name": "장애인활동 지원에 관한 법률", "article_no": "20", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-04", "key": "009363:7", "law_name": "국립소록도병원 운영규칙", "article_no": "7", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-05", "key": "001761:41", "law_name": "고용보험법", "article_no": "41", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-05", "key": "006288:118", "law_name": "고용보험법 시행규칙", "article_no": "118", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-05", "key": "006288:116", "law_name": "고용보험법 시행규칙", "article_no": "116", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-05", "key": "006909:5", "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행규칙", "article_no": "5", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-05", "key": "001761:75", "law_name": "고용보험법", "article_no": "75", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-05", "key": "005050:38의18", "law_name": "지방공무원 임용령", "article_no": "38의18", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-05", "key": "001761:76", "law_name": "고용보험법", "article_no": "76", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-05", "key": "002249:29", "law_name": "고용보험법 시행령", "article_no": "29", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-05", "key": "003140:11", "law_name": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령", "article_no": "11", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-05", "key": "001760:63", "law_name": "산업재해보상보험법", "article_no": "63", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-06", "key": "000184:5의2", "law_name": "한부모가족지원법", "article_no": "5의2", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-06", "key": "010186:1의2", "law_name": "긴급복지지원법 시행령", "article_no": "1의2", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-06", "key": "010111:9", "law_name": "긴급복지지원법", "article_no": "9", "grade": 1, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-06", "key": "015037:21", "law_name": "경북ㆍ경남ㆍ울산 초대형산불 피해구제 및 지원 등을 위한 특별법 시행령", "article_no": "21", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-06", "key": "010186:3", "law_name": "긴급복지지원법 시행령", "article_no": "3", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-06", "key": "013934:19", "law_name": "재외국민보호를 위한 영사조력법 시행령", "article_no": "19", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-06", "key": "010207:6", "law_name": "범죄피해자 보호법 시행규칙", "article_no": "6", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-06", "key": "010111:5의2", "law_name": "긴급복지지원법", "article_no": "5의2", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-06", "key": "010111:2", "law_name": "긴급복지지원법", "article_no": "2", "grade": 2, "seed": null, "judge": "codex:gpt-6.1-sol"}
+{"case": "scn-welfare-06", "key": "002248:9의10", "law_name": "고엽제후유의증 등 환자지원 및 단체설립에 관한 법률 시행령", "article_no": "9의10", "grade": 0, "seed": null, "judge": "codex:gpt-6.1-sol"}

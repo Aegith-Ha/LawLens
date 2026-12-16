@@ -1,0 +1,160 @@
+# 3-7차: 임베딩 모델 비교 (bge-m3 → KURE-v3), 정답 v5 (2026-12-16)
+
+지금 검색에서 정답을 가장 많이 잃는 곳은 1차 검색입니다. Sonnet 재정렬 결과를 보면 정답 조문의 70%는 최종 상위 10개에 들지만, 3~4%만 후보 11~40위에 있고 18~26%는 후보 40개 안에 들지 못합니다(v4, dev · test). 재정렬은 할 만큼 하고 있으므로, dense 임베딩 모델을 바꿔 후보 안에 정답이 더 들어오는지 쟀습니다. 재정렬은 하지 않았습니다.
+
+## 요약
+
+- **KURE-v3가 bge-m3보다 모든 지표에서 좋습니다.** 재정렬 없는 hybrid, 가중 nDCG@10이 dev 0.558 → 0.622, test 0.571 → 0.608입니다(v5). 재정렬 후보 40개 안의 정답(recall@40)은 dev 0.718 → 0.781, test 0.725 → 0.782입니다.
+- **편향 없는 기준에서도 같습니다.** 법제처가 인용한 조문(seed) recall@10이 dev 0.571 → 0.659, test 0.595 → 0.631입니다.
+- **dense 비중은 0.6을 그대로 둡니다.** 비중을 높이면 상위 10개는 조금 좋아지지만(dev nDCG 0.622 → 0.635), recall@40은 0.6이 가장 높습니다. 서비스는 상위 40개를 재정렬하므로 recall@40을 따릅니다.
+- **KURE가 새로 가져온 조문은 대부분 무관했습니다.** 판정 안 된 조문 960개를 판정했더니 정답은 23개(2.4%)였습니다. 이를 더한 **정답 v5**로 다시 채점해도 점수와 결론은 그대로입니다.
+- **검색 시간은 질의당 약 0.9초 늘어납니다**(재정렬 없을 때 중앙값 2.3초 → 3.2초, CPU). 키워드 벡터 때문에 bge-m3도 함께 돌려야 합니다.
+- **API는 쓰지 않았습니다.** 바꿔 쓰기는 저장된 응답만 썼고, 판정은 Codex(ChatGPT 로그인)로 했습니다.
+
+## 1. 실험 조건
+
+| 항목 | bge-m3 (기준) | KURE-v3 |
+|---|---|---|
+| 색인 | `law_chunks` | `law_chunks_kure3` (`scripts.sync copy-kure`) |
+| 청크 · 필드 · sparse | 같음 (복사) | 같음 |
+| dense | bge-m3, 1,024차원, 최대 1,024토큰 | `nlpai-lab/KURE-v3` 앞 1,024차원(Matryoshka), 최대 2,048토큰, `query:` / `passage:` |
+| 질의 sparse | bge-m3 | bge-m3 (같은 질의 임베딩 캐시) |
+| 문서 임베딩 | | 282,490개, RTX 5070 에서 68분 |
+
+- 평가: `*.v4.judged.{dev,test}.jsonl`(나중에 v5로 다시 채점), 바꿔 쓰기 1개(gpt-5.4-mini 저장본), 재정렬 없음, `--depth 40`, dense 비중 0.6, RRF k 30.
+- 법령 데이터: 일배치 2026-12-14 반영분. 두 컬렉션의 청크(chunk_id)가 모두 같은 것을 확인했습니다.
+- `--depth 40`은 검색 후보 수를 늘리므로 상위 10개도 조금 달라집니다. 그래서 기준선도 같은 조건으로 다시 쟀습니다(예전 기준선 dev 0.553 → 이번 0.562, v4).
+
+## 2. 결과 (v4 정답, 처음 잰 값)
+
+hybrid, 그룹 가중(A 0.6 · C 0.3 · B 0.1):
+
+| 지표 | dev bge-m3 | dev KURE | test bge-m3 | test KURE |
+|---|---|---|---|---|
+| nDCG@10 | 0.562 | **0.623** | 0.572 | **0.608** |
+| recall@10 | 0.513 | 0.570 | 0.550 | 0.582 |
+| recall@20 | 0.612 | 0.688 | 0.643 | 0.689 |
+| **recall@40** | 0.718 | **0.781** | 0.725 | **0.782** |
+| hit@1 | 0.667 | 0.730 | 0.680 | 0.715 |
+| 문항별 nDCG 승 / 패 | | 223 / 118 | | 101 / 68 |
+| seed recall@10 (A) | 0.571 | 0.659 | 0.595 | 0.631 |
+| 판정 안 된 조문@10 | 0.6% | 8.4% | 1.6% | 11.7% |
+
+- dense만 비교하면 차이가 더 큽니다: nDCG@10 dev 0.496 → 0.626, test 0.514 → 0.610.
+- 정답이 bge-m3 검색 후보로 만들어져, KURE 상위 10개 중 8~12%는 판정받지 않은 조문이었습니다(채점에서는 오답). 그래서 3절에서 판정했습니다.
+
+## 3. 판정 보충 (정답 v5)
+
+KURE 결과(dense 비중 0.5~0.9 포함, hybrid만)의 상위 10개 중 pool에 없던 조문을 모아, v4와 같은 Codex(`gpt-6.1-sol`)로 판정했습니다. 이미 판정된 기준점(관련 이상 최대 4 · 무관 최대 4)을 섞었습니다.
+
+| | A | C | B | 합계 |
+|---|---|---|---|---|
+| 상황 | 142 | 80 | 26 | 248 |
+| 새로 판정한 조문 | 508 | 346 | 106 | 960 |
+| 새 정답 (관련 / 핵심) | 17 / 1 | 2 / 1 | 1 / 0 | **23** |
+| 기준점 일치율 | 93.5% | 91.5% | 95.6% | |
+
+- A는 v4 최종 등급(`v4.merged_answers.json`)에 새 조문의 Codex 등급만 더했습니다(`v5.merged_answers.json`). C · B는 Codex 판정 그대로입니다(v4와 같은 방식).
+- 기존 정답의 등급, 질의, dev/test 분할은 바뀌지 않았습니다.
+- 판정에 걸린 시간은 약 19분, 오류는 없었습니다.
+
+## 4. 점수 (v5로 다시 채점)
+
+hybrid, 그룹 가중 nDCG@10. 저장된 상위 10개만 다시 채점했으므로 recall@40은 없습니다(새 정답이 23개라 거의 그대로일 것입니다).
+
+| 설정 | dev v4 | **dev v5** | dev hit@1 | test v4 | **test v5** |
+|---|---|---|---|---|---|
+| bge-m3 0.6 | 0.562 | **0.558** | 0.667 | 0.572 | **0.571** |
+| KURE 0.5 | 0.608 | 0.606 | 0.703 | | |
+| **KURE 0.6** | 0.623 | **0.622** | 0.730 | 0.608 | **0.608** |
+| KURE 0.7 | 0.628 | 0.626 | 0.740 | | |
+| KURE 0.8 | 0.635 | 0.633 | 0.757 | | |
+| KURE 0.9 | 0.636 | 0.635 | 0.767 | | |
+
+- v5에서 상위 10개 중 판정 안 된 조문은 모든 설정에서 0%입니다.
+- 판정 전에는 "KURE 점수가 낮게 나왔을 것"으로 예상했지만, 새 조문 대부분이 무관해서 처음 잰 점수가 맞았습니다.
+
+## 5. dense 비중 (dev, v4 정답, depth 40)
+
+| 비중 | nDCG@10 | recall@10 | recall@40 | hit@1 | seed recall@10 |
+|---|---|---|---|---|---|
+| 0.5 | 0.608 | 0.565 | 0.776 | 0.703 | 0.641 |
+| **0.6** | 0.623 | 0.570 | **0.781** | 0.730 | 0.659 |
+| 0.7 | 0.628 | 0.570 | 0.777 | 0.740 | 0.660 |
+| 0.8 | 0.635 | 0.568 | 0.771 | 0.757 | 0.662 |
+| 0.9 | 0.636 | 0.564 | 0.768 | 0.767 | 0.660 |
+
+- 비중을 높이면 상위 몇 개는 좋아지고, 키워드가 찾아 주던 정답이 후보 40개에서 빠집니다.
+- 재정렬 없이 검색만 쓰는 경우에는 0.7~0.8이 조금 낫습니다(nDCG +0.005~0.012). test에는 비중을 바꿔 돌리지 않았습니다.
+
+## 6. 속도
+
+| | bge-m3 | KURE-v3 |
+|---|---|---|
+| 질의 임베딩 (이 PC CPU, 질의 1개) | | float32 약 450ms, bf16 약 550ms |
+| 검색 시간 중앙값 (hybrid, 바꿔 쓰기 포함, 재정렬 없음) | 2.3초 | 3.2초 |
+
+- 원문과 바꿔 쓴 질의 2개를 KURE로 인코딩하는 시간이 늘어납니다. sparse는 여전히 bge-m3로 만듭니다.
+- CPU에서는 float32가 bf16보다 빨라 `KUREDenseEncoder`를 CPU에서 float32로 올리게 했습니다(벡터 코사인 0.999 이상).
+- KURE 지연시간은 첫 실행에서 bge-m3 sparse를 캐시에서 가져온 시간을 더해 쟀습니다.
+
+## 7. 한계
+
+- **재정렬을 포함한 최종 점수는 아직 모릅니다.** recall@40이 오른 만큼 재정렬 뒤에도 오를 것으로 보이지만, Sonnet 응답을 새로 받아야 합니다(후보가 바뀌어 저장본을 못 씀).
+- 판정기는 v4와 같은 Codex 하나입니다. 이번에는 Claude 교차 검사를 하지 않았습니다(새 정답 23개).
+- `law_chunks_kure3`는 일배치가 갱신하지 않습니다. 비교 전에는 `copy-kure`로 맞춥니다.
+- 서비스에 쓰려면 두 모델(bge-m3 sparse, KURE dense)을 함께 올려야 합니다(CPU float32 기준 약 7GB).
+
+## 다음
+
+- Sonnet 재정렬 40개 포함 최종 비교 (dev 약 400회, test 약 200회, 구독 사용량)
+- 결과가 좋으면 서비스 전환: 검색 서버 설정, 일배치가 KURE 색인도 반영, 메모리 확인
+
+## 실행 방법
+
+```bash
+# 실험 색인 (이미 만듦)
+uv run python -m scripts.sync copy-kure
+
+# 비교 평가 (바꿔 쓰기 저장본, 재정렬 없음)
+uv run python -m scripts.eval run eval/datasets/{expc_rewrite,scenario,synth}.v4.judged.dev.jsonl \
+  --modes hybrid,dense --rewrite --rewrite-offline --index search      --depth 40
+uv run python -m scripts.eval run eval/datasets/{expc_rewrite,scenario,synth}.v4.judged.dev.jsonl \
+  --modes hybrid,dense --rewrite --rewrite-offline --index search_kure --depth 40 [--dense-weight 0.8]
+
+# 판정 보충 (보고서는 hybrid 줄만 남긴 사본)
+uv run python -m scripts.eval pool-add eval/datasets/<셋>.v4.pool.jsonl.gz --report <보고서> ... \
+  --final eval/datasets/<셋>.v4.judgments.jsonl --output eval/datasets/<셋>.v4kure.pool.jsonl
+uv run python -m scripts.eval judge eval/datasets/<셋>.v4kure.pool.jsonl --dataset eval/datasets/<셋>.jsonl \
+  --backend codex --model gpt-6.1-sol --tag codex --workers 3
+uv run python -m scripts.eval pool-combine eval/datasets/<셋>.v4.pool.jsonl.gz \
+  --add eval/datasets/<셋>.v4kure.pool.jsonl --tag codex --output eval/datasets/<셋>.v5
+
+# 정답: A 는 v4.merged_answers + 새 조문의 Codex 등급(v5.merged_answers.json), C · B 는 Codex 판정 그대로
+uv run python -m scripts.eval judge eval/datasets/expc_rewrite.v5.pool.jsonl.gz \
+  --answers eval/datasets/expc_rewrite.v5.merged_answers.json --dataset eval/datasets/expc_rewrite.jsonl
+uv run python -m scripts.eval judge eval/datasets/<scenario|synth>.v5.pool.jsonl.gz \
+  --answers eval/datasets/<셋>.v5.codex.judgments.jsonl --dataset eval/datasets/<셋>.jsonl
+uv run python -m scripts.eval split eval/datasets/<셋>.v5.judged.jsonl --test 60|30|10
+uv run python -m scripts.eval rescore <보고서> ... --gold eval/datasets/<셋>.v5.judged.jsonl ... \
+  --pool eval/datasets/<셋>.v5.pool.jsonl.gz ... --suffix v5
+```
+
+recall@40 · seed · 판정 안 된 비율 · 가중 평균을 낸 집계 스크립트는 일회성이라 저장소에 없습니다.
+
+## 파일
+
+| 파일 | 내용 |
+|---|---|
+| `<셋>.v5.judged.jsonl`, `.dev.jsonl`, `.test.jsonl` | **v5 평가셋** |
+| `<셋>.v5.judgments.jsonl`, `.v5.judge.md`, `.v5.pool.jsonl.gz`, `.v5.codex.judgments.jsonl` | 최종 등급, 검토 문서, pool, Codex 판정 |
+| `expc_rewrite.v5.merged_answers.json` | A 정답 (v4 + 새 조문) |
+| `<셋>.v4kure.pool.jsonl.gz`, `.v4kure.codex.judgments.jsonl`, `.v4kure.codex.judge.md` | 보충 pool과 Codex 판정 |
+
+## 추가한 코드
+
+| 파일 | 내용 |
+|---|---|
+| `scripts/eval.py` | `run --index search_kure`, `--depth N` |
+| `eval/scoring/runner.py` | depth 와 `recall@depth` 열 |
+| `src/lawlens/core/encoder.py` | `DenseSparseEncoder`, `KUREDenseEncoder` CPU float32 |
