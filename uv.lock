@@ -731,6 +731,7 @@ dependencies = [
 ml = [
     { name = "flagembedding" },
     { name = "kiwipiepy" },
+    { name = "sentence-transformers" },
     { name = "torch" },
 ]
 
@@ -753,6 +754,7 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.14.3" },
     { name = "pydantic-settings", specifier = ">=2.16.2" },
     { name = "pymilvus", specifier = ">=3.0.2,<3.1" },
+    { name = "sentence-transformers", marker = "extra == 'ml'", specifier = ">=6.2.0" },
     { name = "sqlalchemy", specifier = ">=2.1.8" },
     { name = "tenacity", specifier = ">=9.2.1" },
     { name = "torch", marker = "extra == 'ml'", specifier = ">=2.15.0" },

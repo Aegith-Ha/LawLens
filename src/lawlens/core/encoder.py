@@ -58,3 +58,48 @@ class BGEM3Encoder:
 
     def encode_queries(self, texts: list[str]) -> Encoded:
         return self._encode(texts)
+
+
+class KUREDenseEncoder:
+    """KURE-v3 dense 벡터 (sentence-transformers). sparse 는 만들지 않는다.
+
+    질의 · 문서 prompt("query: " / "passage: ")는 모델 설정에 있어 encode_query · encode_document 가
+    붙인다. Matryoshka 모델이라 앞 dim 차원만 잘라 정규화한다. GPU 가 있으면 bf16 으로 올린다.
+    """
+
+    def __init__(
+        self,
+        model_name: str = "nlpai-lab/KURE-v3",
+        dim: int = 1024,
+        max_length: int = 2048,
+        batch_size: int = 16,
+    ) -> None:
+        import torch  # 무거운 의존성이므로 지연 import
+        from sentence_transformers import SentenceTransformer
+
+        cuda = torch.cuda.is_available()
+        self._model: Any = SentenceTransformer(
+            model_name,
+            device="cuda" if cuda else "cpu",
+            model_kwargs={"dtype": torch.bfloat16} if cuda else {},
+            truncate_dim=dim,
+        )
+        self._model.max_seq_length = max_length
+        self.batch_size = batch_size
+        self.max_length = max_length
+        self.dim = dim
+
+    def _vectors(self, out: Any) -> list[list[float]]:
+        return [v.tolist() for v in out]
+
+    def encode_documents(self, texts: list[str]) -> list[list[float]]:
+        return self._vectors(
+            self._model.encode_document(
+                texts, batch_size=self.batch_size, normalize_embeddings=True
+            )
+        )
+
+    def encode_queries(self, texts: list[str]) -> list[list[float]]:
+        return self._vectors(
+            self._model.encode_query(texts, batch_size=self.batch_size, normalize_embeddings=True)
+        )

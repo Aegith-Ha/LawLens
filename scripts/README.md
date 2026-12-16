@@ -127,6 +127,21 @@ uv run python -m scripts.sync index search --rebuild   # 검색 색인만 전체
 
 새 색인 추가: `core/indexes/<색인>.py`(컬렉션 · 필드 · 모델), `batch/<색인>_index/`(청킹 · Indexer · `job.py`의 `build_indexer` · `run`)를 만들고 `scripts/sync.py`의 `INDEXES`에 등록합니다.
 
+## sync copy-kure — 임베딩 모델 비교용 실험 색인
+
+`law_chunks`를 `law_chunks_kure3`로 복사하면서 dense 벡터만 KURE-v3(`nlpai-lab/KURE-v3`, 앞 1,024차원)로 다시 만듭니다. 청크 · 필드 · sparse(bge-m3)는 그대로라 평가 차이가 dense 모델에서만 나옵니다. `law_chunks`는 읽기만 합니다.
+
+```bash
+uv run python -m scripts.sync copy-kure --limit 2000   # 시험: 2,000개만
+uv run python -m scripts.sync copy-kure                # 전체 (RTX 5070 에서 약 70분). 멈추면 다시 실행하면 이어서
+uv run python -m scripts.sync copy-kure --recreate     # 지우고 처음부터
+```
+
+- 이미 넣은 청크는 건너뛰고, 끝까지 돌면 원본에 없는 청크를 지웁니다.
+- `INDEXES`에 등록하지 않았으므로 일배치(`index`)가 반영하지 않습니다. `law_chunks`가 바뀐 뒤 비교하려면 다시 실행합니다.
+- 질의의 sparse 벡터는 bge-m3로 만들어야 합니다 (KURE-v3는 dense만 냄). 약속은 `core/indexes/search_kure.py`에 있습니다.
+- 모델 파일(약 2.2GB)은 처음 실행할 때 Hugging Face 캐시로 받습니다.
+
 ## sync prec — 판례 동기화 (구현 예정)
 
 `full`, `daily` 명령 자리만 있습니다. 지금은 실행하면 안내 문구를 출력하고 종료합니다. 판례 원본만 받아 두려면 아래 `ingest.py`를 씁니다.

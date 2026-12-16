@@ -23,6 +23,7 @@ dependencies = [
 ml = [
     "flagembedding>=1.4.2",
     "kiwipiepy>=0.24.1",
+    "sentence-transformers>=6.2.0",
     "torch>=2.15.0",
 ]
 

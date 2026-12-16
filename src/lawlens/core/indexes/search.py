@@ -75,15 +75,18 @@ def index_params() -> IndexParams:
     return p
 
 
-def ensure_collection(client: MilvusClient, drop: bool = False) -> bool:
-    """collection 이 없으면 만든다. 새로 만들었으면 True."""
-    if client.has_collection(SPEC.collection):
+def ensure_collection(client: MilvusClient, drop: bool = False, spec: IndexSpec = SPEC) -> bool:
+    """collection 이 없으면 만든다. 새로 만들었으면 True.
+
+    spec 은 같은 필드 구성에 모델만 다른 색인(search_kure)이 자기 컬렉션 이름 · 차원을 넘길 때 쓴다.
+    """
+    if client.has_collection(spec.collection):
         if not drop:
             return False
-        client.drop_collection(SPEC.collection)
+        client.drop_collection(spec.collection)
     client.create_collection(
-        collection_name=SPEC.collection,
-        schema=schema(),
+        collection_name=spec.collection,
+        schema=schema(spec.dense_dim),
         index_params=index_params(),
     )
     return True

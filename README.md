@@ -101,8 +101,9 @@ lawlens/
 │   │   ├── db_schema.py        # 테이블 정의 (law, law_version, article, index_state, sync_state …)
 │   │   ├── milvus.py           # Milvus 클라이언트
 │   │   ├── indexes/            # Milvus 색인 정의. 색인 하나 = 파일 하나
-│   │   │   └── search.py       # 검색 색인: 컬렉션 law_chunks, 필드, 임베딩 모델(bge-m3)
-│   │   ├── encoder.py          # dense + sparse 벡터 생성 (bge-m3)
+│   │   │   ├── search.py       # 검색 색인: 컬렉션 law_chunks, 필드, 임베딩 모델(bge-m3)
+│   │   │   └── search_kure.py  # 실험 색인: law_chunks_kure3 (KURE-v3 dense + bge-m3 sparse)
+│   │   ├── encoder.py          # dense + sparse 벡터 생성 (bge-m3), KURE-v3 dense
 │   │   ├── llm.py              # LLM 클라이언트 추상화 (OpenAI · Anthropic)
 │   │   ├── lawgo/              # 국가법령정보 Open API 클라이언트 (rate limit, retry)
 │   │   └── logging_setup.py    # 로그 설정 (콘솔 + 날짜별 JSON 파일, request_id)
@@ -146,13 +147,15 @@ lawlens/
 │       ├── law/sync.py         # 법령 전체 배치 · 일배치 → PostgreSQL (6장)
 │       ├── precedent/sync.py   # 판례 전체 배치 · 일배치 (예정)
 │       ├── reference/build.py  # 인용 지도: 현행 조문의 인용 → reference 테이블 (매일 다시 만듦)
-│       └── search_index/       # 검색 색인 만들기 (색인마다 폴더 하나)
-│           ├── chunker.py      # 조문 단위 청크 + 계층 헤더
-│           ├── indexer.py      # SearchIndexer: 청킹 → bge-m3 → law_chunks
-│           └── job.py          # PostgreSQL ↔ 이 색인 차이 반영
+│       ├── search_index/       # 검색 색인 만들기 (색인마다 폴더 하나)
+│       │   ├── chunker.py      # 조문 단위 청크 + 계층 헤더
+│       │   ├── indexer.py      # SearchIndexer: 청킹 → bge-m3 → law_chunks
+│       │   └── job.py          # PostgreSQL ↔ 이 색인 차이 반영
+│       └── search_kure_index/
+│           └── copy.py         # law_chunks 복사 + dense 만 KURE-v3 → law_chunks_kure3
 │
 ├── scripts/                    # CLI 진입점 (typer)
-│   ├── sync.py                 # 동기화: law full|daily, index [색인] [--rebuild], prec full|daily
+│   ├── sync.py                 # 동기화: law full|daily, index [색인] [--rebuild], copy-kure, prec full|daily
 │   ├── ingest.py               # raw 수집만 (판례 등): --target prec --query 손해배상
 │   ├── init_milvus.py          # collection 생성 · 인덱스 빌드
 │   ├── eval.py                 # 평가셋 만들기 · 판정 · 평가 실행 · 다시 채점

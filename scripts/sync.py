@@ -12,6 +12,7 @@
   uv run python -m scripts.sync index                    # 모든 색인: PostgreSQL ↔ Milvus 차이만 반영
   uv run python -m scripts.sync index search             # 검색 색인(law_chunks)만
   uv run python -m scripts.sync index search --rebuild   # 검색 색인만 전체 재색인 (청킹 · 모델 변경 시)
+  uv run python -m scripts.sync copy-kure                # 실험 색인 law_chunks_kure3 (law_chunks 복사 + KURE-v3 dense)
 
   uv run python -m scripts.sync prec full|daily          # 판례 (아직 구현 전)
 
@@ -233,6 +234,41 @@ def reference() -> None:
     """인용 지도: 현행 조문 본문의 인용을 해석해 reference 테이블을 다시 만든다 (PostgreSQL 만)."""
     if not _run_reference():
         raise typer.Exit(1)
+
+
+@app.command("copy-kure")
+def copy_kure(
+    limit: int | None = typer.Option(None, help="이만큼만 새로 넣고 멈춤 (시험용)"),
+    recreate: bool = typer.Option(False, help="law_chunks_kure3 를 지우고 처음부터"),
+    batch_size: int = typer.Option(1000, help="원본에서 한 번에 읽을 청크 수"),
+) -> None:
+    """검색 색인 실험: law_chunks 를 law_chunks_kure3 로 복사하고 dense 만 KURE-v3 로 다시 임베딩한다.
+
+    일배치(index)는 이 색인을 반영하지 않는다. 중간에 멈추면 같은 명령으로 이어서 한다.
+    """
+    from lawlens.batch.search_kure_index.copy import CopyStats, copy_with_dense
+    from lawlens.core.encoder import KUREDenseEncoder
+    from lawlens.core.indexes.search_kure import SPEC
+    from lawlens.core.milvus import get_milvus_client
+
+    setup_logging("batch", name="index_search_kure")
+    init_db()
+    stats = CopyStats()
+    params = {"limit": limit, "recreate": recreate}
+    with record_run(get_sessionmaker(), f"index_{SPEC.name}", params) as run:
+        run.stats = stats
+        encoder = KUREDenseEncoder(
+            SPEC.embedding_model, dim=SPEC.dense_dim, max_length=SPEC.max_length
+        )
+        copy_with_dense(
+            get_milvus_client(get_settings()),
+            encoder,
+            batch_size=batch_size,
+            limit=limit,
+            recreate=recreate,
+            stats=stats,
+        )
+    typer.echo(stats)
 
 
 def _not_implemented() -> None:
