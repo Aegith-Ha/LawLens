@@ -17,7 +17,7 @@
 
 2026-12-14에는 검색이 아니라 조문끼리의 인용 관계와 정의 조문으로 후보를 모아 7,806개를 더 판정하고 **정답 v4**(`*.v4.judged.{dev,test}.jsonl`, 새 정답 262개)를 만들었습니다. ([3-6차 문서](../eval_result/eval_round3-6%20(gold%20v4,%20citation%20pool).md)).
 
-2026-12-16에는 임베딩 모델 KURE-v3 결과가 올린 판정 안 된 조문 960개를 같은 Codex로 판정해 **정답 v5**(`*.v5.judged.{dev,test}.jsonl`, 새 정답 23개)를 만들었습니다. 이후 비교는 v5로 합니다([3-7차 문서](../eval_result/eval_round3-7%20(kure-v3%20embedding,%20gold%20v5).md)).
+2026-12-16에는 임베딩 모델 KURE-v3 결과가 올린 판정 안 된 조문 960개를 같은 Codex로 판정해 **정답 v5**(`*.v5.judged.{dev,test}.jsonl`, 새 정답 23개)를 만들었습니다. 이후 비교는 v5로 합니다([4차 문서](../eval_result/eval_round4%20(kure-v3%20embedding,%20gold%20v5).md)).
 
 ### 기본 단위
 
