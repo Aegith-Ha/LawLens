@@ -27,3 +27,32 @@ def test_search_kure_index_spec() -> None:
         f for f in search_kure.schema(search_kure.SPEC.dense_dim).fields if f.name == "dense_vector"
     )
     assert dense.params["dim"] == search_kure.SPEC.dense_dim == 1024
+
+
+def test_dense_sparse_encoder_takes_dense_and_sparse_from_different_models() -> None:
+    from lawlens.core.encoder import DenseSparseEncoder, Encoded
+
+    class Dense:
+        dim = 2
+
+        def encode_documents(self, texts: list[str]) -> list[list[float]]:
+            return [[1.0, 0.0] for _ in texts]
+
+        def encode_queries(self, texts: list[str]) -> list[list[float]]:
+            return [[0.0, 1.0] for _ in texts]
+
+    class Sparse:
+        dim = 3
+
+        def encode_documents(self, texts: list[str]) -> Encoded:
+            return Encoded(dense=[[9.0, 9.0, 9.0]] * len(texts), sparse=[{1: 0.5}] * len(texts))
+
+        def encode_queries(self, texts: list[str]) -> Encoded:
+            return Encoded(dense=[[9.0, 9.0, 9.0]] * len(texts), sparse=[{2: 0.7}] * len(texts))
+
+    enc = DenseSparseEncoder(Dense(), Sparse())
+    assert enc.dim == 2
+    q = enc.encode_queries(["질의"])
+    assert (q.dense, q.sparse) == ([[0.0, 1.0]], [{2: 0.7}])
+    d = enc.encode_documents(["a", "b"])
+    assert (d.dense, d.sparse) == ([[1.0, 0.0]] * 2, [{1: 0.5}] * 2)

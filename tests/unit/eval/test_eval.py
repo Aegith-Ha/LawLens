@@ -275,3 +275,36 @@ def test_data_snapshot_records_sync_and_index_dates() -> None:
             "search_indexed_at": "2026-12-14T19:54:04",
             "current_versions": 1,
         }
+
+
+class DeepService:
+    """limit 을 기록하고, 정답을 25위에 둔다."""
+
+    def __init__(self) -> None:
+        self.limits: list[int] = []
+
+    def search(
+        self,
+        query: str,
+        limit: int = 10,
+        kinds: Any = None,
+        mode: SearchMode = SearchMode.HYBRID,
+    ) -> SearchResponse:
+        self.limits.append(limit)
+        arts = [
+            ArticleResult(f"L:{i}", "v", "L", "법", "법률", str(i), "", [], "", None, None)
+            for i in range(1, limit + 1)
+        ]
+        return SearchResponse(query, mode, results=arts, took_ms=1)
+
+
+def test_runner_depth_adds_recall_at_depth() -> None:
+    items = [EvalItem("a", "q", [Gold("25", law_id="L")])]
+    svc = DeepService()
+    shallow = run({"ds": items}, svc, [SearchMode.HYBRID])
+    deep = run({"ds": items}, svc, [SearchMode.HYBRID], depth=40)
+    assert svc.limits == [20, 40]
+    assert "recall@40" not in shallow[0].metrics
+    assert (deep[0].metrics["recall@20"], deep[0].metrics["recall@40"]) == (0.0, 1.0)
+    md = to_markdown(summarize(deep)).splitlines()[0]
+    assert md.index("recall@20") < md.index("recall@40") < md.index("hit@10")

@@ -65,9 +65,11 @@ def ranking(resp: SearchResponse) -> list[str]:
     return [f"{a.law_id}:{a.article_no}" for a in [*resp.exact, *resp.results]]
 
 
-def score(retrieved: list[str], gains: dict[str, int]) -> dict[str, float]:
+def score(retrieved: list[str], gains: dict[str, int], depth: int = TOP) -> dict[str, float]:
+    """depth 가 TOP 보다 크면 recall@depth 도 더한다 (재정렬 후보 안에 정답이 드는지)."""
     rel = set(gains)
-    m = {f"recall@{k}": recall_at_k(retrieved, rel, k) for k in KS if k > 1}
+    ks = [k for k in KS if k > 1] + ([depth] if depth > TOP else [])
+    m = {f"recall@{k}": recall_at_k(retrieved, rel, k) for k in ks}
     m["hit@1"] = hit_at_k(retrieved, rel, 1)
     m["hit@10"] = hit_at_k(retrieved, rel, 10)
     m["mrr@10"] = reciprocal_rank(retrieved, rel, 10)
@@ -83,8 +85,12 @@ def run(
     encoder: EmbeddingCache | None = None,
     every: int = 10,
     caches: Sequence[SavesTime] = (),
+    depth: int = TOP,
 ) -> list[ItemResult]:
-    """encoder · caches(LLM 응답, 재정렬 점수)를 쓰면 캐시로 아낀 시간을 took_ms 에 다시 더해 서비스 기준 지연시간으로 맞춘다."""
+    """encoder · caches(LLM 응답, 재정렬 점수)를 쓰면 캐시로 아낀 시간을 took_ms 에 다시 더해 서비스 기준 지연시간으로 맞춘다.
+
+    depth: 검색해 올 조문 수 (기본 TOP). 크게 주면 recall@depth 를 더 잰다. 검색 후보 수가 limit 에
+    따라 늘어나므로 상위 10개 순위도 조금 달라질 수 있다. 비교는 같은 depth 끼리 한다."""
     out: list[ItemResult] = []
     modes = list(modes)
     for name, items in datasets.items():
@@ -97,7 +103,7 @@ def run(
                 savers = [c for c in (encoder, *caches) if c is not None]
                 for c in savers:
                     c.saved_ms = 0
-                resp = service.search(it.query, limit=TOP, kinds=it.kinds, mode=mode)
+                resp = service.search(it.query, limit=max(depth, TOP), kinds=it.kinds, mode=mode)
                 retrieved = ranking(resp)
                 took = resp.took_ms + sum(c.saved_ms for c in savers)
                 out.append(
@@ -109,7 +115,7 @@ def run(
                         query=it.query,
                         gold=gains,
                         retrieved=retrieved,
-                        metrics=score(retrieved, gains),
+                        metrics=score(retrieved, gains, depth),
                         took_ms=took,
                         exact_count=len(resp.exact),
                         rewrites=list(getattr(resp, "rewrites", [])),
@@ -204,7 +210,12 @@ def _fmt(metrics: dict[str, float], c: str) -> str:
 
 
 def to_markdown(summaries: list[Summary]) -> str:
-    cols = COLUMNS + [c for c in ("unjudged@10",) if any(c in s.metrics for s in summaries)]
+    deep = sorted(
+        {c for s in summaries for c in s.metrics if c.startswith("recall@") and c not in COLUMNS},
+        key=lambda c: int(c.split("@")[1]),
+    )
+    extra = [c for c in ("unjudged@10",) if any(c in s.metrics for s in summaries)]
+    cols = COLUMNS[:3] + deep + COLUMNS[3:] + extra
     head = "| 데이터셋 | 유형 | 방식 | 문항 | " + " | ".join(cols) + " |"
     sep = "|" + "---|" * (4 + len(cols))
     rows = []

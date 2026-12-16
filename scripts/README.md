@@ -141,6 +141,7 @@ uv run python -m scripts.sync copy-kure --recreate     # 지우고 처음부터
 - `INDEXES`에 등록하지 않았으므로 일배치(`index`)가 반영하지 않습니다. `law_chunks`가 바뀐 뒤 비교하려면 다시 실행합니다.
 - 질의의 sparse 벡터는 bge-m3로 만들어야 합니다 (KURE-v3는 dense만 냄). 약속은 `core/indexes/search_kure.py`에 있습니다.
 - 모델 파일(약 2.2GB)은 처음 실행할 때 Hugging Face 캐시로 받습니다.
+- 평가: `scripts.eval run … --index search_kure` (질의 dense 는 KURE-v3, sparse 는 bge-m3 질의 임베딩 캐시를 같이 씀). `--depth 40` 을 주면 재정렬 후보 40개 안의 recall@40 도 잽니다 (`eval/README.md`).
 
 ## sync prec — 판례 동기화 (구현 예정)
 

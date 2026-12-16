@@ -13,6 +13,8 @@
   # 평가 실행 (결과: eval/reports/<시각>/report.md, items.jsonl)
   uv run python -m scripts.eval run eval/datasets/expc.jsonl eval/datasets/synth.jsonl
   uv run python -m scripts.eval run eval/datasets/expc.jsonl --modes hybrid,dense,sparse --sample 100
+  # 실험 색인으로 (KURE-v3 dense + bge-m3 sparse, law_chunks_kure3), 재정렬 후보 40개 안의 recall 까지
+  uv run python -m scripts.eval run ... --index search_kure --depth 40
   # 검색은 실행한 날의 현행 법령으로 한다 (과거 시점 검색은 없다)
 
 평가셋 형식은 eval/dataset.py 참고.
@@ -33,8 +35,8 @@ from eval.golden.catalog import LawCatalog, data_snapshot
 from eval.scoring.embed_cache import DEFAULT_PATH as EMBED_CACHE
 from eval.scoring.embed_cache import EmbeddingCache
 from eval.scoring.llm_cache import DEFAULT_PATH as LLM_CACHE
+from eval.scoring.runner import TOP, summarize, to_markdown, write_report
 from eval.scoring.runner import run as run_eval
-from eval.scoring.runner import summarize, to_markdown, write_report
 from lawlens.common.timeutil import today_kst
 from lawlens.core.config import get_settings
 from lawlens.core.database import get_sessionmaker
@@ -51,30 +53,70 @@ def _quiet_logs() -> None:
     logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
+INDEX_NAMES = ("search", "search_kure")
+
+
 @contextmanager
-def _embedding_cache(service: Any, path: Path | None, refresh: bool) -> Iterator[Any]:
-    """질의 임베딩을 검색 방식(hybrid/dense/sparse)끼리, 그리고 다음 실행 때도 다시 쓴다."""
+def _embedding_cache(
+    service: Any, path: Path | None, refresh: bool, index: str = "search"
+) -> Iterator[tuple[Any, Any]]:
+    """질의 임베딩을 검색 방식(hybrid/dense/sparse)끼리, 그리고 다음 실행 때도 다시 쓴다.
+
+    index="search_kure" 면 law_chunks_kure3 를 KURE-v3 dense + bge-m3 sparse 질의로 검색한다.
+    sparse 는 기본 색인과 같은 bge-m3 캐시(sparse_cache)를 거쳐 기본 색인 평가와 같은 값을 쓴다.
+    → (질의 임베딩 캐시, sparse 캐시 또는 None)
+    """
     typer.echo("검색 모델 불러오는 중…")
     searcher = service.searcher  # 모델 로딩 시간이 첫 문항 지연시간에 섞이지 않게 미리 불러온다
     if not isinstance(searcher, HybridSearcher):
-        yield None
+        yield None, None
         return
-    inner = searcher.encoder
-    namespace = f"{SEARCH_INDEX.embedding_model}|max_length={getattr(inner, 'max_length', '')}"
+    original, collection = searcher.encoder, searcher.collection
+    bge_ns = f"{SEARCH_INDEX.embedding_model}|max_length={getattr(original, 'max_length', '')}"
+    sparse_cache = None
+    if index == "search_kure":
+        from lawlens.core.encoder import DenseSparseEncoder, KUREDenseEncoder
+        from lawlens.core.indexes.search_kure import SPEC as KURE
+
+        sparse_cache = EmbeddingCache(original, bge_ns, path, refresh=refresh)
+        dense = KUREDenseEncoder(
+            KURE.embedding_model, dim=KURE.dense_dim, max_length=KURE.max_length
+        )
+        inner: Any = DenseSparseEncoder(dense, sparse_cache)
+        namespace = (
+            f"{KURE.embedding_model}|dim={KURE.dense_dim}|max_length={KURE.max_length}"
+            f"|sparse={bge_ns}"
+        )
+        searcher.collection = KURE.collection
+    else:
+        inner, namespace = original, bge_ns
     cache = EmbeddingCache(inner, namespace, path, refresh=refresh)
     searcher.encoder = cache
     try:
-        yield cache
+        yield cache, sparse_cache
     finally:
-        searcher.encoder = cache.inner
+        searcher.encoder, searcher.collection = original, collection
         cache.close()
         typer.echo(f"질의 임베딩: 캐시 {cache.hits}회, 새로 계산 {cache.misses}회")
+        if sparse_cache is not None:
+            sparse_cache.close()
+            typer.echo(
+                f"  sparse(bge-m3): 캐시 {sparse_cache.hits}회, 새로 계산 {sparse_cache.misses}회"
+            )
 
 
 @app.command()
 def run(
     datasets: list[Path] = typer.Argument(..., help="평가셋 jsonl (여러 개 가능)"),
     modes: str = typer.Option("hybrid,dense,sparse", help="검색 방식 (쉼표로 조합)"),
+    index: str = typer.Option(
+        "search",
+        help="검색할 색인: search (law_chunks, bge-m3) · search_kure (law_chunks_kure3, KURE-v3 dense + bge-m3 sparse)",
+    ),
+    depth: int = typer.Option(
+        TOP,
+        help=f"검색해 올 조문 수 (기본 {TOP}). 40 이면 recall@40 (재정렬 후보 40개 안에 정답이 드는 비율)도 잰다",
+    ),
     sample: int | None = typer.Option(None, help="데이터셋마다 무작위로 이만큼만 (빠른 확인용)"),
     seed: int = typer.Option(0, help="--sample 난수 시드"),
     out: Path = typer.Option(Path("eval/reports"), help="결과 폴더"),
@@ -131,6 +173,10 @@ def run(
 ) -> None:
     """평가셋으로 검색해 Recall@k · MRR · nDCG 등을 계산한다."""
     _quiet_logs()
+    if index not in INDEX_NAMES:
+        raise typer.BadParameter(f"--index 는 {', '.join(INDEX_NAMES)} 중 하나")
+    if depth < TOP:
+        raise typer.BadParameter(f"--depth 는 {TOP} 이상")
     if rerank and rerank_local:
         raise typer.BadParameter("--rerank 와 --rerank-local 은 하나만 쓴다")
     if rerank_model and not rerank:
@@ -228,14 +274,19 @@ def run(
     llms = [c for c in (cached_llm, rerank_llm) if c is not None]
     caches: list[Any] = [*llms, *([scorer] if scorer is not None else [])]
     try:
-        with _embedding_cache(service, None if no_cache else cache, refresh_cache) as embed_cache:
+        with _embedding_cache(service, None if no_cache else cache, refresh_cache, index) as (
+            embed_cache,
+            sparse_cache,
+        ):
             results = run_eval(
                 loaded,
                 service,
                 mode_list,
                 progress=typer.echo,
                 encoder=embed_cache,
-                caches=caches,
+                # 처음 실행 때 KURE 질의 임베딩이 캐시된 bge-m3 sparse 를 쓰면 그 시간도 지연시간에 더한다
+                caches=[*caches, *([sparse_cache] if sparse_cache is not None else [])],
+                depth=depth,
             )
     finally:
         for c in caches:
@@ -244,7 +295,11 @@ def run(
     config: dict[str, Any] = {
         "datasets": {k: len(v) for k, v in loaded.items()},
         "modes": [m.value for m in mode_list],
-        "embedding_model": SEARCH_INDEX.embedding_model,
+        "index": index,
+        "embedding_model": SEARCH_INDEX.embedding_model
+        if index == "search"
+        else "nlpai-lab/KURE-v3 (dense) + BAAI/bge-m3 (sparse)",
+        "depth": depth,
         "sample": sample,
         "seed": seed,
         "searched_on": base_date.isoformat(),  # 이날의 현행 법령으로 검색

@@ -60,11 +60,42 @@ class BGEM3Encoder:
         return self._encode(texts)
 
 
+class DenseOnly(Protocol):
+    dim: int
+
+    def encode_documents(self, texts: list[str]) -> list[list[float]]: ...
+
+    def encode_queries(self, texts: list[str]) -> list[list[float]]: ...
+
+
+class DenseSparseEncoder:
+    """dense 와 sparse 를 다른 모델로 만든다 (예: KURE-v3 dense + bge-m3 sparse, 색인 search_kure).
+
+    sparse 쪽 Encoder 가 함께 내는 dense 는 버린다.
+    """
+
+    def __init__(self, dense: DenseOnly, sparse: Encoder) -> None:
+        self.dense = dense
+        self.sparse = sparse
+        self.dim = dense.dim
+
+    def encode_documents(self, texts: list[str]) -> Encoded:
+        return Encoded(
+            dense=self.dense.encode_documents(texts),
+            sparse=self.sparse.encode_documents(texts).sparse,
+        )
+
+    def encode_queries(self, texts: list[str]) -> Encoded:
+        return Encoded(
+            dense=self.dense.encode_queries(texts), sparse=self.sparse.encode_queries(texts).sparse
+        )
+
+
 class KUREDenseEncoder:
     """KURE-v3 dense 벡터 (sentence-transformers). sparse 는 만들지 않는다.
 
     질의 · 문서 prompt("query: " / "passage: ")는 모델 설정에 있어 encode_query · encode_document 가
-    붙인다. Matryoshka 모델이라 앞 dim 차원만 잘라 정규화한다. GPU 가 있으면 bf16 으로 올린다.
+    붙인다. Matryoshka 모델이라 앞 dim 차원만 잘라 정규화한다. GPU 면 bf16, CPU 면 float32 로 올린다.
     """
 
     def __init__(
@@ -81,7 +112,8 @@ class KUREDenseEncoder:
         self._model: Any = SentenceTransformer(
             model_name,
             device="cuda" if cuda else "cpu",
-            model_kwargs={"dtype": torch.bfloat16} if cuda else {},
+            # CPU 에서는 float32 가 bf16 보다 빠르다 (질의당 약 450ms vs 550ms, 벡터는 거의 같음)
+            model_kwargs={"dtype": torch.bfloat16 if cuda else torch.float32},
             truncate_dim=dim,
         )
         self._model.max_seq_length = max_length
