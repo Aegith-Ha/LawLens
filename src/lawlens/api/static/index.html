@@ -32,10 +32,7 @@ section.block > h2 { font-size: 13px; font-weight: 700; color: var(--muted); mar
 .card.exact .badge.kind { background: transparent; color: var(--exact); border-color: var(--exact-border); font-weight: 700; }
 .law { font-weight: 700; font-size: 16px; }
 .label { font-weight: 600; }
-.crumb { font-size: 12px; color: var(--faint); margin-top: 2px; overflow-wrap: anywhere; }
-.body { margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14.5px; line-height: 1.75; }
 .body.clamp { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
-mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1px; }
 .foot { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
 .foot .sp { flex: 1; }
 .foot .score { font-variant-numeric: tabular-nums; color: var(--faint); }
@@ -65,16 +62,19 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
   animation: shimmer 1.2s infinite; border: 1px solid var(--border); }
 @keyframes shimmer { to { background-position: -200% 0; } }
 
-dialog { width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--border);
-  border-radius: 14px; background: var(--surface); color: var(--text); }
-dialog::backdrop { background: rgba(10,14,20,.45); }
-dialog .dh { position: sticky; top: 0; background: var(--surface); padding: 16px 20px 12px; border-bottom: 1px solid var(--border); display: flex; gap: 12px; align-items: flex-start; }
-dialog .dh h3 { margin: 0; font-size: 17px; }
-dialog .dh .x { margin-left: auto; background: none; border: 0; font-size: 22px; line-height: 1; cursor: pointer; color: var(--muted); padding: 2px 6px; }
-dialog .db { padding: 14px 20px 20px; }
-dl.meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 13px; margin: 0 0 14px; color: var(--muted); }
-dl.meta dt { font-weight: 600; color: var(--text); } dl.meta dd { margin: 0; }
-
+/* 답변 (POST /api/answer) */
+.answer { border-color: var(--accent); margin-bottom: 4px; }
+.answer .ahead { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+.answer .atext { margin-top: 10px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.8; }
+.answer.pending .atext { color: var(--muted); font-size: 13.5px; }
+.answer h4 { margin: 14px 0 6px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.answer details { margin-top: 10px; }
+.answer details summary { cursor: pointer; color: var(--muted); font-size: 12.5px; }
+.answer details .srcs { margin-top: 6px; }
+.answer .more { color: var(--faint); font-size: 12.5px; margin-top: 8px; }
+.answer .ahead .sp { flex: 1; }
+.answer .ahead .linkbtn { font-size: 13px; font-weight: 600; }
+.answer .anote { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 12px; color: var(--faint); }
 @media (max-width: 600px) {
   .opts { gap: 10px 12px; }
   .card { padding: 12px 13px; }
@@ -96,6 +96,7 @@ dl.meta dt { font-weight: 600; color: var(--text); } dl.meta dd { margin: 0; }
     <!-- 사용자 메뉴: 새 화면이 생기면 여기에 추가 -->
     <nav class="menu" aria-label="메뉴">
       <a href="/" aria-current="page">검색</a>
+      <a href="/chat">챗봇</a>
     </nav>
     <div class="side">
       <div class="model" id="model" title="검색 모델(bge-m3) 상태"><span class="dot"></span><span>모델 확인 중</span></div>
@@ -127,6 +128,7 @@ dl.meta dt { font-weight: 600; color: var(--text); } dl.meta dd { margin: 0; }
     </div>
   </div>
 
+  <div id="answer" aria-live="polite"></div>
   <div class="status" id="status" aria-live="polite"></div>
   <div id="out"></div>
 </main>
@@ -142,10 +144,13 @@ dl.meta dt { font-weight: 600; color: var(--text); } dl.meta dd { margin: 0; }
 <script>
 const state = { kinds: new Set(), mode: "hybrid" };
 let inflight = null;
+let timer = null; // 답변을 기다리는 동안 경과 시간 표시
+let answerFlight = null;
+let shown = null; // 지금 답변 카드에 보이는 답변 (챗봇으로 이어 묻기)
+const answers = new Map(); // (질의, 근거 조문) → 답변. 필터 · 개수만 바꿔 상위 조문이 같으면 다시 부르지 않는다
+const ANSWER_KEYS = 10; // 답변 API 에 넘길 상위 조문 키 수 (서버가 ANSWER_SOURCES 개만 근거로 씀)
 let ranks = new Map(); // 조문 키 → 검색 결과 순위 (연결 조문 목록에 "검색 결과 N위" 표시)
 
-const fmtDate = (d) => (d ? d.replaceAll("-", ".") : "");
-const validity = (a) => `시행 ${fmtDate(a.valid_from) || "?"} ~ ${a.valid_to ? fmtDate(a.valid_to) + " (개정 시행 예정)" : "현행"}`;
 
 // 검색어 강조: 2글자 이상 단어, 끝의 흔한 조사는 떼고 찾는다
 const JOSA = /(은|는|이|가|을|를|에|에서|의|로|으로|과|와|도|만|요|어요|아요|해요|줘요)$/;
@@ -286,7 +291,7 @@ function renderEmpty() {
   $("status").innerHTML = "";
   const ex = ["집주인이 전세 보증금을 안 돌려줘요", "민법 제750조", "부당해고 구제 신청", "난민 인정 신청 절차", "개인정보 유출 시 통지 의무"];
   $("out").innerHTML = `<div class="empty"><h1>무엇을 찾고 계신가요?</h1>
-    <p>상황을 문장으로 쓰거나 "법령명 제N조"로 바로 찾을 수 있습니다.</p>
+    <p>상황을 문장으로 쓰거나 "법령명 제N조"로 바로 찾을 수 있습니다. 검색 결과와 함께, 상위 조문을 근거로 인용한 답변이 이어서 나옵니다.</p>
     <p class="asof">지금 시행 중인 법령만 검색합니다. 사건 당시의 법이 적용되는 경우가 있으니, 개정 전 조문은 법제처에서 연혁을 확인해 주세요.</p>
     <div class="examples">${ex.map((e) => `<button type="button" class="chip" data-example="${esc(e)}">${esc(e)}</button>`).join("")}</div></div>`;
 }
@@ -311,8 +316,11 @@ function syncUrl(p) {
   if (url !== location.search) history.pushState(null, "", url);
 }
 
+const clearAnswer = () => { shown = null; answerFlight?.abort(); clearInterval(timer); $("answer").innerHTML = ""; };
+
 async function run(push = true) {
   const p = params();
+  clearAnswer();
   if (!p.query) { renderEmpty(); if (push) syncUrl(p); return; }
   if (push) syncUrl(p);
   document.title = p.query + " - LawLens";
@@ -327,6 +335,7 @@ async function run(push = true) {
     if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : `검색 실패 (${res.status})`);
     render(data);
     watchModel();
+    loadAnswer(p.query, [...data.exact, ...data.results].slice(0, ANSWER_KEYS).map(keyOf));
   } catch (e) {
     if (e.name === "AbortError") return;
     $("status").textContent = "";
@@ -336,30 +345,65 @@ async function run(push = true) {
   }
 }
 
-async function openArticle(id) {
-  $("dlg-title").textContent = "불러오는 중…";
-  $("dlg-crumb").textContent = "";
-  $("dlg-body").innerHTML = "";
-  dlg.showModal();
+// ── 답변 (POST /api/answer) ─────────────────────────────────────────
+// 검색 결과를 먼저 그리고, 그 상위 조문 키를 넘겨 답변을 받는다 (서버가 검색 · 재정렬을 다시 하지 않음)
+
+function renderAnswer(d) {
+  shown = d;
+  const cited = new Set(d.citations.map((s) => s.n));
+  const rest = d.sources.filter((s) => !cited.has(s.n));
+  $("answer").innerHTML = `<section class="card answer" aria-label="답변">
+    <div class="ahead">
+      <span class="badge ai">답변</span>
+      <span>${d.found ? `근거 조문 ${d.citations.length}개 인용` : "근거 조문을 찾지 못함"}</span>
+      <span title="검색 ${(d.search_ms / 1000).toFixed(1)}초 · 답변 ${(d.llm_ms / 1000).toFixed(1)}초">${(d.took_ms / 1000).toFixed(1)}초</span>
+      <span class="sp"></span>
+      <button type="button" class="linkbtn" data-continue title="이 질문과 답변을 챗봇 화면으로 옮겨 이어서 묻습니다">챗봇으로 이어 묻기 →</button>
+    </div>
+    <div class="atext">${citeHtml(d.answer, d.sources)}</div>
+    ${d.citations.length ? `<h4>인용한 근거</h4><ol class="srcs">${d.citations.map(srcItem).join("")}</ol>` : ""}
+    ${rest.length ? `<details><summary>함께 살펴본 조문 ${rest.length}개</summary><ol class="srcs">${rest.map(srcItem).join("")}</ol></details>` : ""}
+    ${d.invalid_citations.length ? `<div class="more">근거에 없는 인용 ${d.invalid_citations.map((n) => `[${n}]`).join("")}은 지웠습니다.</div>` : ""}
+    <div class="anote">${esc(d.notice)}</div>
+  </section>`;
+}
+
+function renderAnswerPending() {
+  const started = Date.now();
+  const paint = () => {
+    const sec = Math.floor((Date.now() - started) / 1000);
+    $("answer").innerHTML = `<section class="card answer pending" aria-busy="true">
+      <div class="ahead"><span class="badge ai">답변</span><span><span class="spin"></span>아래 조문을 근거로 답변을 쓰는 중… ${sec}초</span></div>
+      <div class="atext">보통 10초 안팎 걸립니다. 그동안 검색 결과를 먼저 보세요.</div></section>`;
+  };
+  clearInterval(timer);
+  paint();
+  timer = setInterval(paint, 1000);
+}
+
+async function loadAnswer(question, keys) {
+  if (!keys.length) return;
+  const cacheKey = question + "\n" + keys.join(",");
+  if (answers.has(cacheKey)) { renderAnswer(answers.get(cacheKey)); return; }
+  answerFlight?.abort();
+  answerFlight = new AbortController();
+  renderAnswerPending();
   try {
-    const res = await fetch("/api/articles/" + encodeURIComponent(id));
-    const a = await res.json();
-    if (!res.ok) throw new Error(a.detail || res.status);
-    const label = a.article_no === "0" ? "본문" : `제${a.article_no.replace("의", "조의").replace(/^(\d+)$/, "$1조")}${a.title ? `(${a.title})` : ""}`;
-    $("dlg-title").textContent = `${a.law_name} ${label}`;
-    $("dlg-crumb").textContent = a.path || "";
-    const rows = [
-      ["종류", [a.law_type, a.ministry].filter(Boolean).join(" · ")],
-      ["시행", validity(a).replace(/^시행 /, "")],
-      ["공포", [fmtDate(a.promulgation_date), a.promulgation_no && `제${a.promulgation_no}호`, a.revision_type].filter(Boolean).join(" · ")],
-    ].filter((r) => r[1]);
-    $("dlg-body").innerHTML = `<dl class="meta">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
-      <div class="body">${highlight(a.text, terms($("q").value))}</div>`;
+    const res = await fetch("/api/answer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, keys }), signal: answerFlight.signal });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : `답변 실패 (${res.status})`);
+    clearInterval(timer);
+    answers.set(cacheKey, data);
+    renderAnswer(data);
   } catch (e) {
-    $("dlg-title").textContent = "조문을 불러오지 못했습니다";
-    $("dlg-body").innerHTML = `<div class="notice err">${esc(e.message || e)}</div>`;
+    if (e.name === "AbortError") return; // 새 검색이 시작됨
+    clearInterval(timer);
+    $("answer").innerHTML = `<div class="notice err">답변을 만들지 못했습니다: ${esc(e.message || e)} (검색 결과는 아래에 있습니다)</div>`;
   }
 }
+
+// 조문 전체 보기 (공통 showArticle). 본문에서 검색어를 강조한다
+const openArticle = (id) => showArticle(id, (t) => highlight(t, terms($("q").value)));
 
 const watchModel = () => pollModel((m) => { state.model = m; });
 
@@ -386,6 +430,18 @@ async function init() {
 }
 
 $("form").addEventListener("submit", (e) => { e.preventDefault(); run(); });
+$("answer").addEventListener("click", (e) => {
+  if (e.target.closest("[data-continue]") && shown) {
+    // 이 질문 · 답변으로 새 대화를 만들어 대화 화면에서 잇는다 (기록은 이 브라우저에만)
+    const c = chatStore.create(shown.question);
+    c.messages.push({ role: "user", content: shown.question, at: Date.now() }, botMessage(shown));
+    chatStore.put(c);
+    location.href = "/chat?c=" + encodeURIComponent(c.id);
+    return;
+  }
+  const art = e.target.closest("[data-article]");
+  if (art) openArticle(art.dataset.article);
+});
 $("limit").addEventListener("change", () => { if ($("q").value.trim()) run(); });
 $("kinds").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-v]"); if (!b) return;

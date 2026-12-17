@@ -1,6 +1,7 @@
 """웹 화면. 빌드 없이 api/static/ 의 파일을 그대로 내보낸다.
 
-/ = 사용자 화면(index.html), /admin = 관리자 화면(admin.html). 둘이 같이 쓰는 것은 common.css · common.js.
+/ = 검색 화면(index.html), /chat = 대화 화면(chat.html), /admin = 관리자 화면(admin.html).
+화면들이 같이 쓰는 것은 common.css · common.js.
 """
 
 from pathlib import Path
@@ -22,6 +23,11 @@ def _file(name: str) -> FileResponse:
 @router.get("/")
 def index() -> FileResponse:
     return _file("index.html")
+
+
+@router.get("/chat")
+def chat() -> FileResponse:
+    return _file("chat.html")
 
 
 @router.get("/admin")

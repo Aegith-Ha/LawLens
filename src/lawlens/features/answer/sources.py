@@ -10,9 +10,7 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
-from lawlens.domain.references import article_key
 from lawlens.features.search import repository
-from lawlens.features.search.service import ArticleResult
 
 SEARCH = "search"  # 검색 결과
 DEFINITION = "definition"  # 검색 결과 조문이 속한 법령(시행령이면 상위 법률)의 정의 조항
@@ -23,7 +21,9 @@ KIND_LABEL = {SEARCH: "검색 결과", DEFINITION: "정의 조항", CITED: "인�
 
 @dataclass(frozen=True)
 class SourceLimits:
-    search_chars: int = 6000  # 현행 조문 99%가 2,100자 이하지만, 긴 조문(결격사유 등)은 뒷부분이 핵심일 때가 많다
+    search_chars: int = (
+        6000  # 현행 조문 99%가 2,100자 이하지만, 긴 조문(결격사유 등)은 뒷부분이 핵심일 때가 많다
+    )
     expand_from: int = 3  # 검색 결과 상위 몇 개의 정의 조항 · 인용 조문을 붙일지
     definitions: int = 2
     definition_chars: int = 3000
@@ -71,12 +71,15 @@ def _source(n: int, kind: str, a: dict[str, Any], chars: int) -> Source:
 
 def collect_sources(
     session: Session,
-    results: list[ArticleResult],
+    keys: list[str],
     limits: SourceLimits = DEFAULT_LIMITS,
     today: date | None = None,
 ) -> list[Source]:
-    """검색 결과(이미 상위 몇 개로 자른 것) → 번호 붙은 근거. 현행 조문이 아니면 빠진다."""
-    keys = list(dict.fromkeys(article_key(a.law_id, a.article_no) for a in results))
+    """검색 결과 조문 키(이미 상위 몇 개로 자른 것, 순위 순) → 번호 붙은 근거.
+
+    현행 조문이 아니거나 형식이 틀린 키는 빠진다.
+    """
+    keys = list(dict.fromkeys(keys))
     found = repository.articles_by_key(session, keys, limits.search_chars, today)
     out: list[Source] = []
     for k in keys:

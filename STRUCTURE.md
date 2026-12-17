@@ -56,7 +56,7 @@ LawLens는 기능 단위 구조를 씁니다. API 기능(검색, 답변, Agent)�
 | 비밀값 | `.env`에만 둠. `.env.example`만 커밋 |
 | 로그 | `logging.getLogger(__name__)`만 사용. 설정은 `core/logging_setup.py` 한 곳. 요청 · 응답 본문은 남기지 않음 |
 | 오류 응답 | 모든 오류는 `{"detail", "request_id"}` JSON. 기능 코드는 예외를 던지거나 `HTTPException`만 쓰고 오류 JSON을 직접 만들지 않음 |
-| 웹 화면 | 빌드 없이 `api/static/`의 HTML. 사용자 화면은 `index.html`(`/`), 관리자 화면은 `admin.html`(`/admin`), 둘이 같이 쓰는 색 · 머리글 · 함수는 `common.css` · `common.js`. 커지면 별도 프론트엔드(`web/`)로 분리 |
+| 웹 화면 | 빌드 없이 `api/static/`의 HTML. 사용자 화면은 `index.html`(`/`, 검색) · `chat.html`(`/chat`, 챗봇), 관리자 화면은 `admin.html`(`/admin`), 같이 쓰는 색 · 머리글 · 조문 보기 창 · 답변 인용 표시 · 대화 기록 저장(`chatStore`)은 `common.css` · `common.js`. 커지면 별도 프론트엔드(`web/`)로 분리 |
 | 관리자 기능 | 주소는 `/admin`, API는 `/api/admin/*`(`features/admin/`)에만 둠. 아직 로그인이 없으며, 나중에 이 두 경로에 인증을 붙임 |
 | 이름 | 파일 · 폴더는 snake_case 영문. `analyzer_v2.py`처럼 파일 이름에 버전을 붙이지 않음 |
 | 평가 | `eval/`(평가셋 만들기 `golden/`, 실행 · 채점 `scoring/`). 회차별 결과는 `eval/eval_result/`에 문서로. 평가셋 · 판정 파일은 다시 채점할 수 있게 커밋 |

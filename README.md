@@ -113,7 +113,7 @@ lawlens/
 │   │
 │   ├── api/                    # HTTP 공통
 │   │   ├── health.py           # /health (검색 모델 준비 상태 포함)
-│   │   ├── web.py              # 화면: / → static/index.html (사용자), /admin → static/admin.html (관리자). 빌드 없음
+│   │   ├── web.py              # 화면: / → static/index.html (검색), /chat → static/chat.html (챗봇), /admin → static/admin.html (관리자). 빌드 없음
 │   │   ├── errors.py           # 공통 오류 응답 {"detail", "request_id"}
 │   │   └── middleware.py       # request_id, access 로그
 │   │
@@ -131,10 +131,10 @@ lawlens/
 │   │   │   ├── deps.py         # Milvus · 임베딩 모델(SEARCH_INDEX) · LLM 을 묶은 검색 서비스 (프로세스당 1개)
 │   │   │   └── prompts/        # rewrite.md, rerank.md
 │   │   ├── admin/              # 관리자: 접속량 · 에러 로그(로그 파일) · 배치 내역(batch_run) (/api/admin/*)
-│   │   ├── answer/             # ── Phase 2: 인용 포함 답변 POST /api/answer (검색 기능을 그대로 씀)
+│   │   ├── answer/             # ── Phase 2: 인용 포함 답변 POST /api/answer · 대화 POST /api/chat (검색 기능을 그대로 씀)
 │   │   │   ├── sources.py      # 근거: 검색 상위 조문 + 정의 조항 + 인용하는 조문, 번호 붙이기
-│   │   │   ├── service.py      # 검색 → 근거 → LLM 답변 → [n] 인용 검증
-│   │   │   └── prompts/        # answer.md
+│   │   │   ├── service.py      # 검색 → 근거 → LLM 답변 → [n] 인용 검증, 대화: 후속 질문 바꿔 쓰기 + 직전 인용 조문 이어 붙이기
+│   │   │   └── prompts/        # answer.md, chat.md (대화 덧붙임), condense.md (후속 질문 → 검색 질의)
 │   │   └── agent/              # ── Phase 3: tool-use 루프, Tool 정의, 대화 상태, 안전장치 (예정)
 │   │
 │   └── batch/                  # ── Phase 1: 수집 · 적재 · 색인 (API 쪽과 서로 import 하지 않음)
@@ -393,7 +393,8 @@ Phase 2의 기능을 **Tool**로 노출하고, LLM이 여러 단계로 조사하
   - [ ] 리랭커
   - [x] 인용 포함 답변 생성 + 인용 검증 (인용 번호가 근거에 있는지까지)
   - [x] `/api/answer` API (한 번 묻고 답하기)
-  - [ ] 답변 평가 (법령해석례 회답 · 인용 조문 기준), 대화(후속 질문), 스트리밍, 화면
+  - [x] 검색 화면 답변 카드, 챗봇 화면(`/chat`, 후속 질문 · 기록은 브라우저에 저장)
+  - [ ] 답변 평가 (법령해석례 회답 · 인용 조문 기준), 스트리밍
 - [ ] **Phase 3 – Agent**
   - [ ] Tool 정의 및 Agent 루프
   - [ ] 참조 그래프 탐색
@@ -451,7 +452,10 @@ uv run uvicorn lawlens.main:app    # 검색 서버
 | http://localhost:8000/health | 서버 상태. `"model": "ready"` 가 나오면 검색 가능 |
 
 - 검색 결과 카드의 **연결 조문 N**을 누르면 그 조문이 인용하는 조문, 같은 법령(시행령 · 시행규칙이면 상위 법률)의 정의 조항, 그 조문을 인용하는 조문(같은 법령 → 시행령 · 시행규칙 → 다른 법령 순, 30개까지)이 펼쳐집니다. 검색 결과에도 있는 조문은 "검색 결과 N위"로 표시합니다. 인용 지도(`scripts.sync reference`)를 만든 뒤에 나옵니다. API: `POST /api/related/counts`(조문 키별 수), `GET /api/related/{law_id}/{조문번호}`.
-- **답변 API** `POST /api/answer` `{"question": "..."}`: 검색 상위 조문(기본 6개, `ANSWER_SOURCES`)에 정의 조항과 인용하는 조문을 붙여 LLM(`ANSWER_MODEL`, 비우면 `LLM_MODEL`)에 보내고, 문장마다 `[n]`으로 근거를 단 답변을 돌려줍니다. 근거에 없는 번호는 지우고 `invalid_citations`로 알리며, 인용이 하나도 없으면 `found: false`입니다. 질문마다 답변 LLM 1회에 검색 설정의 바꿔 쓰기 · 재정렬 호출이 더해집니다(Sonnet 재정렬 + 답변 기준 10~20초). 아직 화면은 없습니다.
+- **답변 API** `POST /api/answer` `{"question": "..."}`: 검색 상위 조문(기본 6개, `ANSWER_SOURCES`)에 정의 조항과 인용하는 조문을 붙여 LLM(`ANSWER_MODEL`, 비우면 `LLM_MODEL`)에 보내고, 문장마다 `[n]`으로 근거를 단 답변을 돌려줍니다. 근거에 없는 번호는 지우고 `invalid_citations`로 알리며, 인용이 하나도 없으면 `found: false`입니다. 질문마다 답변 LLM 1회에 검색 설정의 바꿔 쓰기 · 재정렬 호출이 더해집니다(Sonnet 재정렬 + 답변 기준 10~20초). 이미 검색한 결과의 조문 키(`keys`)를 주면 검색 없이 답변 LLM만 부르고, 없으면 검색해서 검색 결과 목록(`search`)도 함께 돌려줍니다.
+- 검색 화면은 검색하면 결과를 먼저 보여 주고, 그 상위 조문 키로 답변을 이어서 받아 결과 위에 답변 카드를 채웁니다(재정렬을 두 번 하지 않음). 답변의 인용 번호나 근거 목록을 누르면 조문 전체가 열립니다. 서버 `.env`에 `ANSWER_MODEL`을 정해 두세요(비우면 `LLM_MODEL`).
+- **대화 API** `POST /api/chat` `{"messages": [{"role": "user"|"assistant", "content": "...", "keys": [...]}, ...]}`: 마지막 메시지가 이번 질문입니다. 대화 기록은 서버에 저장하지 않고 화면(브라우저 localStorage, 최대 50개 대화)이 갖고 있다가 최근 대화를 매번 함께 보냅니다. 이전 대화가 있으면 LLM으로 질문을 대화 없이도 통하는 검색 질의로 바꿔 써서 검색하고(`search_query`), 직전 답변이 인용한 조문(`keys`, 앞 3개)을 근거에 이어 붙입니다. 후속 질문은 LLM 2회라 15~25초 걸립니다.
+- 챗봇 화면 `/chat` (상단 메뉴 **챗봇**): 지난 대화 목록 · 새 대화 · 지우기, 답변의 인용 번호를 누르면 조문 전체가 열립니다. 검색 화면 답변 카드의 **챗봇으로 이어 묻기**로 그 질문과 답변을 챗봇으로 옮길 수 있습니다.
 - 서버가 뜬 직후에는 bge-m3 모델을 불러오느라 검색이 바로 되지 않습니다. `/health` 에서 `ready` 를 확인하고 검색합니다.
 - WSL2 에서 띄우면 Windows 브라우저에서 `localhost:8000` 으로 바로 열립니다. 안 열리면 `--host 0.0.0.0` 을 붙여 실행합니다. 이때는 같은 네트워크의 누구나 관리자 화면(접속 IP · 에러 내용)까지 볼 수 있습니다. 아직 로그인이 없으므로 외부에 공개하기 전에 `/admin` 과 `/api/admin` 에 인증을 붙여야 합니다.
 - `milvus-standalone` 이 계속 꺼지거나 unhealthy 면 `docker logs milvus-standalone` 으로 원인을 확인합니다.

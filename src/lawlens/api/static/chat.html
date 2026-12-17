@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LawLens 법령 챗봇</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f4e8c'/><path d='M9 22l7-12 7 12M11.5 18h9' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="/static/common.css">
+<style>
+.wrap.wide { max-width: 1120px; }
+.chat { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; padding-top: 18px; }
+
+/* 대화 목록 */
+.convs { position: sticky; top: 12px; align-self: start; max-height: calc(100vh - 100px); display: flex; flex-direction: column; gap: 8px; }
+.convs .btn { height: 40px; width: 100%; }
+.convs h2 { font-size: 12.5px; font-weight: 700; color: var(--muted); margin: 8px 2px 0; }
+.convs ul { list-style: none; margin: 0; padding: 0; overflow-y: auto; }
+.convs li { display: flex; align-items: center; border-radius: 8px; }
+.convs li:hover { background: var(--surface-2); }
+.convs li[aria-current=true] { background: var(--accent-soft); }
+.convs li[aria-current=true] .open { color: var(--accent); font-weight: 600; }
+.convs .open { flex: 1; min-width: 0; text-align: left; background: none; border: 0; cursor: pointer; padding: 7px 4px 7px 10px; font-size: 13.5px; }
+.convs .open span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.convs .open small { display: block; color: var(--faint); font-size: 11.5px; }
+.convs .del { flex: none; background: none; border: 0; cursor: pointer; color: var(--faint); font-size: 17px; line-height: 1; padding: 4px 8px; visibility: hidden; }
+.convs li:hover .del, .convs li[aria-current=true] .del, .convs .del:focus-visible { visibility: visible; }
+.convs .del:hover { color: var(--danger); }
+.convs .local { font-size: 11.5px; color: var(--faint); margin: 2px; }
+
+/* 대화 */
+.thread { display: flex; flex-direction: column; min-height: calc(100vh - 100px); }
+.tbar { display: none; }
+#msgs { flex: 1; display: flex; flex-direction: column; gap: 14px; padding-bottom: 16px; }
+.msg.user { align-self: flex-end; max-width: 82%; background: var(--accent); color: var(--accent-text); padding: 9px 14px;
+  border-radius: 14px 14px 4px 14px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
+.msg.bot { align-self: stretch; margin: 0; }
+.msg.bot .ahead { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: 12.5px; color: var(--muted); }
+.msg.bot .atext { margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.8; }
+.msg.bot.pending .atext { color: var(--muted); font-size: 13.5px; }
+.msg.bot h4 { margin: 12px 0 4px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.msg.bot details { margin-top: 8px; }
+.msg.bot details summary { cursor: pointer; color: var(--muted); font-size: 12.5px; }
+.msg.bot details .srcs { margin-top: 6px; }
+.msg.bot .more { color: var(--faint); font-size: 12.5px; margin-top: 8px; }
+.msg.err { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 0; }
+.msg.err .linkbtn { color: inherit; font-weight: 600; }
+
+.intro { text-align: center; padding: 40px 0 10px; color: var(--muted); }
+.intro h1 { font-size: 22px; color: var(--text); margin: 0 0 6px; }
+.intro p { margin: 0 0 16px; }
+.examples { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+.composer { position: sticky; bottom: 0; background: var(--bg); padding: 10px 0 14px; }
+.composer form { display: flex; gap: 8px; align-items: flex-end; }
+.composer textarea {
+  flex: 1; min-width: 0; min-height: 48px; max-height: 200px; resize: none; padding: 12px 14px; font: inherit; font-size: 15px; line-height: 1.5;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+}
+.composer textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+.composer .hint { font-size: 12px; color: var(--faint); margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.composer .hint .sp { flex: 1; }
+footer.wrap { display: none; }
+
+@media (max-width: 760px) {
+  .chat { grid-template-columns: minmax(0, 1fr); padding-top: 10px; }
+  .convs { position: static; max-height: none; }
+  .convs[hidden] { display: none; }
+  .convs ul { max-height: 50vh; }
+  .convs .del { visibility: visible; }
+  .tbar { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 13px; }
+  .tbar .title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+  .msg.user { max-width: 92%; }
+  .thread { min-height: calc(100vh - 140px); }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap wide">
+    <a class="brand" href="/">
+      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor" style="color:var(--accent)"/><path d="M9 22l7-12 7 12M11.5 18h9" stroke="var(--surface)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      LawLens <small>법령 하이브리드 검색</small>
+    </a>
+    <nav class="menu" aria-label="메뉴">
+      <a href="/">검색</a>
+      <a href="/chat" aria-current="page">챗봇</a>
+    </nav>
+    <div class="side">
+      <div class="model" id="model" title="검색 모델(bge-m3) 상태"><span class="dot"></span><span>모델 확인 중</span></div>
+      <a href="/admin">관리자</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap wide chat">
+  <aside class="convs" id="convs" aria-label="대화 목록">
+    <button class="btn" type="button" id="new">+ 새 대화</button>
+    <h2>지난 대화</h2>
+    <ul id="list"></ul>
+    <p class="local">대화 기록은 이 브라우저에만 저장됩니다.</p>
+  </aside>
+
+  <section class="thread" aria-label="대화">
+    <div class="tbar">
+      <button type="button" class="linkbtn" id="toggle" aria-controls="convs" aria-expanded="false">대화 목록</button>
+      <span class="title" id="ttitle"></span>
+      <button type="button" class="linkbtn" id="new2">새 대화</button>
+    </div>
+    <div id="msgs" aria-live="polite"></div>
+    <div class="composer">
+      <form id="form">
+        <textarea id="q" rows="1" maxlength="1000" placeholder="법령에 관해 물어보세요. 이어서 묻는 질문도 앞 대화를 이해합니다." aria-label="질문"></textarea>
+        <button class="btn" id="send" type="submit">보내기</button>
+      </form>
+      <div class="hint"><span>Enter 보내기 · Shift+Enter 줄바꿈</span><span class="sp"></span><span>법률 자문이 아닌 법령 정보입니다. 중요한 판단은 조문 원문과 전문가 확인을 거치세요.</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">법령 데이터: 국가법령정보 공동활용 Open API</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dh"><div><h3 id="dlg-title"></h3><div class="crumb" id="dlg-crumb"></div></div><button class="x" type="button" aria-label="닫기" onclick="dlg.close()">×</button></div>
+  <div class="db" id="dlg-body"></div>
+</dialog>
+
+<script src="/static/common.js"></script>
+<script>
+// 대화 기록은 브라우저(chatStore, localStorage)에 두고, 질문할 때마다 최근 대화를 함께 /api/chat 으로 보낸다
+const SEND_MESSAGES = 9; // 최근 대화 8개(질문 · 답변 4쌍) + 이번 질문. 서버도 최근 8개만 프롬프트에 넣는다
+const EXAMPLES = ["음주운전으로 면허가 취소되면 언제 다시 딸 수 있나요?", "전세 보증금을 못 받고 이사해야 해요", "회사가 해고 예고 없이 해고했어요", "개인정보가 유출되면 회사는 무엇을 해야 하나요?"];
+
+let current = null; // 보고 있는 대화
+let pending = null; // { id: 대화 id, started, ctrl } 답변을 기다리는 대화 (한 번에 하나)
+let failed = null; // { id, message } 마지막 질문이 실패한 대화
+let timer = null;
+
+const fmtWhen = (t) => {
+  const d = new Date(t), now = new Date();
+  return d.toDateString() === now.toDateString()
+    ? d.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })
+    : d.toLocaleDateString("ko-KR", { month: "short", day: "numeric" });
+};
+
+function renderList() {
+  const list = chatStore.all().sort((a, b) => b.updated - a.updated);
+  $("list").innerHTML = list.length
+    ? list.map((c) => `<li${current && c.id === current.id ? ' aria-current="true"' : ""}>
+        <button type="button" class="open" data-open="${esc(c.id)}"><span>${esc(c.title)}</span><small>${fmtWhen(c.updated)} · 질문 ${c.messages.filter((m) => m.role === "user").length}개</small></button>
+        <button type="button" class="del" data-del="${esc(c.id)}" title="대화 지우기" aria-label="${esc(c.title)} 대화 지우기">×</button></li>`).join("")
+    : '<li><small style="color:var(--faint);padding:6px 10px">아직 대화가 없습니다.</small></li>';
+  $("ttitle").textContent = current ? current.title : "새 대화";
+}
+
+function botHtml(m) {
+  const cited = new Set(m.citations.map((s) => s.n));
+  const rest = m.sources.filter((s) => !cited.has(s.n));
+  const query = m.search_query && m.search_query !== m.question ? m.search_query : "";
+  return `<article class="card msg bot">
+    <div class="ahead">
+      <span class="badge ai">답변</span>
+      <span>${m.found ? `근거 조문 ${m.citations.length}개 인용` : "근거 조문을 찾지 못함"}</span>
+      ${m.took_ms ? `<span>${(m.took_ms / 1000).toFixed(1)}초</span>` : ""}
+    </div>
+    <div class="atext">${citeHtml(m.content, m.sources)}</div>
+    ${m.citations.length ? `<h4>인용한 근거</h4><ol class="srcs">${m.citations.map(srcItem).join("")}</ol>` : ""}
+    ${rest.length ? `<details><summary>함께 살펴본 조문 ${rest.length}개</summary><ol class="srcs">${rest.map(srcItem).join("")}</ol></details>` : ""}
+    ${query ? `<div class="more" title="앞 대화를 반영해 바꿔 쓴 검색 질의">검색한 질의: ${esc(query)}</div>` : ""}
+    ${m.invalid_citations && m.invalid_citations.length ? `<div class="more">근거에 없는 인용 ${m.invalid_citations.map((n) => `[${n}]`).join("")}은 지웠습니다.</div>` : ""}
+  </article>`;
+}
+
+function pendingHtml() {
+  const sec = Math.floor((Date.now() - pending.started) / 1000);
+  const follow = pending.followUp;
+  const phase = follow && sec < 6 ? "앞 대화를 반영해 질문을 정리하는 중"
+    : sec < (follow ? 12 : 6) ? "관련 조문을 찾는 중" : "근거 조문으로 답변을 쓰는 중";
+  return `<article class="card msg bot pending" aria-busy="true">
+    <div class="ahead"><span class="badge ai">답변</span><span><span class="spin"></span>${phase}… ${sec}초</span></div>
+    <div class="atext">보통 ${follow ? "15~25" : "10~20"}초 걸립니다.</div></article>`;
+}
+
+function renderThread(scroll = true) {
+  clearInterval(timer);
+  const msgs = current ? current.messages : [];
+  if (!msgs.length) {
+    $("msgs").innerHTML = `<div class="intro"><h1>법령에 관해 물어보세요</h1>
+      <p>답변은 현행 법령 조문을 근거로 하고, 근거 번호를 누르면 조문 전체를 볼 수 있습니다.<br>"그럼 시행령에서는요?"처럼 이어서 물어도 앞 대화를 이해합니다.</p>
+      <div class="examples">${EXAMPLES.map((e) => `<button type="button" class="chip" data-example="${esc(e)}">${esc(e)}</button>`).join("")}</div></div>`;
+    return;
+  }
+  let q = "";
+  let html = msgs.map((m) => {
+    if (m.role === "user") { q = m.content; return `<div class="msg user">${esc(m.content)}</div>`; }
+    return botHtml({ ...m, question: q });
+  }).join("");
+  const last = msgs[msgs.length - 1];
+  const isPending = pending && pending.id === current.id;
+  if (isPending) html += `<div id="pending">${pendingHtml()}</div>`;
+  else if (last.role === "user") {
+    const why = failed && failed.id === current.id ? failed.message : "답변을 받지 못한 질문입니다.";
+    html += `<div class="notice err msg">${esc(why)} <button type="button" class="linkbtn" data-retry>다시 시도</button></div>`;
+  }
+  $("msgs").innerHTML = html;
+  if (isPending) timer = setInterval(() => { const p = $("pending"); if (p) p.innerHTML = pendingHtml(); }, 1000);
+  if (scroll) window.scrollTo({ top: document.body.scrollHeight });
+}
+
+function select(id, push = true) {
+  current = id ? chatStore.get(id) || null : null;
+  const url = current ? "?c=" + encodeURIComponent(current.id) : location.pathname;
+  if (push && url !== location.search) history.pushState(null, "", url);
+  document.title = (current ? current.title + " - " : "") + "LawLens 챗봇";
+  renderList();
+  renderThread();
+  $("send").disabled = !!pending;
+  setDrawer(false);
+}
+
+async function ask(text) {
+  if (pending) return;
+  if (!current) {
+    current = chatStore.create(text);
+    history.pushState(null, "", "?c=" + encodeURIComponent(current.id));
+    document.title = current.title + " - LawLens 챗봇";
+  }
+  if (text) current.messages.push({ role: "user", content: text, at: Date.now() });
+  chatStore.put(current);
+  const conv = current;
+  const sendMsgs = conv.messages.slice(-SEND_MESSAGES).map((m) => ({
+    role: m.role, content: m.content.slice(0, 4000),
+    keys: m.role === "assistant" ? m.citations.map((s) => s.key) : [],
+  }));
+  while (sendMsgs.length && sendMsgs[0].role !== "user") sendMsgs.shift();
+  failed = null;
+  pending = { id: conv.id, started: Date.now(), followUp: sendMsgs.length > 1, ctrl: new AbortController() };
+  $("send").disabled = true;
+  renderList();
+  renderThread();
+  try {
+    const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: sendMsgs }), signal: pending.ctrl.signal });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : `답변 실패 (${res.status})`);
+    const saved = chatStore.get(conv.id); // 기다리는 동안 다른 대화를 봤을 수 있어 저장본에 붙인다
+    if (!saved) return; // 기다리는 동안 지운 대화
+    saved.messages.push(botMessage(data));
+    chatStore.put(saved);
+    if (current && current.id === conv.id) current = saved;
+  } catch (e) {
+    if (e.name === "AbortError") return;
+    failed = { id: conv.id, message: "답변을 만들지 못했습니다: " + (e.message || e) };
+  } finally {
+    pending = null;
+    $("send").disabled = false;
+    renderList();
+    if (current && current.id === conv.id) renderThread();
+  }
+}
+
+function submit() {
+  const text = $("q").value.trim();
+  if (!text || pending) return;
+  $("q").value = "";
+  autosize();
+  ask(text);
+}
+
+function autosize() {
+  const t = $("q");
+  t.style.height = "auto";
+  t.style.height = Math.min(t.scrollHeight + 2, 200) + "px";
+}
+
+function setDrawer(open) {
+  if (window.matchMedia("(max-width: 760px)").matches) {
+    $("convs").hidden = !open;
+    $("toggle").setAttribute("aria-expanded", String(open));
+  } else $("convs").hidden = false;
+}
+
+$("form").addEventListener("submit", (e) => { e.preventDefault(); submit(); });
+$("q").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); }
+});
+$("q").addEventListener("input", autosize);
+for (const b of [$("new"), $("new2")]) b.addEventListener("click", () => { select(null); $("q").focus(); });
+$("toggle").addEventListener("click", () => setDrawer($("convs").hidden));
+$("list").addEventListener("click", (e) => {
+  const del = e.target.closest("[data-del]");
+  if (del) {
+    const c = chatStore.get(del.dataset.del);
+    if (c && confirm(`"${c.title}" 대화를 지울까요?`)) {
+      chatStore.remove(c.id);
+      if (current && current.id === c.id) select(null); else renderList();
+    }
+    return;
+  }
+  const open = e.target.closest("[data-open]");
+  if (open) select(open.dataset.open);
+});
+$("msgs").addEventListener("click", (e) => {
+  const ex = e.target.closest("[data-example]");
+  if (ex) { ask(ex.dataset.example); return; }
+  if (e.target.closest("[data-retry]")) { ask(""); return; }
+  const art = e.target.closest("[data-article]");
+  if (art) showArticle(art.dataset.article);
+});
+dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+window.addEventListener("popstate", () => select(new URLSearchParams(location.search).get("c"), false));
+window.addEventListener("resize", () => { if (!window.matchMedia("(max-width: 760px)").matches) $("convs").hidden = false; });
+// 다른 탭에서 대화가 바뀌면 목록을 새로 그린다
+window.addEventListener("storage", (e) => { if (e.key === chatStore.KEY) { if (current) current = chatStore.get(current.id) || current; renderList(); } });
+
+pollModel();
+select(new URLSearchParams(location.search).get("c"), false);
+$("q").focus();
+</script>
+</body>
+</html>
