@@ -53,7 +53,7 @@ uv run python -m scripts.eval run <평가셋.jsonl> [<평가셋.jsonl> ...] [옵
 | 방식 | 설명 |
 |---|---|
 | `hybrid` | dense + sparse 결과를 RRF로 합침 (검색 화면 기본값) |
-| `dense` | bge-m3 dense 벡터(의미)만 사용 |
+| `dense` | dense 벡터(의미)만 사용 (색인 `search_kure` 는 KURE-v3, `search` 는 bge-m3) |
 | `sparse` | bge-m3 sparse 가중치(키워드)만 사용 |
 
 예시:
@@ -75,7 +75,7 @@ uv run python -m scripts.eval run eval/datasets/expc.jsonl --refresh-cache
 expc: 10/300  경과 0.3분, 남은 시간 약 8.7분
 ```
 
-검색 서버와 같은 bge-m3 모델을 따로 불러오므로 메모리가 2GB 정도 더 필요합니다. 검색 서버가 떠 있어도 함께 돌릴 수 있습니다.
+검색 서버와 같은 임베딩 모델을 따로 불러오므로 메모리가 더 필요합니다(기본 색인 `search` 약 2.5GB, `--index search_kure` 약 7.5GB).
 
 ### 질의 임베딩 캐시
 
@@ -336,7 +336,7 @@ uv run python -m scripts.eval rescore eval/reports/<보고서> ... \
 - `codex` 백엔드도 실행 환경에서 `OPENAI_API_KEY` 등을 빼고, `codex login status` 가 ChatGPT 로그인이 아니면 멈춥니다.
 - 정답 버전: v1(1차 검색 pool) → v2(3-4차) → v3(3-5차) → v4(3-6차) → v5(4차, KURE-v3 결과 판정 보충) → **v6**(4차, KURE · bge-m3 Sonnet 재정렬 결과 판정 보충, 지금 기준). 새 방식을 비교할 때는 `*.v6.judged.{dev,test}.jsonl` 을 씁니다. 버전이 다른 점수끼리는 비교하지 않습니다.
 - 새 재정렬을 돌리면서 바꿔 쓰기는 저장된 응답만 쓰려면 `run --rewrite-offline` 을 붙입니다 (`--llm-offline` 은 재정렬까지 새로 부르지 않음).
-- `--index search_kure`: 실험 색인 `law_chunks_kure3`(KURE-v3 dense + bge-m3 sparse)로 검색합니다. 질의 sparse 는 기본 색인과 같은 bge-m3 캐시 값을 쓰므로 차이는 dense 모델에서만 납니다. 보고서 `config.json` 의 `index` 로 구분합니다.
+- `--index`: 검색할 색인. 기본은 서비스 설정 `SEARCH_INDEX`(기본 `search` = `law_chunks`, bge-m3)이고, `--index search_kure` 면 `law_chunks_kure3`(KURE-v3 dense + bge-m3 sparse)입니다. 질의 sparse 는 두 색인이 같은 bge-m3 캐시 값을 쓰므로 차이는 dense 모델에서만 납니다. 보고서 `config.json` 의 `index` 로 구분합니다. 3차까지의 보고서는 모두 `search` 입니다.
 - `--depth N`(기본 20): 검색해 올 조문 수. 40 이면 `recall@40`(재정렬 후보 40개 안에 정답이 드는 비율) 열이 생깁니다. 검색 후보 수가 limit 에 따라 늘어 상위 10개 순위도 조금 달라질 수 있으므로, 비교는 같은 depth 끼리 합니다.
 
 ### 조정용 · 최종 확인용 분할 — `split`

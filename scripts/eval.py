@@ -13,7 +13,8 @@
   # 평가 실행 (결과: eval/reports/<시각>/report.md, items.jsonl)
   uv run python -m scripts.eval run eval/datasets/expc.jsonl eval/datasets/synth.jsonl
   uv run python -m scripts.eval run eval/datasets/expc.jsonl --modes hybrid,dense,sparse --sample 100
-  # 실험 색인으로 (KURE-v3 dense + bge-m3 sparse, law_chunks_kure3), 재정렬 후보 40개 안의 recall 까지
+  # 색인은 기본이 서비스 설정(SEARCH_INDEX, 기본 search = bge-m3). KURE-v3 색인으로는 --index search_kure
+  # 재정렬 후보 40개 안의 recall 까지
   uv run python -m scripts.eval run ... --index search_kure --depth 40
   # 검색은 실행한 날의 현행 법령으로 한다 (과거 시점 검색은 없다)
 
@@ -57,45 +58,46 @@ INDEX_NAMES = ("search", "search_kure")
 
 
 @contextmanager
-def _embedding_cache(
-    service: Any, path: Path | None, refresh: bool, index: str = "search"
-) -> Iterator[tuple[Any, Any]]:
+def _embedding_cache(service: Any, path: Path | None, refresh: bool) -> Iterator[tuple[Any, Any]]:
     """질의 임베딩을 검색 방식(hybrid/dense/sparse)끼리, 그리고 다음 실행 때도 다시 쓴다.
 
-    index="search_kure" 면 law_chunks_kure3 를 KURE-v3 dense + bge-m3 sparse 질의로 검색한다.
-    sparse 는 기본 색인과 같은 bge-m3 캐시(sparse_cache)를 거쳐 기본 색인 평가와 같은 값을 쓴다.
+    색인이 search_kure 면(인코더가 KURE-v3 dense + bge-m3 sparse) sparse 는 bge-m3 캐시(sparse_cache)를
+    따로 거쳐, 색인 search(bge-m3) 평가와 같은 값을 쓴다.
     → (질의 임베딩 캐시, sparse 캐시 또는 None)
     """
+    from lawlens.core.encoder import DenseSparseEncoder
+
     typer.echo("검색 모델 불러오는 중…")
     searcher = service.searcher  # 모델 로딩 시간이 첫 문항 지연시간에 섞이지 않게 미리 불러온다
     if not isinstance(searcher, HybridSearcher):
         yield None, None
         return
-    original, collection = searcher.encoder, searcher.collection
-    bge_ns = f"{SEARCH_INDEX.embedding_model}|max_length={getattr(original, 'max_length', '')}"
+    original = searcher.encoder
+    kure = original if isinstance(original, DenseSparseEncoder) else None
     sparse_cache = None
-    if index == "search_kure":
-        from lawlens.core.encoder import DenseSparseEncoder, KUREDenseEncoder
+    if kure is not None:
         from lawlens.core.indexes.search_kure import SPEC as KURE
 
-        sparse_cache = EmbeddingCache(original, bge_ns, path, refresh=refresh)
-        dense = KUREDenseEncoder(
-            KURE.embedding_model, dim=KURE.dense_dim, max_length=KURE.max_length
-        )
-        inner: Any = DenseSparseEncoder(dense, sparse_cache)
+        bge = kure.sparse
+        bge_ns = f"{SEARCH_INDEX.embedding_model}|max_length={getattr(bge, 'max_length', '')}"
+        sparse_cache = EmbeddingCache(bge, bge_ns, path, refresh=refresh)
+        kure.sparse = sparse_cache
         namespace = (
             f"{KURE.embedding_model}|dim={KURE.dense_dim}|max_length={KURE.max_length}"
             f"|sparse={bge_ns}"
         )
-        searcher.collection = KURE.collection
     else:
-        inner, namespace = original, bge_ns
-    cache = EmbeddingCache(inner, namespace, path, refresh=refresh)
+        namespace = (
+            f"{SEARCH_INDEX.embedding_model}|max_length={getattr(original, 'max_length', '')}"
+        )
+    cache = EmbeddingCache(original, namespace, path, refresh=refresh)
     searcher.encoder = cache
     try:
         yield cache, sparse_cache
     finally:
-        searcher.encoder, searcher.collection = original, collection
+        searcher.encoder = original
+        if kure is not None and sparse_cache is not None:
+            kure.sparse = sparse_cache.inner
         cache.close()
         typer.echo(f"질의 임베딩: 캐시 {cache.hits}회, 새로 계산 {cache.misses}회")
         if sparse_cache is not None:
@@ -109,9 +111,10 @@ def _embedding_cache(
 def run(
     datasets: list[Path] = typer.Argument(..., help="평가셋 jsonl (여러 개 가능)"),
     modes: str = typer.Option("hybrid,dense,sparse", help="검색 방식 (쉼표로 조합)"),
-    index: str = typer.Option(
-        "search",
-        help="검색할 색인: search (law_chunks, bge-m3) · search_kure (law_chunks_kure3, KURE-v3 dense + bge-m3 sparse)",
+    index: str | None = typer.Option(
+        None,
+        help="검색할 색인: search (law_chunks, bge-m3) · "
+        "search_kure (law_chunks_kure3, KURE-v3 dense + bge-m3 sparse). 기본은 서비스 설정(SEARCH_INDEX)",
     ),
     depth: int = typer.Option(
         TOP,
@@ -173,6 +176,7 @@ def run(
 ) -> None:
     """평가셋으로 검색해 Recall@k · MRR · nDCG 등을 계산한다."""
     _quiet_logs()
+    index = index or get_settings().search_index
     if index not in INDEX_NAMES:
         raise typer.BadParameter(f"--index 는 {', '.join(INDEX_NAMES)} 중 하나")
     if depth < TOP:
@@ -190,7 +194,7 @@ def run(
 
         os.environ["TOKENIZERS_PARALLELISM"] = "false"  # 토크나이저가 코어를 다 쓰지 않게
         torch.set_num_threads(threads)
-    from lawlens.features.search.deps import get_search_service
+    from lawlens.features.search.deps import build_search_service
 
     mode_list = [SearchMode(m.strip()) for m in modes.split(",") if m.strip()]
     base_date = today_kst()
@@ -208,7 +212,7 @@ def run(
         loaded[path.stem] = items
         typer.echo(f"{path.name}: {len(items)}문항")
 
-    service = get_search_service()
+    service = build_search_service(index)
     # .env 의 SEARCH_REWRITE · SEARCH_RERANK 는 검색 서버용이다. 평가는 옵션으로만 켠다
     # (안 그러면 --rerank 없이도 저장본을 거치지 않고 LLM 을 부르고, 보고서에도 안 남는다)
     service.rewriter = None
@@ -274,7 +278,7 @@ def run(
     llms = [c for c in (cached_llm, rerank_llm) if c is not None]
     caches: list[Any] = [*llms, *([scorer] if scorer is not None else [])]
     try:
-        with _embedding_cache(service, None if no_cache else cache, refresh_cache, index) as (
+        with _embedding_cache(service, None if no_cache else cache, refresh_cache) as (
             embed_cache,
             sparse_cache,
         ):

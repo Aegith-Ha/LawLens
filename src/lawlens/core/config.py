@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -26,6 +27,10 @@ class Settings(BaseSettings):
     milvus_db_name: str = "default"
 
     # 임베딩 모델 · 차원은 색인마다 core/indexes/<색인>.py 의 SPEC 에 있다
+    # 검색 서비스가 읽는 색인: search = law_chunks (bge-m3, 기본),
+    # search_kure = law_chunks_kure3 (KURE-v3 dense + bge-m3 sparse, 메모리 약 7.5GB).
+    # 일배치는 둘 다 반영하므로 바꾼 뒤 서버만 다시 띄우면 된다.
+    search_index: Literal["search", "search_kure"] = "search"
 
     # LLM
     llm_provider: str = "openai"

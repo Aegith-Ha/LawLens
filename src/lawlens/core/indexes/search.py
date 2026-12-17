@@ -1,12 +1,14 @@
-"""검색 색인 (features/search 가 읽고 batch/search_index 가 만든다).
+"""검색 색인 law_chunks: 조문 청크 + bge-m3 dense · sparse 벡터 (batch/search_index 가 만든다).
 
-조문 청크 + bge-m3 dense · sparse 벡터. 유효기간(valid_from, valid_to)으로 현행만 거른다.
+유효기간(valid_from, valid_to)으로 현행만 거른다. 필드 · 인덱스는 search_kure(law_chunks_kure3)도 같이 쓴다.
+검색 서비스가 읽는 색인은 설정 SEARCH_INDEX 로 고른다 (기본 search = 이 색인).
 """
 
 from pymilvus import DataType, MilvusClient
 from pymilvus.milvus_client.index import IndexParams
 from pymilvus.orm.schema import CollectionSchema
 
+from lawlens.core.encoder import Encoder
 from lawlens.core.indexes import IndexSpec
 
 SPEC = IndexSpec(
@@ -16,6 +18,14 @@ SPEC = IndexSpec(
     dense_dim=1024,
     max_length=1024,
 )
+
+
+def make_encoder() -> Encoder:
+    """이 색인의 모델 (문서 · 질의 공통). bge-m3 를 메모리에 올리므로 무겁다."""
+    from lawlens.core.encoder import BGEM3Encoder
+
+    return BGEM3Encoder(SPEC.embedding_model, max_length=SPEC.max_length)
+
 
 DENSE_FIELD = "dense_vector"
 SPARSE_FIELD = "sparse_vector"

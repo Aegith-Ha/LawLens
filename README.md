@@ -102,7 +102,7 @@ lawlens/
 │   │   ├── milvus.py           # Milvus 클라이언트
 │   │   ├── indexes/            # Milvus 색인 정의. 색인 하나 = 파일 하나
 │   │   │   ├── search.py       # 검색 색인: 컬렉션 law_chunks, 필드, 임베딩 모델(bge-m3)
-│   │   │   └── search_kure.py  # 실험 색인: law_chunks_kure3 (KURE-v3 dense + bge-m3 sparse)
+│   │   │   └── search_kure.py  # 검색 색인: law_chunks_kure3 (KURE-v3 dense + bge-m3 sparse, SEARCH_INDEX 로 선택)
 │   │   ├── encoder.py          # dense + sparse 벡터 생성 (bge-m3), KURE-v3 dense
 │   │   ├── llm.py              # LLM 클라이언트 추상화 (OpenAI · Anthropic)
 │   │   ├── lawgo/              # 국가법령정보 Open API 클라이언트 (rate limit, retry)
@@ -128,7 +128,7 @@ lawlens/
 │   │   │   ├── rewrite.py      # 질의 바꿔 쓰기 (LLM)
 │   │   │   ├── rerank.py       # 재정렬 (LLM listwise · cross-encoder)
 │   │   │   ├── expand.py       # 인용 조문 · 하위법령 · 판례로 컨텍스트 확장 (예정)
-│   │   │   ├── deps.py         # Milvus · bge-m3 · LLM 을 묶은 검색 서비스 (프로세스당 1개)
+│   │   │   ├── deps.py         # Milvus · 임베딩 모델(SEARCH_INDEX) · LLM 을 묶은 검색 서비스 (프로세스당 1개)
 │   │   │   └── prompts/        # rewrite.md, rerank.md
 │   │   ├── admin/              # 관리자: 접속량 · 에러 로그(로그 파일) · 배치 내역(batch_run) (/api/admin/*)
 │   │   ├── answer/             # ── Phase 2: 인용 포함 답변 (예정). prompts/answer.md
@@ -151,8 +151,9 @@ lawlens/
 │       │   ├── chunker.py      # 조문 단위 청크 + 계층 헤더
 │       │   ├── indexer.py      # SearchIndexer: 청킹 → bge-m3 → law_chunks
 │       │   └── job.py          # PostgreSQL ↔ 이 색인 차이 반영
-│       └── search_kure_index/
-│           └── copy.py         # law_chunks 복사 + dense 만 KURE-v3 → law_chunks_kure3
+│       └── search_kure_index/  # KURE-v3 색인 (청킹 · Indexer 는 search_index 와 같음)
+│           ├── job.py          # PostgreSQL ↔ 이 색인 차이 반영 (KURE-v3 + bge-m3)
+│           └── copy.py         # 처음 만들 때: law_chunks 복사 + dense 만 KURE-v3, 색인 상태도 옮김
 │
 ├── scripts/                    # CLI 진입점 (typer)
 │   ├── sync.py                 # 동기화: law full|daily, index [색인] [--rebuild], copy-kure, prec full|daily
@@ -338,7 +339,7 @@ Phase 2의 기능을 **Tool**로 노출하고, LLM이 여러 단계로 조사하
 | 벡터 DB | **Milvus Standalone v3.0.5** (`milvusdb/milvus:v3.0.5`, Docker Compose: etcd + MinIO + milvus) | dense·sparse 하이브리드 검색과 스칼라 필터를 한 곳에서 처리. 관리 UI는 Attu |
 | Milvus 클라이언트 | **`pymilvus>=3.0.2,<3.1`** | Milvus 3.0.5 릴리스 노트의 호환 Python SDK가 3.0.2. 2.6.x 클라이언트와 섞어 쓰지 않음 |
 | 키워드 검색 | Milvus sparse 벡터 (bge-m3 sparse 또는 Kiwi 기반 BM25) | 별도 검색엔진을 두지 않음 |
-| 임베딩 / 리랭커 | `bge-m3` (실험: KURE-v3 dense, 4차) / Sonnet 재정렬 | 평가 결과로 결정 |
+| 임베딩 / 리랭커 | `bge-m3` (KURE-v3 dense 색인도 유지, 4차 평가에서 더 정확하지만 메모리 약 3배. `SEARCH_INDEX`) / Sonnet 재정렬 | 평가 결과로 결정 |
 | LLM | Claude 등, 설정으로 교체 가능 | `core/llm.py`에서 추상화 |
 | 작업 실행 | 처음에는 CLI 스크립트 + cron → 필요 시 Prefect 등 | |
 | 테스트 / 품질 | pytest, ruff, mypy | |

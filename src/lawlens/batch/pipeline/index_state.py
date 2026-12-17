@@ -83,6 +83,37 @@ class IndexStateRepository:
         self.s.flush()
         return n
 
+    def copy_from(self, source: str) -> int:
+        """다른 색인(source)의 상태로 이 색인의 상태를 바꾼다. 옮긴 행 수.
+
+        다른 색인을 그대로 복사해 만든 색인(예: search → search_kure)이 원본과 같은 버전을
+        반영한 상태에서 출발할 때 쓴다. 복사가 끝나 두 컬렉션이 같을 때만 불러야 한다.
+        """
+        st = IndexStateRow
+        rows = self.s.execute(
+            select(
+                st.version_key, st.content_hash, st.valid_from, st.valid_to, st.indexed_at
+            ).where(st.index_name == source)
+        ).all()
+        self.reset()
+        if rows:
+            self.s.execute(
+                insert(IndexStateRow),
+                [
+                    {
+                        "index_name": self.name,
+                        "version_key": key,
+                        "content_hash": h,
+                        "valid_from": vf,
+                        "valid_to": vt,
+                        "indexed_at": at,
+                    }
+                    for key, h, vf, vt, at in rows
+                ],
+            )
+        self.s.flush()
+        return len(rows)
+
     def migrate_legacy(self) -> int:
         """이전 방식(law_version.indexed_*)의 상태를 이 색인으로 옮긴다. 옮긴 행 수.
 

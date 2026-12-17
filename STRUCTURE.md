@@ -26,7 +26,7 @@ LawLens는 기능 단위 구조를 씁니다. API 기능(검색, 답변, Agent)�
 | `core/indexes/<색인>.py` | Milvus 색인 하나의 약속: 컬렉션 이름, 필드, 임베딩 모델. 만드는 쪽(batch)과 읽는 쪽(features)이 같이 봄 |
 | `batch/pipeline/` | 배치 공통 부품: 수집, 원본 저장, 파싱, 법령 저장소, 색인 상태 · 반영 흐름, 실행 기록 |
 | `batch/<이름>/` | 배치 하나 (`law/sync.py`, `precedent/sync.py`, `reference/build.py` 인용 지도). 실행은 `scripts/sync.py` |
-| `batch/<색인>_index/` | 색인 하나 만들기: 청킹, Indexer, `job.py` (`search_index/` = 검색 색인 law_chunks) |
+| `batch/<색인>_index/` | 색인 하나 만들기: 청킹, Indexer, `job.py` (`search_index/` = law_chunks(bge-m3), `search_kure_index/` = law_chunks_kure3(KURE-v3)) |
 
 ## 법령 데이터와 색인
 

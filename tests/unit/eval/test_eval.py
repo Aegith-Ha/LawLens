@@ -308,3 +308,44 @@ def test_runner_depth_adds_recall_at_depth() -> None:
     assert (deep[0].metrics["recall@20"], deep[0].metrics["recall@40"]) == (0.0, 1.0)
     md = to_markdown(summarize(deep)).splitlines()[0]
     assert md.index("recall@20") < md.index("recall@40") < md.index("hit@10")
+
+
+def test_embedding_cache_for_kure_index_caches_sparse_separately(tmp_path: Path) -> None:
+    """색인 search_kure (KURE dense + bge-m3 sparse): sparse 는 bge-m3 캐시를 따로 거치고, 끝나면 되돌린다."""
+    from types import SimpleNamespace
+
+    from lawlens.core.encoder import DenseSparseEncoder, Encoded
+    from lawlens.features.search.hybrid import HybridSearcher
+    from scripts.eval import _embedding_cache
+
+    class Dense:
+        dim = 2
+
+        def encode_documents(self, texts: list[str]) -> list[list[float]]:
+            raise AssertionError
+
+        def encode_queries(self, texts: list[str]) -> list[list[float]]:
+            return [[1.0, 0.0] for _ in texts]
+
+    class Bge:
+        dim, max_length = 2, 1024
+
+        def encode_documents(self, texts: list[str]) -> Encoded:
+            raise AssertionError
+
+        def encode_queries(self, texts: list[str]) -> Encoded:
+            return Encoded(dense=[[0.0, 1.0] for _ in texts], sparse=[{3: 0.5} for _ in texts])
+
+    bge = Bge()
+    original = DenseSparseEncoder(Dense(), bge)
+    searcher = HybridSearcher(None, original, collection="law_chunks_kure3")  # type: ignore[arg-type]
+    service = SimpleNamespace(searcher=searcher)
+    with _embedding_cache(service, tmp_path / "c.sqlite", False) as (cache, sparse_cache):
+        assert searcher.encoder is cache and sparse_cache is not None
+        assert cache.namespace.startswith("nlpai-lab/KURE-v3|")
+        assert (
+            sparse_cache.namespace == "BAAI/bge-m3|max_length=1024"
+        )  # 색인 search 평가와 같은 캐시
+        got = cache.encode_queries(["q"])
+        assert got.dense == [[1.0, 0.0]] and got.sparse == [{3: 0.5}]
+    assert searcher.encoder is original and original.sparse is bge

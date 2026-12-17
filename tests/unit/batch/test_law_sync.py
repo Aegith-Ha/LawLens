@@ -20,6 +20,7 @@ from lawlens.batch.pipeline.indexer import IndexStats, reconcile
 from lawlens.batch.pipeline.raw_store import DbRawStore, FileRawStore, RawStore, import_files
 from lawlens.batch.pipeline.repositories import LawRepository, SyncStateRepository
 from lawlens.batch.search_index import job as search_job
+from lawlens.batch.search_kure_index import job as kure_job
 from lawlens.common.timeutil import MAX_DATE
 from lawlens.core.config import Settings
 from lawlens.core.database import get_sessionmaker, init_db
@@ -441,3 +442,34 @@ def test_import_files_skips_existing_and_mismatched(env: Env, tmp_path: Path) ->
     assert env.sync.versions_without_raw() == ["2_20270101"]
     assert import_files(files, env.session, Target.EFLAW).skipped == 2
     assert files.exists(Target.EFLAW, "1_20250101")  # 파일은 지우지 않는다
+
+
+def test_kure_index_refuses_to_start_without_state(env: Env) -> None:
+    """search_kure 는 상태가 없으면 반영하지 않는다 (모든 버전을 다시 임베딩하게 되므로)."""
+    two_versions(env)
+    with pytest.raises(RuntimeError, match="copy-kure"):
+        kure_job.run(env.session, env.store, env.indexer)
+    assert env.indexer.take() == []
+    # 일부러 처음부터 만들 때는 --rebuild
+    assert kure_job.run(env.session, env.store, env.indexer, rebuild=True).indexed == 2
+
+
+def test_copied_index_adopts_source_state_and_then_follows_changes(env: Env) -> None:
+    """copy-kure 가 끝나면 search 의 상태를 옮겨 와, 다시 임베딩하지 않고 그 뒤 차이만 반영한다."""
+    env.api.put("1", "20250101", "v1", reg_dt="20261101")
+    env.sync.daily(since=date(2026, 11, 1))
+    search_job.run(env.session, env.store, env.indexer)
+    env.indexer.take()
+
+    kure = IndexStateRepository(env.session, kure_job.NAME)
+    assert kure.copy_from(search_job.NAME) == 1
+    env.session.commit()
+    assert kure_job.run(env.session, env.store, env.indexer).indexed == 0
+    assert env.indexer.take() == []
+
+    # 시행예정 개정 → 두 색인 모두 새 버전 반영 · 직전 버전 유효기간 갱신
+    env.api.put("2", "20270101", "v2", reg_dt="20261102")
+    env.sync.daily(since=date(2026, 11, 2))
+    for job in (search_job, kure_job):
+        stats = job.run(env.session, env.store, env.indexer)
+        assert (stats.indexed, stats.validity_updated) == (1, 1)

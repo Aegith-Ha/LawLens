@@ -1,7 +1,8 @@
 """law_chunks → law_chunks_kure3 복사. 청크 · 필드 · sparse 는 그대로, dense 만 KURE-v3 로 새로 만든다.
 
 - 다시 청킹하지 않고 복사하므로 두 컬렉션의 청크가 같다. 평가 차이가 모델에서만 나온다.
-- 이어 하기: 대상에 이미 있는 chunk_id 는 건너뛴다. 중간에 멈추면 같은 명령을 다시 실행한다.
+- 이어 하기: 대상에 이미 있는 chunk_id 는 다시 임베딩하지 않는다 (유효기간이 다르면 유효기간만 맞춘다).
+  중간에 멈추면 같은 명령을 다시 실행한다. 청크 내용은 chunk_id(버전 · 조문 · 순번)마다 바뀌지 않는다.
 - 끝까지 돌면(limit 없음) 원본에 없는 청크를 대상에서 지워 두 컬렉션을 맞춘다.
 - 원본(law_chunks)은 읽기만 한다.
 """
@@ -36,8 +37,12 @@ class DenseEncoder(Protocol):
 class CopyStats:
     source: int = 0  # 원본에서 읽은 청크
     skipped: int = 0  # 이미 대상에 있어 건너뜀
+    validity_updated: int = 0  # 이미 있지만 유효기간이 달라 유효기간만 맞춤
     copied: int = 0  # 새로 임베딩해 넣음
     removed: int = 0  # 원본에 없어 대상에서 지움
+    state_adopted: int = (
+        0  # 끝까지 돈 뒤 원본 색인에서 옮긴 색인 상태 (버전 수, scripts.sync 가 채움)
+    )
 
 
 def _iter_rows(
@@ -53,9 +58,16 @@ def _iter_rows(
         it.close()
 
 
-def _ids(client: MilvusClient, collection: str) -> set[str]:
+_VALIDITY = ("valid_from", "valid_to")
+
+
+def _validity(client: MilvusClient, collection: str) -> dict[str, tuple[int, int]]:
+    """chunk_id → (valid_from, valid_to)."""
+    fields = ["chunk_id", *_VALIDITY]
     return {
-        r["chunk_id"] for rows in _iter_rows(client, collection, ["chunk_id"], 16384) for r in rows
+        r["chunk_id"]: (r["valid_from"], r["valid_to"])
+        for rows in _iter_rows(client, collection, fields, 16384)
+        for r in rows
     }
 
 
@@ -77,7 +89,7 @@ def copy_with_dense(
     """
     stats = stats or CopyStats()
     created = ensure_collection(client, drop=recreate, spec=SPEC)
-    done = set() if created else _ids(client, SPEC.collection)
+    done = {} if created else _validity(client, SPEC.collection)
     total = client.query(collection_name=SOURCE.collection, filter="", output_fields=["count(*)"])[
         0
     ]["count(*)"]
@@ -96,6 +108,14 @@ def copy_with_dense(
         seen.update(r["chunk_id"] for r in rows)
         todo = [r for r in rows if r["chunk_id"] not in done]
         stats.skipped += len(rows) - len(todo)
+        moved = [
+            {"chunk_id": r["chunk_id"], **{f: r[f] for f in _VALIDITY}}
+            for r in rows
+            if r["chunk_id"] in done and done[r["chunk_id"]] != (r["valid_from"], r["valid_to"])
+        ]
+        if moved:
+            client.upsert(collection_name=SPEC.collection, data=moved, partial_update=True)
+            stats.validity_updated += len(moved)
         if limit is not None:
             todo = todo[: max(limit - stats.copied, 0)]
         if todo:
@@ -120,7 +140,7 @@ def copy_with_dense(
             log.info("limit %d 에 닿아 멈춤 (이어 하려면 다시 실행)", limit)
             return stats
 
-    stale = sorted(done - seen)
+    stale = sorted(done.keys() - seen)
     for i in range(0, len(stale), _DELETE_CHUNK):
         part = stale[i : i + _DELETE_CHUNK]
         client.delete(

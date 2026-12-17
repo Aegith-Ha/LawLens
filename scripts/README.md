@@ -117,9 +117,16 @@ API를 호출하지 않고 PostgreSQL과 각 색인의 차이만 맞춥니다. `
 
 ```bash
 uv run python -m scripts.sync index                    # 모든 색인, 차이만
-uv run python -m scripts.sync index search             # 검색 색인(law_chunks)만
-uv run python -m scripts.sync index search --rebuild   # 검색 색인만 전체 재색인 (청킹 · 임베딩 모델 변경 시)
+uv run python -m scripts.sync index search             # law_chunks (bge-m3)만
+uv run python -m scripts.sync index search_kure        # law_chunks_kure3 (KURE-v3 + bge-m3 sparse)만
+uv run python -m scripts.sync index search --rebuild   # 그 색인만 전체 재색인 (청킹 · 임베딩 모델 변경 시)
 ```
+
+색인은 두 개이고(`search`, `search_kure`), 검색 서비스는 `.env`의 `SEARCH_INDEX`(기본 `search` = bge-m3)로 하나를 읽습니다. 일배치는 둘 다 반영하므로, 설정만 바꾸고 서버를 다시 띄우면 다른 모델로 바꿀 수 있습니다.
+
+- 색인마다 모델을 차례로 올렸다가 내립니다. `search_kure`는 KURE-v3와 bge-m3를 함께 올려 약 7.5GB가 필요합니다.
+- 새로 바뀐 청크는 두 색인에 따로 임베딩합니다 (CPU 에서 KURE-v3 는 bge-m3 보다 느림).
+- `search_kure`는 색인 상태가 하나도 없으면 반영하지 않고 실패합니다. 상태 없이 반영하면 모든 버전을 다시 임베딩하기 때문입니다. 처음에는 `copy-kure`로 만들고, 일부러 처음부터 만들 때만 `index search_kure --rebuild`를 씁니다.
 
 예전 명령 `law reindex`(= `index`), `law reindex --all`(= `index --rebuild`, 모든 색인)도 그대로 됩니다.
 
@@ -127,9 +134,9 @@ uv run python -m scripts.sync index search --rebuild   # 검색 색인만 전체
 
 새 색인 추가: `core/indexes/<색인>.py`(컬렉션 · 필드 · 모델), `batch/<색인>_index/`(청킹 · Indexer · `job.py`의 `build_indexer` · `run`)를 만들고 `scripts/sync.py`의 `INDEXES`에 등록합니다.
 
-## sync copy-kure — 임베딩 모델 비교용 실험 색인
+## sync copy-kure — KURE 색인 처음 만들기
 
-`law_chunks`를 `law_chunks_kure3`로 복사하면서 dense 벡터만 KURE-v3(`nlpai-lab/KURE-v3`, 앞 1,024차원)로 다시 만듭니다. 청크 · 필드 · sparse(bge-m3)는 그대로라 평가 차이가 dense 모델에서만 나옵니다. `law_chunks`는 읽기만 합니다.
+`law_chunks`를 `law_chunks_kure3`로 복사하면서 dense 벡터만 KURE-v3(`nlpai-lab/KURE-v3`, 앞 1,024차원)로 다시 만듭니다. 다시 청킹하지 않고, 청크 · 필드 · sparse(bge-m3)는 그대로라 평가 차이가 dense 모델에서만 나옵니다. `law_chunks`는 읽기만 합니다.
 
 ```bash
 uv run python -m scripts.sync copy-kure --limit 2000   # 시험: 2,000개만
@@ -137,11 +144,11 @@ uv run python -m scripts.sync copy-kure                # 전체 (RTX 5070 에서
 uv run python -m scripts.sync copy-kure --recreate     # 지우고 처음부터
 ```
 
-- 이미 넣은 청크는 건너뛰고, 끝까지 돌면 원본에 없는 청크를 지웁니다.
-- `INDEXES`에 등록하지 않았으므로 일배치(`index`)가 반영하지 않습니다. `law_chunks`가 바뀐 뒤 비교하려면 다시 실행합니다.
+- 이미 넣은 청크는 다시 임베딩하지 않고(유효기간이 다르면 유효기간만 맞춤), 끝까지 돌면 원본에 없는 청크를 지웁니다.
+- 끝까지 돌면(`--limit` 없음) 두 컬렉션이 같아지므로 `search_kure`의 색인 상태를 `search`의 상태로 맞춥니다. 그 뒤로는 일배치(`index`)가 두 색인을 따로 반영합니다. 일배치와 동시에 돌리지 않습니다.
 - 질의의 sparse 벡터는 bge-m3로 만들어야 합니다 (KURE-v3는 dense만 냄). 약속은 `core/indexes/search_kure.py`에 있습니다.
 - 모델 파일(약 2.2GB)은 처음 실행할 때 Hugging Face 캐시로 받습니다.
-- 평가: `scripts.eval run … --index search_kure` (질의 dense 는 KURE-v3, sparse 는 bge-m3 질의 임베딩 캐시를 같이 씀). `--depth 40` 을 주면 재정렬 후보 40개 안의 recall@40 도 잽니다 (`eval/README.md`).
+- 평가: `scripts.eval run`은 기본으로 `SEARCH_INDEX`의 색인을 씁니다. KURE 색인은 `--index search_kure` (질의 sparse 는 두 색인이 같은 bge-m3 질의 임베딩 캐시를 씀). `--depth 40` 을 주면 재정렬 후보 40개 안의 recall@40 도 잽니다 (`eval/README.md`).
 
 ## sync prec — 판례 동기화 (구현 예정)
 
@@ -170,11 +177,11 @@ uv run python -m scripts.ingest --target prec --query 손해배상 --max-pages 1
 
 ## init_milvus.py — Milvus collection 생성
 
-`law_chunks` collection과 인덱스를 만듭니다. `sync.py`도 실행할 때 없으면 자동으로 만들기 때문에, 보통은 스키마를 바꿨을 때만 `--drop`과 함께 씁니다.
+`law_chunks` · `law_chunks_kure3` collection과 인덱스를 만듭니다. `sync.py`도 실행할 때 없으면 자동으로 만들기 때문에, 보통은 스키마를 바꿨을 때만 `--drop`과 함께 씁니다.
 
 ```bash
 uv run python -m scripts.init_milvus
-uv run python -m scripts.init_milvus --drop   # 기존 collection 삭제 후 재생성 → 이후 sync index search --rebuild (원본이 모두 있어야 함)
+uv run python -m scripts.init_milvus --drop   # 두 collection 모두 삭제 후 재생성 → 이후 sync index search --rebuild, copy-kure (원본이 모두 있어야 함)
 ```
 
 ---

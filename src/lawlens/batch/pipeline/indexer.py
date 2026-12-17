@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 
 from lawlens.batch.pipeline.index_state import IndexStateRepository
 from lawlens.batch.pipeline.raw_store import RawStore
+from lawlens.batch.pipeline.repositories import LawRepository
 from lawlens.batch.pipeline.statute_parser import parse_law
 from lawlens.core.lawgo.targets import Target
 from lawlens.domain.statute import LawVersion
@@ -39,6 +40,19 @@ class IndexStats:
     indexed: int = 0  # 재색인 (재임베딩)
     validity_updated: int = 0  # 유효기간만 갱신
     deleted: int = 0  # 색인에서 지움
+
+
+def check_raw_for_rebuild(session: Session, store: RawStore) -> None:
+    """전체 재색인 전에, 원본이 없는 버전이 있으면 시작하지 않는다.
+
+    색인 상태를 지운 뒤 중간에 멈추면 무엇을 반영했는지 알 수 없게 되기 때문이다.
+    """
+    missing = LawRepository(session).all_version_keys() - set(store.iter_ids(Target.EFLAW))
+    if missing:
+        raise RuntimeError(
+            f"원본이 없는 법령 버전이 {len(missing)}개라 전체 재색인을 시작하지 않습니다. "
+            "먼저 scripts.sync law import-raw 또는 law fill-raw 로 원본을 채우세요."
+        )
 
 
 def reconcile(

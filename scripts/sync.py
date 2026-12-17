@@ -10,9 +10,10 @@
   uv run python -m scripts.sync reference                # 인용 지도 (조문 → 조문 인용, reference 테이블) 다시 만들기
 
   uv run python -m scripts.sync index                    # 모든 색인: PostgreSQL ↔ Milvus 차이만 반영
-  uv run python -m scripts.sync index search             # 검색 색인(law_chunks)만
-  uv run python -m scripts.sync index search --rebuild   # 검색 색인만 전체 재색인 (청킹 · 모델 변경 시)
-  uv run python -m scripts.sync copy-kure                # 실험 색인 law_chunks_kure3 (law_chunks 복사 + KURE-v3 dense)
+  uv run python -m scripts.sync index search             # 검색 색인 law_chunks (bge-m3)만
+  uv run python -m scripts.sync index search_kure        # 검색 색인 law_chunks_kure3 (KURE-v3)만
+  uv run python -m scripts.sync index search --rebuild   # 그 색인만 전체 재색인 (청킹 · 모델 변경 시)
+  uv run python -m scripts.sync copy-kure                # law_chunks 를 law_chunks_kure3 로 복사 (dense 만 KURE-v3) + 색인 상태 맞춤
 
   uv run python -m scripts.sync prec full|daily          # 판례 (아직 구현 전)
 
@@ -25,6 +26,7 @@ law full · daily · fill-raw 는 끝나면 인용 지도를 다시 만들고(Po
 색인은 INDEXES 에 등록한다. 색인마다 batch/<색인>_index/job.py 에 build_indexer() · run() 이 있다.
 """
 
+import gc
 import logging
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -40,6 +42,7 @@ from lawlens.batch.pipeline.raw_store import DbRawStore, FileRawStore, ImportSta
 from lawlens.batch.pipeline.run_log import record_run
 from lawlens.batch.reference.build import REFERENCE_JOB, ReferenceStats, build_references
 from lawlens.batch.search_index import job as search_index_job
+from lawlens.batch.search_kure_index import job as search_kure_index_job
 from lawlens.common.timeutil import parse_yyyymmdd, today_kst
 from lawlens.core.config import get_settings
 from lawlens.core.database import get_sessionmaker, init_db
@@ -50,6 +53,7 @@ from lawlens.core.logging_setup import setup_logging
 # 색인 이름 → 그 색인의 job 모듈 (build_indexer, run)
 INDEXES: dict[str, ModuleType] = {
     search_index_job.NAME: search_index_job,
+    search_kure_index_job.NAME: search_kure_index_job,
 }
 
 app = typer.Typer(add_completion=False, no_args_is_help=True)
@@ -90,6 +94,7 @@ def _run_indexes(names: list[str] | None = None, rebuild: bool = False) -> None:
     for name in names or list(INDEXES):
         job = INDEXES[name]
         stats = IndexStats()
+        indexer = None
         try:
             with record_run(maker, f"index_{name}", {"rebuild": rebuild}) as run:
                 run.stats = stats
@@ -100,6 +105,10 @@ def _run_indexes(names: list[str] | None = None, rebuild: bool = False) -> None:
         except Exception:  # 로그와 실행 기록은 record_run 이 남긴다
             typer.echo(f"색인 {name} 실패 (logs/batch 또는 관리자 화면의 배치 내역 참고)", err=True)
             failed.append(name)
+        finally:
+            # 다음 색인의 모델을 올리기 전에 이 색인의 모델을 내린다 (색인마다 수 GB)
+            del indexer
+            gc.collect()
     if failed:
         raise typer.Exit(1)
 
@@ -242,13 +251,16 @@ def copy_kure(
     recreate: bool = typer.Option(False, help="law_chunks_kure3 를 지우고 처음부터"),
     batch_size: int = typer.Option(1000, help="원본에서 한 번에 읽을 청크 수"),
 ) -> None:
-    """검색 색인 실험: law_chunks 를 law_chunks_kure3 로 복사하고 dense 만 KURE-v3 로 다시 임베딩한다.
+    """law_chunks 를 law_chunks_kure3 로 복사하고 dense 만 KURE-v3 로 다시 임베딩한다.
 
-    일배치(index)는 이 색인을 반영하지 않는다. 중간에 멈추면 같은 명령으로 이어서 한다.
+    다시 청킹하지 않고 search_kure 색인을 처음 만들 때 쓴다. 중간에 멈추면 같은 명령으로 이어서 한다.
+    끝까지 돌면(--limit 없음) 두 컬렉션이 같아지므로, search_kure 의 색인 상태를 search 의 상태로
+    맞춘다. 그 뒤로는 일배치(index)가 두 색인을 따로 반영한다. 일배치와 동시에 돌리지 않는다.
     """
+    from lawlens.batch.pipeline.index_state import IndexStateRepository
     from lawlens.batch.search_kure_index.copy import CopyStats, copy_with_dense
     from lawlens.core.encoder import KUREDenseEncoder
-    from lawlens.core.indexes.search_kure import SPEC
+    from lawlens.core.indexes.search_kure import SOURCE, SPEC
     from lawlens.core.milvus import get_milvus_client
 
     setup_logging("batch", name="index_search_kure")
@@ -268,6 +280,12 @@ def copy_kure(
             recreate=recreate,
             stats=stats,
         )
+        if limit is None:
+            with get_sessionmaker()() as session:
+                adopted = IndexStateRepository(session, SPEC.name).copy_from(SOURCE.name)
+                session.commit()
+            stats.state_adopted = adopted
+            typer.echo(f"색인 상태: {SOURCE.name} 의 {adopted}개 버전을 {SPEC.name} 로 옮김")
     typer.echo(stats)
 
 

@@ -12,6 +12,15 @@ def _row(chunk_id: str) -> dict[str, Any]:
     return row
 
 
+def _target(chunk_id: str, valid_to: int = 99991231) -> dict[str, Any]:
+    return {
+        "chunk_id": chunk_id,
+        "dense_vector": [1.0],
+        "valid_from": 20260101,
+        "valid_to": valid_to,
+    }
+
+
 class _Iter:
     def __init__(self, rows: list[dict[str, Any]], fields: list[str], size: int) -> None:
         self.rows = [{f: r[f] for f in fields} for r in rows]
@@ -64,6 +73,14 @@ class FakeMilvus:
             r for r in self.data[collection_name] if r["chunk_id"] not in ids
         ]
 
+    def upsert(
+        self, collection_name: str, data: list[dict[str, Any]], partial_update: bool
+    ) -> None:
+        assert collection_name == SPEC.collection and partial_update
+        new = {d["chunk_id"]: d for d in data}
+        for r in self.data[collection_name]:
+            r.update(new.get(r["chunk_id"], {}))
+
     def flush(self, collection_name: str) -> None:
         pass
 
@@ -89,7 +106,7 @@ def test_copy_replaces_only_dense() -> None:
 
 
 def test_copy_resumes_and_removes_stale() -> None:
-    target = [{"chunk_id": "a", "dense_vector": [1.0]}, {"chunk_id": "old", "dense_vector": [1.0]}]
+    target = [_target("a"), _target("old")]
     client = FakeMilvus([_row("a"), _row("b")], target)
     enc = FakeEncoder()
     stats = copy_with_dense(client, enc)  # type: ignore[arg-type]
@@ -101,8 +118,20 @@ def test_copy_resumes_and_removes_stale() -> None:
 
 
 def test_copy_limit_stops_without_removing() -> None:
-    client = FakeMilvus([_row("a"), _row("b"), _row("c")], [{"chunk_id": "old"}])
+    client = FakeMilvus([_row("a"), _row("b"), _row("c")], [_target("old")])
     stats = copy_with_dense(client, FakeEncoder(), batch_size=1, limit=1)  # type: ignore[arg-type]
 
     assert stats.copied == 1
     assert client.deleted == []  # 끝까지 읽지 않았으면 지우지 않는다
+
+
+def test_copy_syncs_validity_of_existing_chunks_without_reembedding() -> None:
+    # 원본에서 유효기간만 바뀐 청크 (일배치의 update_validity) → 대상도 유효기간만 맞춘다
+    client = FakeMilvus([_row("a"), _row("b")], [_target("a", valid_to=20261231), _target("b")])
+    enc = FakeEncoder()
+    stats = copy_with_dense(client, enc)  # type: ignore[arg-type]
+
+    assert enc.seen == []
+    out = {r["chunk_id"]: r for r in client.data[SPEC.collection]}
+    assert out["a"]["valid_to"] == 99991231 and out["a"]["dense_vector"] == [1.0]
+    assert (stats.copied, stats.skipped, stats.validity_updated) == (0, 2, 1)
