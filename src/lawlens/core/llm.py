@@ -169,15 +169,18 @@ class AnthropicLLM:
         return text
 
 
-def make_llm(model: str, reasoning_effort: str | None = None) -> LLM:
+def make_llm(
+    model: str, reasoning_effort: str | None = None, timeout: int = _CLAUDE_CODE_TIMEOUT
+) -> LLM:
     """모델 이름으로 제공사를 정해 만든다.
 
     claude-code:<모델> 은 Claude Code CLI (구독, API 키 안 씀), claude-* 는 anthropic, 나머지는 openai.
+    timeout 은 claude-code 일 때 CLI 제한 시간(초).
     """
     if model.startswith("claude-code:"):
         from lawlens.core.claude_code import ClaudeCodeLLM
 
-        return ClaudeCodeLLM(model.split(":", 1)[1], timeout=_CLAUDE_CODE_TIMEOUT)
+        return ClaudeCodeLLM(model.split(":", 1)[1], timeout=timeout)
     s = get_settings()
     if model.startswith("claude"):
         key = s.anthropic_api_key.get_secret_value() if s.anthropic_api_key else None

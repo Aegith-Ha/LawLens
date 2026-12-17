@@ -154,9 +154,9 @@ def _label(article_no: str, title: str | None) -> str:
 
 
 def _articles(
-    session: Session, keys: Iterable[str], today: date, text: bool = True
+    session: Session, keys: Iterable[str], today: date, chars: int | None = SNIPPET
 ) -> dict[str, dict[str, Any]]:
-    """조문 키 → 현행 조문 정보 (현행에 없는 키는 빠짐). text=False 면 본문은 안 읽는다."""
+    """조문 키 → 현행 조문 정보 (현행에 없는 키는 빠짐). 본문은 앞 chars 자, None 이면 안 읽는다."""
     pairs = {p for k in keys if (p := split_article_key(k))}
     if not pairs:
         return {}
@@ -168,9 +168,10 @@ def _articles(
         ArticleRow.article_no,
         ArticleRow.title,
         ArticleRow.seq,
+        LawVersionRow.valid_to,
     ]
-    if text:
-        cols.append(func.substr(ArticleRow.text, 1, SNIPPET))
+    if chars is not None:
+        cols.append(func.substr(ArticleRow.text, 1, chars))
     q = (
         select(*cols)
         .join(ArticleRow, ArticleRow.version_key == LawVersionRow.version_key)
@@ -183,7 +184,7 @@ def _articles(
     )
     out: dict[str, dict[str, Any]] = {}
     for row in session.execute(q):
-        law_id, name, law_type, article_id, no, title, seq = row[:7]
+        law_id, name, law_type, article_id, no, title, seq, valid_to = row[:8]
         if (law_id, no) not in pairs:  # 법령 × 조문번호로 넓게 읽어서 걸러 낸다 (튜플 IN 은 느림)
             continue
         key = article_key(law_id, no)
@@ -196,14 +197,15 @@ def _articles(
             "article_no": no,
             "label": _label(no, title),
             "seq": seq,
+            "valid_to": None if valid_to == MAX_DATE else valid_to,
         }
-        if text:
-            out[key]["text"] = row[7]
+        if chars is not None:
+            out[key]["text"] = row[8]
     return out
 
 
 def _public(a: dict[str, Any], **extra: Any) -> dict[str, Any]:
-    return {k: v for k, v in a.items() if k != "seq"} | extra
+    return {k: v for k, v in a.items() if k not in ("seq", "valid_to")} | extra
 
 
 def get_related(
@@ -240,7 +242,7 @@ def get_related(
         g = 0 if a["law_id"] == law_id else 1 if normalize_law_name(a["law_name"]) in family else 2
         return (g, a["law_name"], a["seq"])
 
-    by = sorted(_articles(session, citing, today, text=False).values(), key=group)
+    by = sorted(_articles(session, citing, today, chars=None).values(), key=group)
     shown = _articles(session, [a["key"] for a in by[:limit]], today)
     return {
         "key": key,
@@ -249,3 +251,42 @@ def get_related(
         "cited_by": [_public(shown[a["key"]]) for a in by[:limit] if a["key"] in shown],
         "cited_by_total": len(by),
     }
+
+
+# ── 답변 근거 (features/answer) ──────────────────────────────────────
+
+
+def articles_by_key(
+    session: Session, keys: Iterable[str], chars: int, today: date | None = None
+) -> dict[str, dict[str, Any]]:
+    """조문 키 → 현행 조문 (key, article_id, law_id, law_name, law_type, article_no, label,
+    valid_to = 시행예정 개정으로 바뀌는 날 또는 None, text = 본문 앞 chars 자). 현행에 없는 키는 빠짐."""
+    return {
+        k: {kk: v for kk, v in a.items() if kk != "seq"}
+        for k, a in _articles(session, keys, today or today_kst(), chars=chars).items()
+    }
+
+
+def definition_keys(
+    session: Session, keys: Iterable[str], today: date | None = None
+) -> dict[str, list[str]]:
+    """조문 키 → 볼 만한 정의 조항 키 (자기 법령 → 상위 법률 순)."""
+    return _definitions(session, keys, today or today_kst())
+
+
+def cited_keys(session: Session, keys: Iterable[str]) -> dict[str, list[str]]:
+    """조문 키 → 그 조문이 인용하는 조문 키 (본문에 나온 순서, 인용 지도)."""
+    keys = list(keys)
+    out: dict[str, list[str]] = {k: [] for k in keys}
+    if not keys:
+        return out
+    ref = ReferenceRow
+    q = (
+        select(ref.from_id, ref.to_id)
+        .where(ref.from_type == REF_ARTICLE, ref.from_id.in_(keys), ref.to_id.is_not(None))
+        .order_by(ref.id)
+    )
+    for src, dst in session.execute(q):
+        if dst is not None and dst not in out[src]:
+            out[src].append(dst)
+    return out

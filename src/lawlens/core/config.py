@@ -45,6 +45,9 @@ class Settings(BaseSettings):
     # claude-sonnet-5-5 = Anthropic API (유료)
     search_rerank_model: str | None = None
     search_rerank_top: int = 20
+    # 답변(/api/answer) 모델. 비우면 LLM_MODEL. claude-code:sonnet = Claude Code CLI (구독, API 키 안 씀)
+    answer_model: str | None = None
+    answer_sources: int = 6  # 답변 근거로 쓸 검색 결과 조문 수 (+ 정의 조항 · 인용 조문)
     openai_api_key: SecretStr | None = None
 
     # 로그 (core/logging_setup.py). logs/api/app · access-YYYY-MM-DD.log, logs/batch/<배치>-YYYY-MM-DD.log
