@@ -33,7 +33,9 @@ class Settings(BaseSettings):
     search_index: Literal["search", "search_kure"] = "search"
 
     # LLM
-    llm_provider: str = "openai"
+    llm_provider: str = (
+        "openai"  # openai | anthropic (API 키) | claude-code (구독 CLI, LLM_MODEL=sonnet)
+    )
     llm_model: str = "gpt-5.4-mini"
     llm_reasoning_effort: str | None = None  # none|minimal|low|medium|high, 비우면 모델 기본값
     anthropic_api_key: SecretStr | None = None

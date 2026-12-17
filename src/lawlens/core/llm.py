@@ -3,7 +3,8 @@
     from lawlens.core.llm import get_llm
     text = get_llm().complete(system="...", user="...")
 
-제공사와 모델은 .env 의 LLM_PROVIDER · LLM_MODEL 로 고른다. 현재 구현: openai, anthropic.
+제공사와 모델은 .env 의 LLM_PROVIDER · LLM_MODEL 로 고른다. 현재 구현: openai, anthropic (API 키),
+claude-code (Claude Code CLI, 구독 로그인. API 키를 쓰지 않는다. LLM_MODEL=sonnet 처럼 CLI 모델 이름).
 """
 
 from functools import lru_cache
@@ -199,4 +200,8 @@ def get_llm() -> LLM:
     if s.llm_provider == "anthropic":
         key = s.anthropic_api_key.get_secret_value() if s.anthropic_api_key else None
         return AnthropicLLM(s.llm_model, api_key=key, reasoning_effort=s.llm_reasoning_effort)
-    raise LLMError(f"지원하지 않는 LLM_PROVIDER: {s.llm_provider!r} (현재: openai, anthropic)")
+    if s.llm_provider == "claude-code":
+        return make_llm(f"claude-code:{s.llm_model}")
+    raise LLMError(
+        f"지원하지 않는 LLM_PROVIDER: {s.llm_provider!r} (현재: openai, anthropic, claude-code)"
+    )

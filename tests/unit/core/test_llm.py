@@ -4,7 +4,7 @@ from typing import Any
 import pytest
 
 from lawlens.core.claude_code import ClaudeCodeLLM
-from lawlens.core.llm import AnthropicLLM, LLMError, OpenAILLM, make_llm
+from lawlens.core.llm import AnthropicLLM, LLMError, OpenAILLM, get_llm, make_llm
 
 
 class FakeResponses:
@@ -112,3 +112,17 @@ def test_sonnet_5_5_none_effort_does_not_send_disabled_thinking() -> None:
 def test_make_llm_claude_code_prefix_uses_cli() -> None:
     llm = make_llm("claude-code:sonnet")
     assert isinstance(llm, ClaudeCodeLLM) and llm.model == "claude-code:sonnet"
+
+
+def test_get_llm_claude_code_provider_uses_cli(monkeypatch: pytest.MonkeyPatch) -> None:
+    """LLM_PROVIDER=claude-code: 바꿔 쓰기 등 기본 LLM 도 API 키 없이 Claude Code CLI 로."""
+    from lawlens.core import llm as llm_mod
+
+    settings = SimpleNamespace(llm_provider="claude-code", llm_model="sonnet")
+    monkeypatch.setattr(llm_mod, "get_settings", lambda: settings)
+    get_llm.cache_clear()
+    try:
+        got = get_llm()
+        assert isinstance(got, ClaudeCodeLLM) and got.model == "claude-code:sonnet"
+    finally:
+        get_llm.cache_clear()
