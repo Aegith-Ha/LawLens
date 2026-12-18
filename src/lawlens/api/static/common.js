@@ -47,7 +47,7 @@ async function showArticle(id, mark = esc) {
   }
 }
 
-const KIND_NAME = { search: "검색 결과", definition: "정의 조항", cited: "인용된 조문" };
+const KIND_NAME = { search: "검색 결과", definition: "정의 조항", cited: "인용된 조문", citing: "이 조문을 인용" };
 
 // 답변의 [n] → 누르면 그 근거 조문 전체를 여는 번호 (data-article)
 function citeHtml(text, sources) {
@@ -99,5 +99,7 @@ function botMessage(d) {
     role: "assistant", content: d.answer, found: d.found, at: Date.now(),
     citations: d.citations.map(slim), sources: d.sources.map(slim),
     invalid_citations: d.invalid_citations || [], search_query: d.search_query || "", took_ms: d.took_ms,
+    // 에이전트 답변: 도구를 부른 단계 ("검색: …", "조문 읽기: …")
+    ...(d.steps ? { mode: "agent", steps: d.steps.map((s) => s.label), seen: d.seen } : {}),
   };
 }

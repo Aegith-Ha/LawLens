@@ -11,7 +11,7 @@ LawLens는 기능 단위 구조를 씁니다. API 기능(검색, 답변, Agent)�
 ```
 
 - 화살표 방향으로만 import 합니다. `core`가 `features`를 import 하거나, 기능끼리 서로 import 하는 것은 금지입니다.
-- 예외: 답변 · Agent 기능은 검색 기능 위에 올라가므로 `features/answer` · `features/agent` → `features/search` 한 방향만 허용합니다. 검색은 이 기능들을 import 하지 않습니다.
+- 예외: 답변 · Agent 기능은 검색 기능 위에 올라가므로 `features/answer` · `features/agent` → `features/search`, Agent 는 답변의 인용 검증 · 대화 형식도 쓰므로 `features/agent` → `features/answer` 를 허용합니다 (모두 한 방향). 검색은 이 기능들을, 답변은 Agent 를 import 하지 않습니다.
 - **API 쪽(`features`, `api`)과 배치 쪽(`batch`)은 서로 import 하지 않습니다.** 둘이 같이 쓰는 것은 `core`, `domain`, `common`뿐입니다 (Milvus 스키마, 테이블 정의, 설정 등).
 - 두 기능이 같은 코드를 쓰게 되면 API 쪽은 `core/`나 `domain/`으로, 배치 쪽은 `batch/pipeline/`으로 올립니다.
 - `scripts/`와 `eval/`은 진입점이라 어느 쪽이든 import 할 수 있습니다.

@@ -40,7 +40,7 @@ def test_layer_imports(layer: str) -> None:
 
 
 # 기능 사이에 허용하는 import (한 방향만): 답변 · Agent 는 검색 기능 위에 올라간다
-ALLOWED_FEATURE_IMPORTS = {("answer", "search"), ("agent", "search")}
+ALLOWED_FEATURE_IMPORTS = {("answer", "search"), ("agent", "search"), ("agent", "answer")}
 
 
 def test_features_do_not_import_each_other() -> None:

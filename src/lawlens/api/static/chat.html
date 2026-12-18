@@ -59,6 +59,13 @@
 .composer textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
 .composer .hint { font-size: 12px; color: var(--faint); margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .composer .hint .sp { flex: 1; }
+.composer .mode { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); cursor: pointer; font-weight: 600; }
+.composer .mode input { margin: 0; accent-color: var(--accent); }
+.composer .mode small { font-weight: 400; color: var(--faint); }
+.badge.agent { background: var(--exact-soft); color: var(--exact); border-color: var(--exact-border); font-weight: 700; }
+.steps { margin: 6px 0 0; padding-left: 20px; font-size: 13px; color: var(--muted); }
+.steps li { padding: 1px 0; overflow-wrap: anywhere; }
+.msg.bot.pending .steps li:last-child { color: var(--text); font-weight: 600; }
 footer.wrap { display: none; }
 
 @media (max-width: 760px) {
@@ -112,7 +119,7 @@ footer.wrap { display: none; }
         <textarea id="q" rows="1" maxlength="1000" placeholder="법령에 관해 물어보세요. 이어서 묻는 질문도 앞 대화를 이해합니다." aria-label="질문"></textarea>
         <button class="btn" id="send" type="submit">보내기</button>
       </form>
-      <div class="hint"><span>Enter 보내기 · Shift+Enter 줄바꿈</span><span class="sp"></span><span>법률 자문이 아닌 법령 정보입니다. 중요한 판단은 조문 원문과 전문가 확인을 거치세요.</span></div>
+      <div class="hint"><label class="mode" title="여러 번 검색하고 조문을 읽고 위임된 시행령까지 따라가 답합니다. 더 오래 걸리고 사용량이 많습니다."><input type="checkbox" id="agentMode"> 에이전트 <small>깊이 찾아보기 · 10~60초</small></label><span>Enter 보내기 · Shift+Enter 줄바꿈</span><span class="sp"></span><span>법률 자문이 아닌 법령 정보입니다. 중요한 판단은 조문 원문과 전문가 확인을 거치세요.</span></div>
     </div>
   </section>
 </main>
@@ -158,7 +165,7 @@ function botHtml(m) {
   const query = m.search_query && m.search_query !== m.question ? m.search_query : "";
   return `<article class="card msg bot">
     <div class="ahead">
-      <span class="badge ai">답변</span>
+      ${m.mode === "agent" ? '<span class="badge agent" title="여러 번 찾아보고 답한 에이전트 답변">에이전트</span>' : '<span class="badge ai">답변</span>'}
       <span>${m.found ? `근거 조문 ${m.citations.length}개 인용` : "근거 조문을 찾지 못함"}</span>
       ${m.took_ms ? `<span>${(m.took_ms / 1000).toFixed(1)}초</span>` : ""}
     </div>
@@ -166,12 +173,20 @@ function botHtml(m) {
     ${m.citations.length ? `<h4>인용한 근거</h4><ol class="srcs">${m.citations.map(srcItem).join("")}</ol>` : ""}
     ${rest.length ? `<details><summary>함께 살펴본 조문 ${rest.length}개</summary><ol class="srcs">${rest.map(srcItem).join("")}</ol></details>` : ""}
     ${query ? `<div class="more" title="앞 대화를 반영해 바꿔 쓴 검색 질의">검색한 질의: ${esc(query)}</div>` : ""}
+    ${m.steps && m.steps.length ? `<details><summary>찾아본 과정 ${m.steps.length}단계${m.seen ? ` · 살펴본 조문 ${m.seen}개` : ""}</summary><ol class="steps">${m.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></details>` : ""}
     ${m.invalid_citations && m.invalid_citations.length ? `<div class="more">근거에 없는 인용 ${m.invalid_citations.map((n) => `[${n}]`).join("")}은 지웠습니다.</div>` : ""}
   </article>`;
 }
 
 function pendingHtml() {
   const sec = Math.floor((Date.now() - pending.started) / 1000);
+  if (pending.agent) {
+    const last = pending.steps.length ? "" : "<li>질문을 살펴보는 중</li>";
+    return `<article class="card msg bot pending" aria-busy="true">
+      <div class="ahead"><span class="badge agent">에이전트</span><span><span class="spin"></span>조사하는 중… ${sec}초</span></div>
+      <ol class="steps">${pending.steps.map((s) => `<li>${esc(s)}</li>`).join("")}${last}</ol>
+      <div class="atext">조문을 찾아 읽고 위임된 시행령까지 확인한 뒤 답을 씁니다. 보통 10~60초 걸립니다.</div></article>`;
+  }
   const follow = pending.followUp;
   const phase = follow && sec < 6 ? "앞 대화를 반영해 질문을 정리하는 중"
     : sec < (follow ? 12 : 6) ? "관련 조문을 찾는 중" : "근거 조문으로 답변을 쓰는 중";
@@ -233,14 +248,29 @@ async function ask(text) {
   }));
   while (sendMsgs.length && sendMsgs[0].role !== "user") sendMsgs.shift();
   failed = null;
-  pending = { id: conv.id, started: Date.now(), followUp: sendMsgs.length > 1, ctrl: new AbortController() };
+  const agent = $("agentMode").checked;
+  pending = { id: conv.id, started: Date.now(), followUp: sendMsgs.length > 1, ctrl: new AbortController(), agent, steps: [] };
   $("send").disabled = true;
   renderList();
   renderThread();
   try {
-    const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: sendMsgs }), signal: pending.ctrl.signal });
-    const data = await res.json().catch(() => ({}));
+    const body = JSON.stringify({ messages: sendMsgs });
+    const res = await fetch(agent ? "/api/agent" : "/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body, signal: pending.ctrl.signal });
+    let data = agent && res.ok ? null : await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : `답변 실패 (${res.status})`);
+    if (agent) {
+      // NDJSON: 단계마다 진행 표시를 늘리고, 마지막 done 의 결과를 쓴다
+      const p = pending;
+      await readLines(res, (ev) => {
+        if (ev.type === "step") {
+          p.steps.push(ev.label);
+          const box = $("pending");
+          if (box && current && current.id === conv.id) box.innerHTML = pendingHtml();
+        } else if (ev.type === "done") data = ev.result;
+        else if (ev.type === "error") throw new Error(ev.detail);
+      });
+      if (!data) throw new Error("응답이 중간에 끊겼습니다");
+    }
     const saved = chatStore.get(conv.id); // 기다리는 동안 다른 대화를 봤을 수 있어 저장본에 붙인다
     if (!saved) return; // 기다리는 동안 지운 대화
     saved.messages.push(botMessage(data));
@@ -255,6 +285,25 @@ async function ask(text) {
     renderList();
     if (current && current.id === conv.id) renderThread();
   }
+}
+
+// 스트림 응답을 줄 단위 JSON 으로 읽는다
+async function readLines(res, onEvent) {
+  const reader = res.body.getReader();
+  const dec = new TextDecoder();
+  let buf = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let i;
+    while ((i = buf.indexOf("\n")) >= 0) {
+      const line = buf.slice(0, i).trim();
+      buf = buf.slice(i + 1);
+      if (line) onEvent(JSON.parse(line));
+    }
+  }
+  if (buf.trim()) onEvent(JSON.parse(buf));
 }
 
 function submit() {
@@ -310,6 +359,10 @@ window.addEventListener("popstate", () => select(new URLSearchParams(location.se
 window.addEventListener("resize", () => { if (!window.matchMedia("(max-width: 760px)").matches) $("convs").hidden = false; });
 // 다른 탭에서 대화가 바뀌면 목록을 새로 그린다
 window.addEventListener("storage", (e) => { if (e.key === chatStore.KEY) { if (current) current = chatStore.get(current.id) || current; renderList(); } });
+
+// 에이전트 켜기는 이 브라우저에 기억한다
+$("agentMode").checked = localStorage.getItem("lawlens.agent") === "1";
+$("agentMode").addEventListener("change", () => localStorage.setItem("lawlens.agent", $("agentMode").checked ? "1" : "0"));
 
 pollModel();
 select(new URLSearchParams(location.search).get("c"), false);

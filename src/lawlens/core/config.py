@@ -50,6 +50,14 @@ class Settings(BaseSettings):
     # 답변(/api/answer) 모델. 비우면 LLM_MODEL. claude-code:sonnet = Claude Code CLI (구독, API 키 안 씀)
     answer_model: str | None = None
     answer_sources: int = 6  # 답변 근거로 쓸 검색 결과 조문 수 (+ 정의 조항 · 인용 조문)
+    # 에이전트(/api/agent): Claude Code CLI(구독, API 키 안 씀)가 도구(검색 · 조문 보기 · 연결 조문)를
+    # 여러 번 부르며 조사한다. 모델은 CLI 모델 이름 (sonnet, opus 등)
+    agent_model: str = "sonnet"
+    agent_effort: str = "low"  # low | medium | high
+    agent_max_tools: int = 12  # 한 질문의 도구 호출 한도
+    agent_timeout: int = 240  # 한 질문의 제한 시간(초)
+    # 에이전트가 붙을 도구 서버(MCP) 주소. 비우면 요청을 받은 서버 자신 (http://127.0.0.1:<포트>/mcp)
+    agent_mcp_url: str | None = None
     openai_api_key: SecretStr | None = None
 
     # 로그 (core/logging_setup.py). logs/api/app · access-YYYY-MM-DD.log, logs/batch/<배치>-YYYY-MM-DD.log
